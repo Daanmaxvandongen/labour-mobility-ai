@@ -38,6 +38,29 @@ def test_reallocation_keeps_total_demand_and_displacement_lowers_it():
     np.testing.assert_allclose(removed, expected, rtol=1e-10, atol=1e-14)
 
 
+def test_partial_replacement_lies_between_the_two_closures():
+    c = small_cfg()
+    args = (c["a"], c["d_base"], c["g"], c["x"], 0.3, c["ramp"])
+    realloc, displaced = aishock.demand_path(*args), aishock.demand_path(*args, displacement=True)
+    np.testing.assert_allclose(aishock.demand_path(*args, replaced=1.0), realloc, rtol=1e-12)
+    np.testing.assert_allclose(aishock.demand_path(*args, replaced=0.0), displaced, rtol=1e-12)
+    half = aishock.demand_path(*args, replaced=0.5)
+    np.testing.assert_allclose(half.sum(axis=1), 0.5 * (realloc.sum(axis=1) + displaced.sum(axis=1)), rtol=1e-12)
+    # the closure changes the level of demand, not its distribution across occupations
+    np.testing.assert_allclose(half / half.sum(axis=1, keepdims=True), realloc / realloc.sum(axis=1, keepdims=True), rtol=1e-12)
+
+
+def test_displacement_is_reallocation_with_a_lower_demand_index():
+    # the closure and the demand index enter only as a product, so the two runs are the same economy
+    c = small_cfg()
+    args = (c["d_base"], c["g"], c["x"], 0.3, c["ramp"])
+    scale = aishock.demand_path(c["a"], *args, displacement=True).sum(axis=1) / aishock.demand_path(c["a"], *args).sum(axis=1)
+    displaced = aishock.run(c, 0.3, displacement=True)
+    reallocated = aishock.run(c, 0.3, a=c["a"] * scale)
+    for k in ("E", "U", "V", "LTU"):
+        np.testing.assert_allclose(displaced[k], reallocated[k], rtol=1e-10, atol=1e-12)
+
+
 def test_shock_moves_employment_away_from_exposed_occupations():
     c = small_cfg()
     mask = last_steps(14)
@@ -104,6 +127,26 @@ def test_posterior_mode_recovers_a_known_shock():
     sd = np.sqrt(cov[0, 0])
     assert abs(mode[0] - kappa_true) < 4 * sd and sd < 0.1
     assert np.all(np.linalg.eigvalsh(cov) > 0)
+
+
+def test_profile_at_the_mode_returns_the_mode_and_closure_is_read_from_the_configuration():
+    n, T = 30, 14
+    c = small_cfg(n=n, T=T, seed=5)
+    mask = last_steps(T)
+    rng = np.random.default_rng(6)
+    size = rng.integers(50, 5000, n).astype(float)
+    y = np.asarray(aishock.log_change(c, 0.2, mask)) + rng.normal(0, np.sqrt(1.0 / size + 0.01 ** 2))
+    obs = dict(y=jnp.asarray(y), c=jnp.asarray(rng.normal(0, 0.1, n)), n=jnp.asarray(size), w=jnp.ones(n), mask=mask)
+    mode, _ = inference.fit_map(c, obs)
+    best = float(inference.log_post(jnp.asarray(mode), c, obs))
+    lp, phi = inference.profile_kappa(c, obs, mode[0], inference.PRIOR_MEAN)
+    assert abs(lp - best) < 1e-6 and np.allclose(phi, mode, atol=1e-4)
+    assert inference.profile_kappa(c, obs, mode[0] + 0.2, mode)[0] < best
+    # full replacement is the default closure; displacement gives another log posterior
+    phi0 = jnp.asarray(mode)
+    same = float(inference.log_post(phi0, dict(c, replaced=jnp.asarray(1.0)), obs))
+    other = float(inference.log_post(phi0, dict(c, replaced=jnp.asarray(0.0)), obs))
+    assert abs(same - best) < 1e-8 and abs(other - best) > 1e-6
 
 
 def test_metropolis_chains_and_r_hat():

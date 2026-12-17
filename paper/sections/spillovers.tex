@@ -58,8 +58,10 @@ and about a tenth of the true effect in the second.
 occupation does not change at all. Yet the unemployment rate of workers whose last job was in the least exposed fifth
 of employment rises by \spHiDiQone{} \pp, against \spHiDiQfive{} \pp{} in the most exposed fifth
 (Figure~\ref{fig:spillover}a). The displaced apply for vacancies in the occupations that their experience gives access
-to, and every application that succeeds is a job that someone else does not get. Of the additional unemployed,
-\spHiDiLow\% last worked in the least exposed three-fifths of employment. These occupations have higher turnover and
+to, and every application that succeeds is a job that someone else does not get. The least exposed three-fifths of
+employment lose \ckLowDemand\% of the demand that the shock removes, and \spHiDiLow\% of the additional unemployed
+last worked there, about their share of the labour force (\ckLowLf\%). The most exposed fifth loses \ckTopDemand\%
+of the demand. The less exposed occupations have higher turnover and
 higher unemployment to begin with, so a given fall in the chance of finding a job moves their unemployment rate more.
 Much of the additional unemployment is long: \spHiDiLtu{} of the \spHiDiU{} \pp{} are spells of more than 27 weeks.
 
@@ -80,19 +82,86 @@ mean exposure).}
 \label{fig:spillover}
 \end{figure}
 
+\subsection{Robustness, and why the data cannot choose}\label{sec:checks}
+
+Table~\ref{tab:checks} varies what the experiment takes as given, for the shock at the upper bound.
+
+\begin{table}[t]
+\centering
+\caption{Checks on the experiment: closure, parameters and exposure measure}\label{tab:checks}
+\begin{threeparttable}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{generated/tab_spillover_checks}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} As Table~\ref{tab:spillover}, for $\kappa = \spHiKappa$ and the mobility network. Panel A uses
+the baseline model. In Panels B and C each set of parameters has its own rest point and demand index, and the
+ratings of \citet{eloundou2024} are given the value of $\kappa$ that removes the same share of aggregate demand as
+the baseline (\ckElGptKappa{} and \ckElHumKappa). $\gamma$: value of both adjustment speeds. $\hat\kappa/\kappa$: the
+value implied by the regression of employment changes on exposure, divided by the true one. Least exposed share: share
+of the additional unemployed whose last job was in the least exposed three-fifths of employment; not shown under
+reallocation, where the aggregate change is close to zero.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Partial replacement.} Panel A lets a quarter, a half and three quarters of the lost demand reappear. The
+true effect on unemployment falls in step, from \spHiDiU{} \pp{} to \ckQuarterU, \ckHalfU, \ckThreeQU{} and
+\spHiReU. The regressions barely register it: the slope of unemployment on exposure stays between \ckSlopeMin{} and
+\ckSlopeMax, and the employment regression returns between \ckPassMin{} and \ckPassMax{} of the true $\kappa$.
+
+\paragraph{Parameters.} The adjustment speeds are not identified by aggregate data
+(Section~\ref{sec:calibration}). Panels B and C set both to 0.30 and to 0.95 and also use the published parameters.
+The effect is \ckParDiU{} \pp{} under displacement and \ckParReU{} under reallocation, and the least exposed
+three-fifths of employment account for \ckParLow\% of the additional unemployed.
+
+\paragraph{Exposure measure.} Distributing the same loss of demand by the two ratings of \citet{eloundou2024}
+instead of observed usage leaves the aggregate effects where they were (\ckElDiU{} \pp{} under displacement with
+either rating), and the employment regression still returns \ckElPassMin{} to \ckElPassMax{} of the true shift under
+either closure. The regression of unemployment on exposure does not survive the change. Its slope is \ckElGptSlopeRe{}
+and \ckElHumSlopeRe{} under reallocation and \ckElGptSlopeDi{} and \ckElHumSlopeDi{} under displacement.
+The part of the rise in unemployment that displacement adds is largest where unemployment was high to begin with:
+across occupations its correlation with the 2022 unemployment rate is \ckAddedCorr. It is unrelated to observed usage
+(a correlation of \ckAddedExpAei), which is why the slope hardly differs between the closures in
+Table~\ref{tab:spillover}. Rated exposure is concentrated in occupations with low unemployment (correlations of
+\ckAddedExpGpt{} and \ckAddedExpHum{} with the added rise), and because it is higher on average the same loss of
+demand is a smaller loss per unit of exposure, so the direct gradient is weaker.
+A researcher who regressed unemployment on rated exposure in the displacement world would conclude
+that AI had lowered unemployment, by \ckElGptDidAbs{} \pp, when it had raised it by \ckElGptDiU. What holds in every row of
+Table~\ref{tab:checks} is the statement about employment: relative employment changes are nearly the same under the
+two closures, and no regression across occupations recovers the aggregate effect.
+
+\paragraph{The data.} Section~\ref{sec:model} noted that the demand index and the closure enter the model only as a
+product. Two consequences can be checked on the data for 2022 to 2026. First, the estimate of $\kappa$ should not
+depend on the closure. It does not: under displacement the posterior mode is \ckKappaDi{} (standard deviation
+\ckKappaDiSd), against \kappaMode{} (\kappaSd) under reallocation. Second, once the demand index is estimated, the data
+should be unable to tell the closures apart. I fix $\kappa$ at the upper bound, estimate the index under each closure
+so that the model follows the unemployment rate, and fit the remaining parameters to the cross-section again. The two
+versions track unemployment equally well (a root mean squared error of \ckRmseBoth{} \pp{} in each) and their log
+posteriors differ by \ckLpGap. They are one economy with two counterfactuals. In the first, unemployment in 2026 would
+have been \ckFitReU{} \pp{} lower without AI. In the second it would have been \ckFitDiU{} \pp{} lower: AI removed
+\ckIndexGap\% of demand and growth in the rest of the economy made up for it. If the index is instead held at the
+path estimated without a shock, displacement fits worse by \ckLpGapFixed{} log points, which is the footprint of a
+lower level of demand of whatever origin.
+
 \subsection{Implications for reading the evidence}
 
 Two implications follow. The first concerns what a null on relative employment means. Section~\ref{sec:estimation}
 bounds the relative demand shift. It does not bound the aggregate effect, which depends on a closure that the
-cross-section does not identify. At the upper bound the range is from \spHiReU{} to \spHiDiU{} \pp{} of unemployment.
+cross-section does not identify. At the upper bound the range is from \spHiReU{} to \spHiDiU{} \pp{} of unemployment;
+over the whole 95\% interval for $\kappa$, the effect under displacement runs from \ckPostDiLo{} to \spHiDiU{} \pp,
+with a median of \ckPostDiMid.
 For comparison, the unemployment rate rose by \uRise{} \pp{} between mid-2022 and 2026, from \uStart\% to
 \uEnd\%. Under displacement a shock at the upper bound would by itself produce more than that, so other demand
 would have had to grow; the aggregate series cannot settle the matter without an assumption about what other demand
 did.
 
-The second concerns where to look. If AI removes demand without replacing it, the model says that the signature is a
+The second concerns where to look. If AI removes demand without replacing it, the model says that what follows is a
 general fall in job-finding rates and a rise in long-term unemployment, spread along the mobility network, with only a
-modest gradient in exposure. Flows from unemployment to employment by previous occupation, and the durations of
-spells, are then more informative than relative employment levels. The CPS panel dimension allows such flows to be
-measured, and \citet{massenkoff2026} report a first use of it for young workers. I leave a joint estimation on stocks
-and flows to future work.
+modest gradient in exposure. That is also what a shortfall of demand from any other source looks like, which is the
+point of the equivalence above. Flows from unemployment to employment by previous occupation, and the durations of
+spells, would sharpen the estimate of the relative shift and test the mechanism of the model. The CPS panel dimension
+allows such flows to be measured, and \citet{massenkoff2026} report a first use of it for young workers. They would
+not identify the aggregate effect. That takes evidence from outside the labour market data, on what happens to
+demand in firms and product markets when a task is automated. I leave a joint estimation on stocks and flows to
+future work.

@@ -80,7 +80,10 @@ where \(a(t)\) is an aggregate demand index, \(g_i\) a pre-period trend, \(\lamb
 \(x_i\) an AI exposure score, \(r(t)\) a ramp from zero to one, and \(\kappa\) the share of a fully exposed occupation's
 labour demand that is removed once the ramp is complete. Under the *reallocation* closure the normalisation keeps total
 demand unchanged, so demand moves to less exposed occupations. Under the *displacement* closure the removed demand is not
-replaced.
+replaced. The argument `replaced` of `occmob.aishock.run` sets anything in between: the share of the removed demand that
+reappears in other occupations. The closure and the demand index enter only as a product, so displacement with index
+\(a(t)\) is the same simulation as reallocation with a correspondingly lower index. The closure is an assumption about
+what demand would have been without the shock, and data on occupations cannot test it.
 
 **Gradients.** `occmob.jaxmodel.simulate` is written with `jax.lax.scan`, and the search and matching block uses three
 matrix-vector products instead of the matrix of bilateral flows. The whole simulation can be differentiated

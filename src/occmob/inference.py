@@ -14,6 +14,9 @@ behind the occupation. The parameter vector is
 Three estimators share the same log posterior: a Laplace approximation at the mode,
 full-rank Gaussian variational inference with reparameterisation gradients through
 the simulator, and a random-walk Metropolis sampler used as a check.
+
+The simulator runs under reallocation unless the configuration carries ``replaced``, the
+share of the removed demand that reappears in other occupations (0 = displacement).
 """
 from __future__ import annotations
 
@@ -32,7 +35,7 @@ PRIOR_SD = jnp.array([1.0, 0.5, 1.0, 0.5, 2.0, 2.0])
 def log_post(phi, cfg, obs):
     """Unnormalised log posterior. ``obs`` has y, c, n, weights w and the outcome step mask."""
     kappa, alpha, rho, lam, log_c0, log_om = phi
-    f = log_change(cfg, kappa, obs["mask"], trend_scale=lam)
+    f = log_change(cfg, kappa, obs["mask"], trend_scale=lam, replaced=cfg.get("replaced"))
     var = jnp.exp(log_c0) / obs["n"] + jnp.exp(2.0 * log_om)
     resid = obs["y"] - f - alpha - rho * obs["c"]
     ll = -0.5 * jnp.sum(obs["w"] * (resid ** 2 / var + jnp.log(var)))
@@ -76,6 +79,27 @@ def fit_map(cfg, obs, steps=150, lr=0.02, init=None, newton_steps=25):
             break
     cov = np.linalg.inv(np.asarray(_hessian(phi, cfg, obs)))
     return np.asarray(phi), cov
+
+
+def profile_kappa(cfg, obs, kappa, init, newton_steps=50):
+    """Largest log posterior with the shock size held at ``kappa``.
+
+    The other five parameters are re-fitted by Newton steps from ``init``. Comparing the
+    result across configurations (two closures, say) shows how well each one fits the
+    cross-section at the same shock size. Returns the log posterior and the parameters.
+    """
+    phi = jnp.asarray(init).at[0].set(kappa)
+    for _ in range(newton_steps):
+        val, g = _value_and_grad(phi, cfg, obs)
+        evals, evecs = jnp.linalg.eigh(_hessian(phi, cfg, obs)[1:, 1:])
+        delta = evecs @ ((evecs.T @ g[1:]) / jnp.maximum(jnp.abs(evals), 1e-8))
+        scale = 1.0
+        while scale > 1e-4 and not float(_value(phi.at[1:].add(-scale * delta), cfg, obs)) <= float(val):
+            scale *= 0.5
+        phi = phi.at[1:].add(-scale * delta)
+        if float(jnp.max(jnp.abs(scale * delta))) < 1e-9:
+            break
+    return -float(_value(phi, cfg, obs)), np.asarray(phi)
 
 
 def fit_vi(cfg, obs, init_mean, init_cov, steps=1000, n_samples=16, lr=0.02, seed=0, average_last=0.25):

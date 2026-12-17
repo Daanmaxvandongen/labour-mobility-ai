@@ -178,6 +178,38 @@ def quintiles(x, w):
     return q
 
 
+def shock_outcomes(P, cfg, kappa, lam, x, q, base=None, displacement=False, replaced=None):
+    """Effects of a shock of size ``kappa`` by the 2026 outcome months, relative to the same run without it.
+
+    Returns the true aggregate effects and what regressions across occupations recover from the
+    simulated data (percentage points unless the name says otherwise). ``base`` is the run without
+    a shock, ``q`` the exposure group of each occupation and ``lam`` the share of the trends that persists.
+    """
+    m26 = np.asarray(year_mask(2026))
+    avg = lambda arr: (m26[:, None] * np.asarray(arr)).sum(axis=0) / m26.sum()
+    ramp26 = float((m26 * ramp()).sum() / m26.sum())
+    xbar = float(np.average(x, weights=P["e_init"]))
+    lf = P["e_init"] + P["u_init"]
+    base = aishock.run(cfg, 0.0, trend_scale=lam) if base is None else base
+    Ub, Eb, Lb = avg(base["U"]), avg(base["E"]), avg(base["LTU"])
+    shock = aishock.run(cfg, kappa, displacement=displacement, trend_scale=lam, replaced=replaced)
+    Us, Es, Ls = avg(shock["U"]), avg(shock["E"]), avg(shock["LTU"])
+    du_rate = 100 * (Us / (Us + Es) - Ub / (Ub + Eb))
+    dloge = np.log(Es / Eb)
+    agg_du = 100 * (Us.sum() / (Us.sum() + Es.sum()) - Ub.sum() / (Ub.sum() + Eb.sum()))
+    Xs = np.column_stack([np.ones(len(q)), x])
+    bu = wls(du_rate, Xs, P["e_init"])[0]
+    be = wls(dloge, Xs, P["e_init"])[0]
+    low = q <= 3
+    extra = Us - Ub
+    return dict(hours_removed_pct=100 * kappa * xbar * ramp26, agg_du_pp=float(agg_du), agg_dltu_pp=float(100 * (Ls.sum() - Lb.sum()) / lf.sum()),
+                agg_dloge_pct=float(100 * np.log(Es.sum() / Eb.sum())), did_u_slope_pp=float(bu[1]), did_u_intercept_pp=float(bu[0]),
+                did_implied_agg_pp=float(bu[1] * xbar), did_e_slope=float(be[1]), did_implied_kappa=float(-be[1] / ramp26),
+                low_exposure_share_of_extra_unemployed=float(extra[low].sum() / extra.sum()) if abs(extra.sum()) > 1e-9 else float("nan"),
+                **{f"du_q{j}": float(100 * (Us[q == j].sum() / (Us[q == j].sum() + Es[q == j].sum()) - Ub[q == j].sum() / (Ub[q == j].sum() + Eb[q == j].sum()))) for j in range(1, 6)},
+                **{f"dloge_q{j}": float(100 * np.log(Es[q == j].sum() / Eb[q == j].sum())) for j in range(1, 6)})
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     clock = time.time()
@@ -326,30 +358,13 @@ def main():
     # 6. what a shock of a given size does to unemployment, and what a cross-occupation comparison recovers
     spill = []
     scenarios = [("posterior median", k_mid), ("upper bound (97.5%)", k_hi), ("illustrative 0.20", 0.20), ("illustrative 0.50", 0.50)]
-    lf = P["e_init"] + P["u_init"]
     for label, kappa in scenarios:
         for net in ("omn", "kn"):
             c = make_cfg(P, x_main, net=net, a=demand_index(P, net)[0])
             base_run = aishock.run(c, 0.0, trend_scale=mode[3])
-            Ub, Eb, Lb = avg(base_run["U"]), avg(base_run["E"]), avg(base_run["LTU"])
             for disp in (False, True):
-                shock = aishock.run(c, kappa, displacement=disp, trend_scale=mode[3])
-                Us, Es, Ls = avg(shock["U"]), avg(shock["E"]), avg(shock["LTU"])
-                du_rate = 100 * (Us / (Us + Es) - Ub / (Ub + Eb))
-                dloge = np.log(Es / Eb)
-                agg_du = 100 * (Us.sum() / (Us.sum() + Es.sum()) - Ub.sum() / (Ub.sum() + Eb.sum()))
-                Xs = np.column_stack([np.ones(len(q)), x_main])
-                bu = wls(du_rate, Xs, P["e_init"])[0]
-                be = wls(dloge, Xs, P["e_init"])[0]
-                low = q <= 3
-                extra = Us - Ub
                 spill.append(dict(scenario=label, kappa=kappa, network=net, closure="displacement" if disp else "reallocation",
-                                  hours_removed_pct=100 * kappa * xbar * ramp26, agg_du_pp=float(agg_du), agg_dltu_pp=float(100 * (Ls.sum() - Lb.sum()) / lf.sum()),
-                                  agg_dloge_pct=float(100 * np.log(Es.sum() / Eb.sum())), did_u_slope_pp=float(bu[1]), did_u_intercept_pp=float(bu[0]),
-                                  did_implied_agg_pp=float(bu[1] * xbar), did_e_slope=float(be[1]), did_implied_kappa=float(-be[1] / ramp26),
-                                  low_exposure_share_of_extra_unemployed=float(extra[low].sum() / extra.sum()) if abs(extra.sum()) > 1e-9 else float("nan"),
-                                  **{f"du_q{j}": float(100 * (Us[q == j].sum() / (Us[q == j].sum() + Es[q == j].sum()) - Ub[q == j].sum() / (Ub[q == j].sum() + Eb[q == j].sum()))) for j in range(1, 6)},
-                                  **{f"dloge_q{j}": float(100 * np.log(Es[q == j].sum() / Eb[q == j].sum())) for j in range(1, 6)}))
+                                  **shock_outcomes(P, c, kappa, mode[3], x_main, q, base=base_run, displacement=disp)))
     pd.DataFrame(spill).to_csv(OUT / "spillover.csv", index=False)
     tick("spillover experiments done")
     (OUT / "analysis.json").write_text(json.dumps(res, indent=2))

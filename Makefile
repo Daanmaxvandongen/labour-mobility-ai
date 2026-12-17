@@ -10,6 +10,7 @@ calibrate:
 
 analysis:
 	python scripts/run_analysis.py
+	python scripts/run_spillover_checks.py
 
 figures:
 	python scripts/make_figures.py

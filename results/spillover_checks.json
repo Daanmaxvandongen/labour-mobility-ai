@@ -1,0 +1,97 @@
+{
+  "kappa": {
+    "q025": -0.12361362747361088,
+    "q50": 0.01925906383590658,
+    "q975": 0.14724539659918612
+  },
+  "least_exposed_three_fifths": {
+    "share_of_lost_demand": 0.10006360329287643,
+    "share_of_labour_force": 0.6033987761866201,
+    "share_of_employment": 0.6001994952918467,
+    "share_of_extra_unemployed": 0.6137621658106914
+  },
+  "most_exposed_fifth_share_of_lost_demand": 0.6290129047771511,
+  "exposure_measures": {
+    "aei": {
+      "mean": 0.1395386524310833,
+      "kappa_same_demand_loss": 0.14724539659918612,
+      "corr_with_turnover": -0.20869393828979596,
+      "corr_with_unemployment_rate": -0.23018647298068443,
+      "employment_share_with_zero": 0.23878460720941663,
+      "added_rise_corr_with_unemployment_rate": 0.8755532352084664,
+      "added_rise_corr_with_turnover": 0.5118099495087612,
+      "added_rise_corr_with_exposure": -0.013272066127054514
+    },
+    "eloundou_gpt4": {
+      "mean": 0.35845940629874423,
+      "kappa_same_demand_loss": 0.05731869176005726,
+      "corr_with_turnover": -0.38557189337306425,
+      "corr_with_unemployment_rate": -0.5374240777158623,
+      "employment_share_with_zero": 0.03170621565083309,
+      "added_rise_corr_with_unemployment_rate": 0.8958560267793338,
+      "added_rise_corr_with_turnover": 0.53338231159042,
+      "added_rise_corr_with_exposure": -0.43358938421558435
+    },
+    "eloundou_human": {
+      "mean": 0.31797328772018757,
+      "kappa_same_demand_loss": 0.0646168247825001,
+      "corr_with_turnover": -0.39466167453202233,
+      "corr_with_unemployment_rate": -0.4817962946738107,
+      "employment_share_with_zero": 0.012623518984613535,
+      "added_rise_corr_with_unemployment_rate": 0.8950396615621496,
+      "added_rise_corr_with_turnover": 0.5307476184306724,
+      "added_rise_corr_with_exposure": -0.3472485100394867
+    }
+  },
+  "estimate_under_displacement": {
+    "kappa": 0.01570693849849927,
+    "sd": 0.0547621478210329,
+    "params": {
+      "kappa": 0.01570693849849927,
+      "alpha": 0.03290792448079866,
+      "rho": 0.021493768822087082,
+      "lam": 0.4340891203327822,
+      "log_c0": 0.7238756096022299,
+      "log_omega": -2.529766631095802
+    },
+    "log_post": 379.01035921763435,
+    "kappa_reallocation": 0.019883240543960568,
+    "log_post_reallocation": 379.01065236402684
+  },
+  "fit_at_upper_bound": {
+    "reallocation": {
+      "log_post": 377.17601279157213,
+      "log_post_index_not_refitted": 377.1620915199551,
+      "rmse_u_pp": 0.05579904954493753,
+      "index_2026": 0.9949842009822669,
+      "true_effect_pp": 0.019089160756052825,
+      "params": {
+        "kappa": 0.14724539659918612,
+        "alpha": 0.031456034762069415,
+        "rho": 0.027839012065524228,
+        "lam": 0.4547145623751915,
+        "log_c0": 0.7336681471423377,
+        "log_omega": -2.5236403854304967
+      }
+    },
+    "displacement": {
+      "log_post": 377.1778761755135,
+      "log_post_index_not_refitted": 376.00274653805695,
+      "rmse_u_pp": 0.05594276639037968,
+      "index_2026": 1.0134708041624891,
+      "true_effect_pp": 0.8525418123606847,
+      "params": {
+        "kappa": 0.14724539659918612,
+        "alpha": 0.03140368414720522,
+        "rho": 0.02783984309406535,
+        "lam": 0.454689554781904,
+        "log_c0": 0.7335619994598208,
+        "log_omega": -2.5234629021123887
+      }
+    },
+    "log_post_gap": 0.001863383941383745,
+    "log_post_gap_index_not_refitted": -1.1593449818981298,
+    "index_gap_2026_pct": 1.8579795701250124,
+    "rmse_u_pp_no_shock": 0.055821892645167806
+  }
+}

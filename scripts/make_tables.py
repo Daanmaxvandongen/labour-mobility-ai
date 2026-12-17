@@ -213,8 +213,61 @@ def main():
                   f"sp{tag}DiE": f(r_di.agg_dloge_pct, 2), f"sp{tag}ReE": f(r_re.agg_dloge_pct, 2),
                   f"sp{tag}DiQone": f(r_di.du_q1, 2), f"sp{tag}DiQfive": f(r_di.du_q5, 2), f"sp{tag}ReQone": f(r_re.du_q1, 2), f"sp{tag}ReQfive": f(r_re.du_q5, 2)})
 
+    # checks on the spillover experiment
+    chk = pd.read_csv(RES / "spillover_checks.csv")
+    ci = json.loads((RES / "spillover_checks.json").read_text())
+    ratio = lambda r: r.did_implied_kappa / r.kappa
+    share = lambda r: f(100 * r.low_exposure_share_of_extra_unemployed, 0) if r.closure != "reallocation" else "--"
+    line = lambda lab, r: f"{lab} & {f(r.agg_du_pp, 2)} & {f(r.did_u_slope_pp, 2)} & {f(r.did_implied_agg_pp, 2)} & {f(ratio(r), 2)} & {share(r)} \\\\"
+    clo = chk[chk.check == "closure"].sort_values("replaced")
+    lab_a = {0.0: "None (displacement)", 0.25: "A quarter", 0.5: "Half", 0.75: "Three quarters", 1.0: "All (reallocation)"}
+    other = chk[chk.check.isin(["parameters", "exposure"]) & ~chk.variant.str.contains("baseline")]
+    lab_b = {"Published parameters": r"Published parameters ($\gamma = 0.16$)", "Slower adjustment": r"Slower adjustment ($\gamma = 0.30$)",
+             "Faster adjustment": r"Faster adjustment ($\gamma = 0.95$)", "Exposure: Eloundou et al., GPT-4 rating": "Exposure rated by GPT-4",
+             "Exposure: Eloundou et al., human rating": "Exposure rated by humans"}
+    lines = [r"\begin{tabular}{lccccc}", r"\toprule",
+             r" & True & \multicolumn{2}{c}{Regression of $\Delta u_i$ on $x_i$} & $\hat\kappa / \kappa$ from & Least exposed \\", r"\cmidrule(lr){3-4}",
+             r" & $\Delta u$ & Slope & Slope $\times\, \bar{x}$ & employment & share (\%) \\", r"\midrule",
+             r"\multicolumn{6}{l}{\textit{Panel A. Share of the lost demand that reappears in other occupations}} \\"]
+    lines += [line(lab_a[r.replaced], r) for r in clo.itertuples()]
+    for panel, closure in (("B. Displacement", "displacement"), ("C. Reallocation", "reallocation")):
+        lines += [r"\addlinespace", rf"\multicolumn{{6}}{{l}}{{\textit{{Panel {panel} with other parameters and exposure measures}}}} \\"]
+        lines += [line(lab_b.get(r.variant, r.variant), r) for r in other[other.closure == closure].itertuples()]
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (GEN / "tab_spillover_checks.tex").write_text("\n".join(lines) + "\n")
+
+    part = clo[(clo.replaced > 0) & (clo.replaced < 1)].set_index("replaced")
+    N.update({"ckQuarterU": f(part.agg_du_pp[0.25], 2), "ckHalfU": f(part.agg_du_pp[0.5], 2), "ckThreeQU": f(part.agg_du_pp[0.75], 2),
+              "ckSlopeMin": f(clo.did_u_slope_pp.min(), 2), "ckSlopeMax": f(clo.did_u_slope_pp.max(), 2),
+              "ckPassMin": f((clo.did_implied_kappa / clo.kappa).min(), 2), "ckPassMax": f((clo.did_implied_kappa / clo.kappa).max(), 2)})
+    par = chk[chk.check == "parameters"]
+    par_d, par_r = par[par.closure == "displacement"], par[par.closure == "reallocation"]
+    span = lambda v, d: f(v.min(), d) if f(v.min(), d) == f(v.max(), d) else f"between {f(v.min(), d)} and {f(v.max(), d)}"   # one number if all rows agree
+    N.update({"ckParDiU": span(par_d.agg_du_pp, 2), "ckParReU": span(par_r.agg_du_pp, 2), "ckParLow": span(100 * par_d.low_exposure_share_of_extra_unemployed, 0),
+              "ckParPassMin": f((par.did_implied_kappa / par.kappa).min(), 2), "ckParPassMax": f((par.did_implied_kappa / par.kappa).max(), 2)})
+    ex = chk[chk.check == "exposure"]
+    for tag, key in (("Gpt", "GPT-4"), ("Hum", "human")):
+        e_r = ex[ex.variant.str.contains(key) & (ex.closure == "reallocation")].iloc[0]
+        e_d = ex[ex.variant.str.contains(key) & (ex.closure == "displacement")].iloc[0]
+        N.update({f"ckEl{tag}DiU": f(e_d.agg_du_pp, 2), f"ckEl{tag}ReU": f(e_r.agg_du_pp, 2), f"ckEl{tag}SlopeRe": f(e_r.did_u_slope_pp, 2), f"ckEl{tag}SlopeDi": f(e_d.did_u_slope_pp, 2),
+                  f"ckEl{tag}DidDi": f(e_d.did_implied_agg_pp, 2), f"ckEl{tag}DidAbs": f(abs(e_d.did_implied_agg_pp), 2), f"ckEl{tag}Kappa": f(e_d.kappa, 3)})
+    N.update({"ckElPassMin": f((ex.did_implied_kappa / ex.kappa).min(), 2), "ckElPassMax": f((ex.did_implied_kappa / ex.kappa).max(), 2),
+              "ckElDiU": span(ex[ex.closure == "displacement"].agg_du_pp, 2)})
+    em = ci["exposure_measures"]
+    N.update({"ckAddedCorr": f(em["aei"]["added_rise_corr_with_unemployment_rate"], 2), "ckAddedExpAei": f(em["aei"]["added_rise_corr_with_exposure"], 2),
+              "ckAddedExpGpt": f(em["eloundou_gpt4"]["added_rise_corr_with_exposure"], 2), "ckAddedExpHum": f(em["eloundou_human"]["added_rise_corr_with_exposure"], 2)})
+    low, est, fit = ci["least_exposed_three_fifths"], ci["estimate_under_displacement"], ci["fit_at_upper_bound"]
+    post = chk[chk.check == "posterior"].set_index(["variant", "closure"])
+    N.update({"ckLowDemand": f(100 * low["share_of_lost_demand"], 0), "ckLowLf": f(100 * low["share_of_labour_force"], 0), "ckTopDemand": f(100 * ci["most_exposed_fifth_share_of_lost_demand"], 0),
+              "ckKappaDi": f(est["kappa"], 3), "ckKappaDiSd": f(est["sd"], 3), "ckLpGapMode": f(abs(est["log_post"] - est["log_post_reallocation"]), 4),
+              "ckLpGap": f(abs(fit["log_post_gap"]), 3), "ckLpGapFixed": f(abs(fit["log_post_gap_index_not_refitted"]), 2),
+              "ckRmseBoth": span(pd.Series([fit["reallocation"]["rmse_u_pp"], fit["displacement"]["rmse_u_pp"]]), 3),
+              "ckFitReU": f(fit["reallocation"]["true_effect_pp"], 2), "ckFitDiU": f(fit["displacement"]["true_effect_pp"], 2), "ckIndexGap": f(fit["index_gap_2026_pct"], 1),
+              "ckPostDiLo": f(post.agg_du_pp[("2.5%", "displacement")], 2), "ckPostDiMid": f(post.agg_du_pp[("median", "displacement")], 2),
+              "ckPostReLo": f(post.agg_du_pp[("2.5%", "reallocation")], 2), "ckPostReMid": f(post.agg_du_pp[("median", "reallocation")], 2)})
+
     (GEN / "numbers.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in sorted(N.items())))
-    print(f"wrote {len(N)} numbers and 7 tables to {GEN}")
+    print(f"wrote {len(N)} numbers and 8 tables to {GEN}")
 
 
 if __name__ == "__main__":
