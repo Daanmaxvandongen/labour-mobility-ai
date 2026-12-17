@@ -1,6 +1,6 @@
 # When workers move
 
-**Occupational mobility and what exposure comparisons miss about AI**
+**What occupational AI exposure can tell us about aggregate unemployment**
 
 [![tests](https://github.com/Daanmaxvandongen/labour-mobility-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/Daanmaxvandongen/labour-mobility-ai/actions/workflows/tests.yml)
 
@@ -143,7 +143,7 @@ these points.
 ```bibtex
 @techreport{vandongen2026workers,
   author = {van Dongen, Daan-Max},
-  title  = {When Workers Move: Occupational Mobility and What Exposure Comparisons Miss About {AI}},
+  title  = {When Workers Move: What Occupational {AI} Exposure Can Tell Us About Aggregate Unemployment},
   year   = {2026},
   type   = {Working paper},
   url    = {https://github.com/Daanmaxvandongen/labour-mobility-ai}

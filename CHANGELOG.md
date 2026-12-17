@@ -16,7 +16,7 @@ First version.
   and parallel random-walk Metropolis chains with a convergence statistic.
 - Data: harmonised panel of employment and unemployment for 464 occupations from the Current Population Survey,
   January 2015 to November 2026, and AI exposure scores mapped to the same occupations.
-- Paper: "When workers move: occupational mobility and what exposure comparisons miss about AI" (working paper draft).
+- Paper: "When workers move: what occupational AI exposure can tell us about aggregate unemployment" (working paper draft).
 - Checks on the spillover experiment (`scripts/run_spillover_checks.py`): partial replacement of the lost demand
   (`replaced` in `occmob.aishock`), other parameters and exposure measures, the fit of the two closures on the data
   (`occmob.inference.profile_kappa`), and demand that reappears in particular occupations (`destination` and `added`
