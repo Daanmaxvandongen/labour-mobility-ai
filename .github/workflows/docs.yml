@@ -1,0 +1,28 @@
+name: docs
+
+# Builds the documentation on every push so that broken pages are caught early.
+# Publishes it to GitHub Pages only when a version tag is pushed or the workflow is started by hand.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          pip install -r requirements-lock.txt
+          pip install -e ".[docs]"
+      - name: Build
+        run: mkdocs build --strict
+      - name: Publish
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        run: mkdocs gh-deploy --force

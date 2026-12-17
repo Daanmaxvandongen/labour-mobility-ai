@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software or the working paper, please cite it as below, and cite the original model."
+title: "occmob: an occupational mobility model of the labour market with a differentiable version"
+type: software
+version: 0.1.0
+date-released: 2026-12-17
+authors:
+  - family-names: "van Dongen"
+    given-names: "Daan-Max"
+license: MIT
+references:
+  - type: article
+    title: "Occupational mobility and automation: a data-driven network model"
+    authors:
+      - family-names: "del Rio-Chanona"
+        given-names: "R. Maria"
+      - family-names: "Mealy"
+        given-names: "Penny"
+      - family-names: "Beguerisse-Díaz"
+        given-names: "Mariano"
+      - family-names: "Lafond"
+        given-names: "François"
+      - family-names: "Farmer"
+        given-names: "J. Doyne"
+    journal: "Journal of the Royal Society Interface"
+    volume: 18
+    year: 2021
+    doi: "10.1098/rsif.2020.0898"

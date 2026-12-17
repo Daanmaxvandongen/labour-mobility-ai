@@ -34,15 +34,16 @@ def step(e, u, v, d_target, A, theta: Theta):
     separated = theta.delta_u * e + (1.0 - theta.delta_u) * g_u
     opened = theta.delta_v * e + (1.0 - theta.delta_v) * g_v
 
-    Av = A * v[None, :]
-    Q = Av / Av.sum(axis=1, keepdims=True)
-    s = u[:, None] * Q
-    s_j = s.sum(axis=0)
-    tight = v / s_j
+    # Search and matching. The reference implementation builds the n-by-n matrix of
+    # application flows; here the same sums are written as three matrix-vector products,
+    # which gives identical results and keeps reverse-mode differentiation cheap.
+    reach = A @ v                              # vacancies within reach, by origin occupation
+    w = u / reach                              # applications per reachable vacancy, by origin
+    applications = A.T @ w                     # applications per vacancy, by destination
+    tight = 1.0 / applications
     p_match = tight * (1.0 - jnp.exp(-1.0 / tight))
-    F = s * p_match[None, :]
-    hired = F.sum(axis=0)
-    exported = F.sum(axis=1)
+    hired = v * applications * p_match         # sum over origins of the flow F_ij
+    exported = w * (A @ (v * p_match))         # sum over destinations of the flow F_ij
 
     u_new = jnp.maximum(FLOOR, u + separated - exported)
     e_new = jnp.maximum(FLOOR, e + hired - separated)

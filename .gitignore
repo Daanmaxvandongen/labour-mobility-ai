@@ -13,3 +13,7 @@ data/raw/
 *.fdb_latexmk
 *.bbl
 *.blg
+site/
+*.synctex.gz
+.jupyter_cache/
+.cache/

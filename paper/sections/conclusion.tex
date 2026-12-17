@@ -1,0 +1,43 @@
+\section{Limitations and conclusion}\label{sec:conclusion}
+
+\paragraph{Limitations.} The model inherits the limits of \citet{delrio2021}: there are no wages, no movements in and
+out of the labour force and no new entrants. The last point matters for the one place where the literature does report
+an effect. \citet{brynjolfsson2025} find it among workers aged 22 to 25, for whom the margin is hiring into a first
+job. This model has nothing to say about that margin, and the estimate of $\kappa$ should be read as a statement about
+workers who already have an occupation.
+
+Occupations are the unit of analysis. If AI changes the tasks within an occupation without changing its employment,
+nothing here will see it. The mobility network is measured on transitions before 2018 and held fixed, although the
+technology under study may itself change which moves are feasible. Exposure comes from the usage logs of one platform
+or from ratings of feasibility, and the estimate changes sign across measures within its uncertainty
+(Table~\ref{tab:robustness}).
+
+The data are a household survey. Occupation cells are small, the occupation coding changed in 2020, and October 2025
+is missing. The unexplained standard deviation of occupational employment changes over four years is \omegaMode, more
+than the effect at the upper bound for all but the most exposed occupations, and sampling error adds to it.
+Administrative data would remove the sampling error, though not the idiosyncratic movements of occupations; the method
+would carry over unchanged.
+
+Two modelling choices deserve a warning. The adjustment speeds are not identified by aggregate data
+(Section~\ref{sec:calibration}); the main results are reported under two values and move in the expected direction.
+And the two closures are polar cases: demand that is lost entirely or replaced entirely. The truth is in between, and
+this paper does not estimate where; Section~\ref{sec:checks} shows why data on occupations cannot.
+
+Finally, one moment of the data that the estimation does not use points in a direction worth following.
+Between 2022 and 2026 the unemployment rate by occupation of last job rose by \duObsTop{} \pp{} in the most exposed
+fifth of employment and by \duObsBottom{} in the least exposed, whereas the model without a shock, driven only by
+aggregate demand, predicts \duModelTop{} and \duModelBottom{} (Table~\ref{tab:groups}). The model expects the
+high-turnover, less exposed occupations to bear more of a general slowdown, and the data show the opposite ordering.
+The differences are small and many explanations are possible, including a slowdown that happened to be concentrated
+in white-collar work for other reasons. But it is the kind of pattern that a joint treatment of stocks and flows
+could confirm or dismiss.
+
+\paragraph{Conclusion.} Comparisons of more and less exposed occupations are the main source of evidence on AI and
+jobs, and so far they show little. This paper has asked what that means, using a model in which workers move between
+occupations. The answer has two parts. On the relative shift in labour demand, the comparisons are informative and
+roughly right: the data are centred near zero, and they exclude a loss of more than about \kappaHi{} of the demand for
+a fully exposed occupation, or \hoursHi\% of aggregate demand. On the aggregate, they are not informative. A shock at
+that bound is consistent with an increase in unemployment anywhere between \spHiReU{} and \spHiDiU{} \pp, and in the
+second case most of the additional unemployed would come from occupations with little or no exposure. Data on
+occupations cannot say which, because the two cases differ only in what demand would have been without AI. Evidence
+on where demand goes when a task is automated, from firms and product markets, is what would close that gap.

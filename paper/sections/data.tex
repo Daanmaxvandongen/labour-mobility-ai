@@ -1,0 +1,37 @@
+\section{Data}\label{sec:data}
+
+\paragraph{Occupation panel.} The model's occupations are a grouping of the Census 2010 occupation codes. No public
+series follows these \nOcc{} occupations to the present, so I build one from the basic monthly public-use files of the
+Current Population Survey (CPS), January 2015 to November 2026: 142 monthly files with between 74,000 and 106,000
+civilian adults each. The Census Bureau has no file for October 2025, and December 2026 was not published when this
+draft was written. For each month and occupation I compute weighted employment, unemployment by occupation of the last
+job, and the number of sampled workers behind each cell.
+
+The CPS reports Census 2010 occupation codes until December 2019 and Census 2018 codes from January 2020. I map the
+2010 codes to the model's occupations through the Census Bureau's grouping for the American Community Survey public-use
+files, and the 2018 codes back to 2010 codes through the Census crosswalk. Twenty-nine of the 2018 codes feed more than
+one model occupation. They hold 4.2\% of employment and are split by iterative proportional fitting on employment in
+2019 and early 2020. Military occupations and ten residual codes that the model omits hold 0.8\% of employment.
+Appendix~\ref{app:data} gives the steps and the checks. Two of them matter here. The annual unemployment rate computed
+from the panel is within 0.01 \pp{} of the published rate in each of 2015, 2016 and 2017. And the change of
+coding in January 2020 does not stand out in year-on-year changes of occupational employment, although it remains a
+reason not to compare levels across that date occupation by occupation.
+
+Monthly occupation cells are noisy. All outcomes below are averages over the months of a year, and the estimation
+weights each occupation by the precision that its sample size implies.
+
+\paragraph{Exposure.} The main measure is the observed exposure of \citet{massenkoff2026}, built on the usage data of
+\citet{handa2025}: the time-weighted share of an occupation's tasks that are feasible for a language model in the sense
+of \citet{eloundou2024} and that show sufficient work-related use on one AI platform, with automated use counted in
+full and augmenting use at half weight. I use the December 2026 vintage of the public data. It covers occupations
+holding \coverShare\% of 2022 employment; \nImputed{} small occupations take the mean of their major group. The measure
+is strongly skewed: its employment-weighted mean is \xbar, occupations with \zeroShare\% of employment have a score of
+zero, and the most exposed fifth of employment averages \topQuintileX. Because exposure measures built from the logs of a single platform depend on who uses that
+platform \citep{yin2026}, I repeat the analysis with the March 2026 vintage and with the two task-feasibility ratings
+of \citet{eloundou2024}, by GPT-4 and by human annotators. Across occupations the correlation between the GPT-4
+rating and observed exposure is \corrExposure, and the rating is much larger on average (\xbarEloundou).
+
+\paragraph{Aggregates.} The calibration uses the seasonally adjusted unemployment rate and the job openings rate from
+the Job Openings and Labor Turnover Survey, monthly from December 2000. For unemployment I extend the series in the
+archive of \citet{delrio2021}, which ends in 2018, with rates computed from the CPS files and adjusted with seasonal
+factors estimated on the 45 months in which the two overlap. The mean absolute gap in those months is 0.03 \pp.

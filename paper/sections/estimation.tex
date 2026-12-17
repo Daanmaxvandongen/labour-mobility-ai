@@ -1,0 +1,168 @@
+\section{How large a shock do the data allow?}\label{sec:estimation}
+
+\subsection{Design}
+
+I start the model from the 2022 rest point of Section~\ref{sec:model} and let it run to November 2026. The base is
+the mean over January to November 2022, the last months before the release of ChatGPT. The outcome for occupation $i$
+is $y_i$, the log change in mean employment between those months and the same months of 2026, which removes seasonal
+patterns. The model's prediction $f_i(\kappa, \lambda)$ is the same log change in the simulation with target demand
+given by \eqref{eq:shock} under the reallocation closure. The demand index $a(t)$ is estimated on this window so
+that the model follows the path of aggregate unemployment (Appendix~\ref{app:estimation}).
+
+The observation model is
+\begin{equation}
+y_i = f_i(\kappa, \lambda) + \alpha + \rho\, c_i + \varepsilon_i, \qquad
+\varepsilon_i \sim N\!\left(0,\ \frac{c_0}{n_i} + \omega^2\right). \label{eq:obs}
+\end{equation}
+The intercept $\alpha$ absorbs anything common to all occupations, including the aggregate effect of AI itself. This
+is the precise sense in which a comparison across occupations identifies relative effects only. The covariate $c_i$ is
+the gap between an occupation's 2022 employment share and its pre-pandemic trend: occupations that were still
+displaced by the pandemic in 2022 could be expected to move back. The variance has a sampling part that shrinks with
+the number of sampled workers $n_i$ and a part $\omega^2$ for real occupation-specific shocks. Occupations with fewer
+than ten sampled workers a month are left out, which keeps \nLik{} occupations with \shareLik\% of employment.
+
+Three points distinguish this from a regression of $y_i$ on $x_i$. The demand shift $\kappa x_i$ passes through the
+model before it reaches employment, so adjustment lags and the reallocation of demand are accounted for. Workers
+leaving exposed occupations affect hiring in their neighbours through \eqref{eq:apply}, so $f_i$ depends on the
+exposure of the occupations around $i$, not only on $x_i$. And the pre-period trend enters as a trend in demand with
+persistence $\lambda$, estimated with the rest.
+
+\subsection{Three estimators}
+
+Because the simulator is differentiable, the posterior of $\phi = (\kappa, \alpha, \rho, \lambda, \log c_0, \log\omega)$
+can be explored with gradients. I use three estimators on the same posterior and compare them: a Laplace approximation,
+with the mode found by Newton steps on the exact Hessian; variational inference with a full-rank Gaussian family and
+reparameterised gradients taken through the simulator \citep{kingma2013}, the approach proposed for differentiable
+agent-based models by \citet{quera2023bayes}; and a random-walk Metropolis sampler, which uses no gradients and serves
+as the check. Priors are weakly informative (Appendix~\ref{app:estimation}).
+
+\subsection{Results}
+
+\begin{table}[t]
+\centering
+\caption{Posterior of the shock size $\kappa$}\label{tab:estimates}
+\begin{threeparttable}
+\small
+\input{generated/tab_estimates}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} $\kappa$ is the share of a fully exposed occupation's labour demand removed by November 2026,
+relative to trend. Exposure: observed exposure of \citet{massenkoff2026}, December 2026 vintage. \nLik{} occupations.
+For the two Gaussian approximations the interval is the mean plus and minus 1.96 standard deviations; for the
+sampler it is the 2.5th and 97.5th percentiles of \nDraws{} draws.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:estimates} and Figure~\ref{fig:estimate}a give the main result. The posterior mean of $\kappa$ is
+\kappaMcmc{} with a standard deviation of \kappaMcmcSd, and the 95\% interval runs from \kappaLo{} to \kappaHi. The
+three estimators agree: their means differ by less than a tenth of a posterior standard deviation, and the chains of
+the sampler have mixed (the largest Gelman-Rubin statistic is \rhatMax). The data therefore do not show a fall in
+demand for exposed occupations that can be told apart from zero, which is what the literature reports. They also do
+not show its absence: the interval admits a loss of up to \kappaHi{} of the labour demand of a fully exposed
+occupation. The posterior probability that $\kappa$ is positive is \probPos\%.
+
+To read these numbers, recall that exposure is low for most workers. The employment-weighted mean of $x_i$ is \xbar,
+and the ramp has reached \rampOutcome{} on average over the 2026 outcome months. At the upper bound of the interval the
+shock has removed \hoursHi\% of aggregate labour demand, relative to trend, and \topQuintileHi\% of demand in the most
+exposed fifth of employment. At the posterior median it has removed \hoursMed\%.
+
+Of the other parameters, the pre-period trend persists only in part ($\lambda = \lamMode$, standard deviation \lamSd),
+and the pandemic covariate has no detectable effect ($\rho = \rhoMode$, standard deviation \rhoSd). The unexplained
+standard deviation of four-year log changes across occupations is $\omega = \omegaMode$. This last number is the
+reason why the interval is wide: occupations move a great deal for reasons unrelated to AI.
+
+\paragraph{Comparison with a regression.} A weighted regression of $y_i$ on exposure with the same two controls gives a
+slope of \rfBeta{} (robust standard error \rfSe). Read naively as a demand shift, dividing by the ramp and changing
+sign, this is $\kappa = \naiveKappa$ (\naiveKappaSe). The structural estimate and the naive one differ by about a
+third of a standard deviation. The model also says how far a regression can be trusted for this purpose.
+Simulating shocks of known size and running the same regression on the simulated data returns \passThrough{} of the
+true $\kappa$ at the estimated parameters: employment follows demand quickly, and the slope across occupations
+understates the relative demand shift by \passShort\%. With the frictionless network the regression returns
+\passThroughKn, so most of the shortfall comes from mobility: some of the workers who leave an exposed occupation are
+hired in neighbouring occupations, which tend to be exposed as well, and this flattens the slope. Under the
+published parameters, with their slower adjustment, the regression returns \passThroughPub{} of the shift and
+understates it by \passShortPub\%.
+
+\subsection{Robustness}
+
+\begin{table}[t]
+\centering
+\caption{The estimate across specifications}\label{tab:robustness}
+\begin{threeparttable}
+\small
+\input{generated/tab_robustness}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} Posterior mode and Laplace standard deviation (SD) of $\kappa$. Each row changes one element of
+the baseline. $\bar{x}$ is employment-weighted mean exposure. Removed: the share of aggregate labour demand removed by
+the 2026 outcome months, $100 \times \kappa \times \bar{x} \times$ ramp, with its standard deviation in
+parentheses; it makes rows with different exposure measures comparable. ``Frictionless network'' replaces the
+mobility network by one in which all occupations are equally reachable. ``Published model parameters'' uses the
+parameters of \citet{delrio2021} in place of the estimates in Table~\ref{tab:calibration}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:robustness} and Figure~\ref{fig:estimate}b vary the specification one element at a time. The estimate of
+$\kappa$ ranges from \robMin{} to \robMax{} across rows and no interval excludes zero. Four comparisons deserve a
+comment. The exposure measure changes the scale of $\kappa$, because the task-feasibility ratings of
+\citet{eloundou2024} are several times larger than observed exposure; the last column puts the rows on a common
+scale. With those ratings the point estimate is negative: employment grew slightly faster in occupations where
+language models are feasible in principle. Earlier outcome years give wider intervals, as the ramp is shorter. The
+frictionless network gives $\kappa = \kappaKn$ (\kappaKnSd), within half a standard deviation of the baseline: for
+the question of \emph{how large} the relative demand shift is, the network matters little. Its role is in what
+happens to the displaced, the subject of the next section. And the published parameters give $\kappa = \kappaPub$
+(\kappaPubSd), a little larger than the baseline with a wider interval, as their lower pass-through implies.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_estimate.png}
+\caption{The size of the exposure shock. (a) Posterior of $\kappa$ from three estimators on the same model. (b) Posterior
+mode and 95\% interval across the specifications of Table~\ref{tab:robustness}.}
+\label{fig:estimate}
+\end{figure}
+
+\subsection{What the model does and does not predict}
+
+\begin{table}[t]
+\centering
+\caption{Predicting occupational employment changes, 2022 to 2026}\label{tab:backtest}
+\begin{threeparttable}
+\small
+\input{generated/tab_backtest}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} Root mean squared error and correlation between the observed log change in employment, 2022 to
+2026, and each prediction, weighted by the precision of each occupation's estimate. \nLik{} occupations. The regressions and the
+models are fitted on the same outcome, so this is a comparison of in-sample fit, not a forecast evaluation.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+A structural model should be judged on what it predicts. Table~\ref{tab:backtest} compares predictions of the 2022 to
+2026 change in each occupation's employment. The honest summary is that nothing predicts it well. Pre-period trends
+and the pandemic covariate remove little of the variation, the network model without a shock does about as well as a
+regression on the same two variables, and adding the exposure shock barely moves the fit. Most of the
+occupation-level variation is idiosyncratic, and part of it is sampling noise in a household survey. This is the
+environment in which exposure studies operate, and it is the reason why they can bound effects but not pin them down.
+
+\begin{table}[t]
+\centering
+\caption{Employment and unemployment by exposure group, 2022 to 2026}\label{tab:groups}
+\begin{threeparttable}
+\small
+\input{generated/tab_groups}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} Occupations sorted by observed exposure into five groups of equal 2022 employment (1 = least
+exposed); $\bar{x}$ is the group's mean exposure. Changes between January to November 2022 and the same months of 2026. Employment: mean of occupation log
+changes within the group, observed and fitted by the model at the posterior mode, weighted as in the estimation.
+Unemployment: change in the group's unemployment rate by occupation of last job, in the data and in the model without
+and with the estimated shock; not used in the estimation.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:groups} shows the pattern behind the estimate by exposure group. Employment growth is not ordered by
+exposure: it is lowest in the least exposed group, highest in the fourth and lower again in the fifth. The table also reports a moment that the estimation does not use, the
+change in the unemployment rate of workers by occupation of last job. The model reproduces the general rise of a
+few tenths of a percentage point, since it is driven to match aggregate unemployment, but not its distribution:
+it expects the largest rise in the less exposed groups, where turnover is high, while in the data the rise is slightly
+larger in the more exposed groups. Section~\ref{sec:conclusion} returns to this.
