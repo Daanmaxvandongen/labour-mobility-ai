@@ -1,0 +1,57 @@
+\section{Calibration with gradients, 2001 to 2019}\label{sec:calibration}
+
+The original calibration drives aggregate demand with a sine wave and matches the Beveridge curve of one business
+cycle, and its authors note the risk of overfitting \citep{delrio2021}. A differentiable simulator allows a more direct approach:
+let aggregate demand follow whatever path the data ask for, and estimate that path together with the structural
+parameters.
+
+I scale every occupation's target demand by a common index $a(t)$ whose logarithm follows a random walk, and choose
+the path of $a(t)$ and the parameters $\vartheta = (\delta_u, \delta_v, \gamma_u, \gamma_v)$ to match the monthly
+unemployment and job openings rates from January 2001 to December 2019, interpolated to the model's \calSteps{} time
+steps. The objective is the posterior mode under Gaussian measurement error with a standard deviation of 0.15 \pp{}
+on both rates and a random-walk innovation of one percent per step. This is a nonlinear least-squares problem with
+150 unknowns. I solve it by Levenberg-Marquardt, with the Jacobian of the simulated paths obtained by forward-mode
+differentiation through the simulator, and take parameter uncertainty from a Gauss-Newton Laplace approximation at the
+optimum.\footnote{Plain first-order optimisation was a poor fit for this problem. With Adam at a learning rate of 0.02
+the loss fell slowly and then jumped by two orders of magnitude after about 700 iterations, a pattern consistent with the kinks that the $\min$
+and $\max$ operators put in the loss surface \citep[see][on such difficulties]{quera2023challenges}. Damped
+Gauss-Newton steps reached a lower loss in two iterations and converged in thirteen.}
+
+\begin{table}[t]
+\centering
+\caption{Structural parameters: published values and gradient-based estimates}\label{tab:calibration}
+\begin{threeparttable}
+\small
+\input{generated/tab_calibration}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} Published values are those in the replication code of \citet{delrio2021}. Estimates are posterior
+modes from the joint fit of the parameters and the demand index to monthly US unemployment and job openings rates,
+January 2001 to December 2019. Standard deviations come from a Gauss-Newton Laplace approximation. The adjustment
+speeds are bounded between zero and one. RMSE: root mean squared error of the fitted rate; in the first column the
+demand index is re-estimated with the parameters held at their published values.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:calibration} and Figure~\ref{fig:calibration} show the result. The model tracks both series over two
+recessions with errors of \calRmseU{} \pp{} for unemployment and \calRmseV{} \pp{} for job openings. Two findings are
+worth stating plainly.
+
+First, the spontaneous separation and vacancy rates are pinned down tightly and land close to the published values:
+$\delta_u = \deltaU$ and $\delta_v = \deltaV$ per step, against 0.016 and 0.012. The original calibration holds up when
+the business cycle is no longer forced to be a sine wave.
+
+Second, the adjustment speeds are not identified by aggregate data. The estimates of $\gamma_u$ and $\gamma_v$ have
+standard deviations of \gammaUSd{} and \gammaVSd{} on parameters that live between zero and one. The reason is simple:
+with a free demand index, a fast response to a smooth demand path and a slower response to a sharper one produce
+nearly the same aggregate series. This matters below, because $\gamma_u$ governs how quickly employment in an exposed
+occupation follows a fall in demand. I therefore report every main result under the estimated parameters and under
+the published ones, which imply a much slower adjustment ($\gamma_u = 0.16$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_calibration.png}
+\caption{Aggregate fit of the calibrated model, 2001 to 2019. The model is driven by one latent demand index, estimated
+jointly with the four structural parameters. Data: monthly rates interpolated to the model's time step of 6.75 weeks.}
+\label{fig:calibration}
+\end{figure}

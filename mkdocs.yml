@@ -1,0 +1,37 @@
+site_name: occmob
+site_description: An occupational mobility model of the labour market, with a differentiable version
+site_author: Daan-Max van Dongen
+repo_url: https://github.com/Daanmaxvandongen/labour-mobility-ai
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+nav:
+  - Overview: index.md
+  - The model: model.md
+  - Tutorial: tutorial.ipynb
+  - Reproducing the paper: reproduce.md
+  - Function reference: reference.md
+plugins:
+  - search
+  - mkdocs-jupyter:
+      execute: false
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: true
+            show_root_heading: true
+            heading_level: 3
+            docstring_style: numpy
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js

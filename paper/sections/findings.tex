@@ -1,0 +1,23 @@
+\paragraph{Findings.} Three results follow.
+
+First, the data allow more than they show. The posterior mean of $\kappa$, the share of a fully exposed occupation's
+labour demand that has been removed by late 2026, is \kappaMcmc{} with a standard deviation of \kappaMcmcSd. Three
+estimators agree on this: a Laplace approximation and a variational approximation, both of which differentiate
+through the simulator, and a Metropolis sampler, which does not. The 95\% interval runs from \kappaLo{} to \kappaHi.
+Exposure is low for most workers, so the upper bound corresponds to \hoursHi\% of aggregate labour demand and to
+\topQuintileHi\% of demand in the most exposed fifth of employment. The result is a null, and it is compatible with a
+loss of that size.
+
+Second, the comparison across occupations does recover the relative shift in demand. When I feed a shock of known
+size into the model and run the usual regression on the simulated data, the regression returns \passThrough{} of the
+true shift under the estimated parameters and \passThroughPub{} under the published ones. Mobility between occupations
+and adjustment lags attenuate the slope, but they are not the reason why exposure studies find little.
+
+Third, the same comparison is silent about the aggregate, and here mobility matters a great deal. For a shock at the
+upper bound, the model implies a rise in the unemployment rate of \spHiReU{} \pp{} if the lost demand reappears in
+other occupations and of \spHiDiU{} \pp{} if it does not. Relative employment changes across occupations are nearly
+the same in the two cases, and so is the slope of unemployment on exposure. In the second case the unemployment rate
+of workers from the least exposed fifth of employment rises by \spHiDiQone{} \pp, against \spHiDiQfive{} for the
+most exposed fifth, because the displaced compete for the same vacancies: \spHiDiLow\% of the additional unemployed
+last worked in the least exposed three-fifths of employment. A regression of unemployment on exposure would attribute
+\spHiDiDid{} of the \spHiDiU{} \pp{} to AI.

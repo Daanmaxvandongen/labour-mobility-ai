@@ -1,0 +1,20 @@
+# Changelog
+
+## 0.1.0 (2026-12-17)
+
+First version.
+
+- `occmob.model`: NumPy implementation of the occupational mobility model of del Rio-Chanona et al. (2021),
+  reproducing the published automation and business-cycle results to floating-point precision.
+- `occmob.jaxmodel`: the same model in JAX, differentiable with respect to parameters and demand paths.
+- `occmob.calibrate`: calibration to aggregate unemployment and job openings by Levenberg-Marquardt through the simulator,
+  with a latent demand index and a Laplace approximation for parameter uncertainty.
+- `occmob.aishock`: rest point of the model at an observed cross-section (occupation-specific turnover),
+  exposure-proportional demand shocks with reallocation and displacement closures.
+- `occmob.optim`: Levenberg-Marquardt with forward-mode Jacobians.
+- `occmob.inference`: posterior for the shock size by Laplace approximation, full-rank Gaussian variational inference
+  and parallel random-walk Metropolis chains with a convergence statistic.
+- Data: harmonised panel of employment and unemployment for 464 occupations from the Current Population Survey,
+  January 2015 to November 2026, and AI exposure scores mapped to the same occupations.
+- Paper: "When workers move: occupational mobility and what exposure comparisons miss about AI" (working paper draft).
+- Tests, continuous integration, documentation site.

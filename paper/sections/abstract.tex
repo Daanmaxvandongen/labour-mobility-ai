@@ -1,0 +1,21 @@
+\begin{abstract}
+\noindent Studies that compare more and less AI-exposed occupations find little effect on employment so far. I ask
+what such comparisons can and cannot show when workers move between occupations. I rebuild the occupational mobility
+network model of \citet{delrio2021} as a differentiable simulator, reproduce its published results to floating-point
+precision, and recalibrate it on US unemployment and job openings for 2001 to 2019 with gradients taken through the
+simulation. I then construct a panel of 464 occupations from the Current Population Survey, January 2015 to November
+2026, and estimate the size of a demand shock proportional to observed AI exposure. The posterior mean of the share of
+a fully exposed occupation's labour demand removed by late 2026 is \kappaMcmc{} (standard deviation \kappaMcmcSd);
+the 95\% interval runs from \kappaLo{} to \kappaHi. A Laplace approximation, variational inference through the
+simulator and a Metropolis sampler agree. Simulations show that a comparison across occupations recovers
+\passThrough{} of a known relative shift in demand, but not its aggregate effect: a shock at the upper bound raises
+unemployment by \spHiReU{} \pp{} if the lost demand reappears elsewhere and by \spHiDiU{} if it does not, with nearly
+the same cross-sectional pattern. In the second case \spHiDiLow\% of the additional unemployed last worked in the
+least exposed three-fifths of employment, because the displaced compete for the same vacancies. The code is released as a documented
+and tested package.
+
+\medskip
+\noindent\textbf{Keywords:} artificial intelligence, occupational mobility, labour demand, differentiable simulation,
+missing intercept.\\
+\textbf{JEL codes:} J21, J23, J62, J64, O33, C63.
+\end{abstract}

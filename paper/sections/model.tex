@@ -1,0 +1,120 @@
+\section{Model}\label{sec:model}
+
+\subsection{The occupational mobility model}
+
+The model is the deterministic approximation of the agent-based model in \citet{delrio2021}. I restate it because every
+later step differentiates through these equations. There are $n = \nOcc$ occupations. Occupation $i$ has $e_i$ employed
+workers, $u_i$ unemployed workers, counted by the occupation of their last job, and $v_i$ open vacancies. One time step
+is 6.75 weeks.
+
+Realised labour demand is $e_i + v_i$. Target demand $d_i^\dagger(t)$ is given from outside the model. Each step,
+firms separate from workers and open vacancies at a spontaneous rate and at a rate that closes the gap between realised
+and target demand:
+\begin{align}
+\text{separations}_i &= \delta_u e_i + (1-\delta_u)\,\min\{e_i,\ \gamma_u \max(0,\ e_i + v_i - d_i^\dagger)\}, \label{eq:sep}\\
+\text{openings}_i &= \delta_v e_i + (1-\delta_v)\,\min\{e_i,\ \gamma_v \max(0,\ d_i^\dagger - e_i - v_i)\}. \label{eq:open}
+\end{align}
+Each unemployed worker sends one application per step. A worker whose last job was in occupation $i$ applies to
+occupation $j$ with probability
+\begin{equation}
+q_{ij} = \frac{v_j A_{ij}}{\sum_k v_k A_{ik}}, \label{eq:apply}
+\end{equation}
+where $A$ is the occupational mobility network of \citet{mealy2018} and \citet{delrio2021}: $A_{ij}$ is the empirical
+probability that a worker who leaves a job in $i$ takes the next job in $j$, measured from the occupational transitions
+of US workers between 2010 and 2017, with a common probability of 0.55 of staying in the same occupation. Occupation $j$ receives $s_j = \sum_i u_i q_{ij}$ applications. Each vacancy hires one of its
+applicants at random, so with tightness $\theta_j = v_j/s_j$ an application succeeds with probability
+$p_j = \theta_j(1 - e^{-1/\theta_j})$, and the flow of hires from $i$ to $j$ is $F_{ij} = u_i q_{ij} p_j$. The state
+updates as
+\begin{align}
+u_i' &= u_i + \text{separations}_i - \textstyle\sum_j F_{ij}, \notag\\
+e_i' &= e_i + \textstyle\sum_j F_{ji} - \text{separations}_i, \label{eq:update}\\
+v_i' &= v_i + \text{openings}_i - \textstyle\sum_j F_{ji}. \notag
+\end{align}
+Long-term unemployment follows the authors' definition (spells longer than 27 weeks).
+
+Two features matter for what follows. First, the unemployed search where their experience is valued, so a worker
+displaced from an exposed occupation competes for vacancies with the unemployed of neighbouring occupations. Second,
+equation~\eqref{eq:sep} makes employment follow demand with a lag governed by $\gamma_u$. Both shape what a comparison
+across occupations recovers.
+
+The model has no wages, no participation margin and no entry of new workers, and the network is fixed. These limits are
+those of the original model \citep{delrio2021}; Section~\ref{sec:conclusion} returns to them.
+
+\subsection{A differentiable implementation, and replication}
+
+I implement the model twice. The reference implementation uses NumPy and follows the authors' code step by step. The
+second uses JAX \citep{jax2018}: the simulation is a single compiled scan over time, so its output can be differentiated
+with respect to the parameters $(\delta_u, \delta_v, \gamma_u, \gamma_v)$, the path of target demand and any parameter of a shock.
+The $\min$ and $\max$ in \eqref{eq:sep} and \eqref{eq:open} are differentiable almost everywhere, and automatic
+differentiation agrees with finite differences to a relative error of order $10^{-9}$ in the cases I checked.\footnote{The test suite in the
+repository repeats this check and the replication on every commit.} One choice of implementation matters for speed.
+The search and matching block \eqref{eq:apply} can be written with the full matrix of bilateral flows $F_{ij}$, as
+in the reference code, or with three matrix-vector products that give the same sums. The second form avoids storing
+$n \times n$ arrays at every step, and with it a gradient of the simulation costs about as much as the simulation.
+
+Before changing anything I reproduce the published results. Table~\ref{tab:replication} compares the reference
+implementation with the numerical results in the authors' archive for their two main experiments: the automation shock
+of \citet{frey2017} under the empirical network and under a frictionless benchmark in which every occupation is equally
+reachable, and the business cycle used to draw the Beveridge curve. The largest gap across all series is of order
+$\replWorst$ relative to the largest published value, which is floating-point noise. In the automation experiment the
+unemployment rate rises from \replUBefore\% to a peak of \replUPeak\% with the empirical network, against
+\replKnBefore\% and \replKnPeak\% with the frictionless one, and long-term unemployment rises from \replLtuBefore\% to
+\replLtuPeak\% of the labour force. These are the numbers reported in \citet{delrio2021}.
+
+\begin{table}[t]
+\centering
+\caption{Replication of the published results}\label{tab:replication}
+\begin{threeparttable}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{generated/tab_replication}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} Largest absolute difference between this paper's implementation and the numerical results in the
+replication archive of \citet{delrio2021}, divided by the largest archived value of the series, over \nOcc{} occupations
+and 600 time steps (every 25th step). The archive holds no long-term unemployment series for the business cycle run.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Starting from the data}
+
+The published model gives every occupation the same spontaneous separation and vacancy rates. Unemployment rates then
+converge across occupations. In the data they do not: by occupation of last job they range from a fraction of the
+aggregate rate to several times it, year after year. Started from the observed state of 2022, the published model
+would spend the first years of a simulation pulling these rates together, and employment with them, and the transients
+would be confounded with any shock that happens over the same years.
+
+I therefore let turnover differ by occupation. Both spontaneous rates of occupation $i$ are multiplied by a factor
+$m_i$, and I choose $m_i$, initial vacancies $v_i(0)$ and initial target demand $d_i^\dagger(0)$ so that the observed
+employment and unemployment of every occupation are a rest point of the model. Three sets of conditions pin them
+down. Hires into each occupation equal exits from unemployment out of it, which determines relative vacancies.
+Separations equal those exits, which determines $m_i$. And vacancy openings equal hires, which determines
+$d_i^\dagger(0)$. The scale of vacancies is free, and I set it so that average turnover equals its calibrated value.
+Appendix~\ref{app:estimation} gives the equations. With no shock, no trend and a constant level of demand, the model
+then stays where the data put it: over the four and a half years of the simulation no state variable drifts by more
+than a relative $\restDrift$.
+
+The rest point has a job openings rate of \restVac\%, against \restVacData\% in the data for mid-2022. This is a
+property of the calibrated model that I do not hide: job openings in 2022 were far above their 2001 to 2019 relation
+with unemployment, and a model calibrated on that relation cannot hold both. The turnover factors range from
+\turnoverLo{} at the tenth percentile of employment to \turnoverHi{} at the ninetieth.
+
+\subsection{An exposure shock}
+
+Let $x_i \in [0,1]$ be the AI exposure of occupation $i$. I write target demand as
+\begin{equation}
+d_i^\dagger(t) = a(t)\, \frac{\tilde d_i(t)}{\sum_k \tilde d_k(t)} \, D_0\, c(t), \qquad
+\tilde d_i(t) = d_i^\dagger(0)\, e^{\lambda g_i t}\,\bigl(1 - \kappa\, x_i\, r(t)\bigr). \label{eq:shock}
+\end{equation}
+Here $D_0 = \sum_i d_i^\dagger(0)$, $a(t)$ is an aggregate demand index with $a(0) = 1$, $g_i$ is the pre-period trend
+in occupation $i$'s employment share and $\lambda$ the share of that trend that persists, and $r(t)$ is a ramp that is
+zero until the public release of ChatGPT on 30 November 2022 and rises linearly to one four years later. The
+parameter of interest is $\kappa$: the share of a fully exposed occupation's labour demand that AI has removed once
+the ramp is complete, relative to trend. An occupation with exposure $x_i$ loses the share $\kappa x_i$.
+
+The term $c(t)$ sets the closure, and the data in this paper cannot choose between the two I consider.
+Under \emph{reallocation}, $c(t) = 1$: total demand is unchanged and what exposed occupations lose reappears
+in the others in proportion to their size, as in the automation experiment of \citet{delrio2021}. Under
+\emph{displacement}, $c(t) = \sum_k \tilde d_k(t) / \sum_k \tilde d_k(t)|_{\kappa = 0}$: the lost demand is not replaced.
+The two closures imply almost the same relative changes across occupations and very different aggregate outcomes.
+Section~\ref{sec:spillovers} quantifies both statements.

@@ -1,0 +1,465 @@
+model,label,classification,eloundou_gpt4_beta,eloundou_human_beta,aei_2026_03,aei_2026_12,emp_2019,emp_2022,eloundou_gpt4_beta_imputed,eloundou_human_beta_imputed,aei_2026_03_imputed,aei_2026_12_imputed
+10.0,chief executives and legislators,"Management, business, and financial",0.5077777777777778,0.3694444444444443,0.0333,0.0333,1599054.0233583332,1778112.1466833334,False,False,False,False
+20.0,general and operations managers,"Management, business, and financial",0.4807692307692307,0.3846153846153846,0.1378,0.1378,1057239.4855166667,1163195.5441916666,False,False,False,False
+40.0,advertising and promotions managers,"Management, business, and financial",0.4767441860465116,0.5465116279069767,0.1731,0.2942,54644.199824999996,68320.24004166666,False,False,False,False
+50.0,marketing and sales managers,"Management, business, and financial",0.47685901893076016,0.5342535567228994,0.19166922057351907,0.19166922057351907,1183884.8458749999,1220742.2093,False,False,False,False
+60.0,public relations and fundraising managers,"Management, business, and financial",0.55625,0.5375000000000001,0.2315,0.2315,72673.913325,130789.71709166667,False,False,False,False
+100.0,administrative services managers,"Management, business, and financial",0.3970546145267055,0.4378238094602442,0.08731223285762453,0.09776373433723609,182935.371225,197686.172225,False,False,False,False
+110.0,computer and information systems managers,"Management, business, and financial",0.5303030303030303,0.5606060606060607,0.1559,0.1559,653288.1818916666,762751.2038416667,False,False,False,False
+120.0,financial managers,"Management, business, and financial",0.4850552306692657,0.4541306971131532,0.3907,0.3907,1192823.013475,1379745.6170916667,False,False,False,False
+140.0,industrial production managers,"Management, business, and financial",0.40571870150289957,0.3296039063138119,0.0132,0.0132,273692.17113333335,280805.73868333333,False,False,False,False
+150.0,purchasing managers,"Management, business, and financial",0.5857142857142857,0.4714285714285714,0.2004,0.2004,226754.89899166665,234003.52315833335,False,False,False,False
+160.0,"transportation, storage, and distribution managers","Management, business, and financial",0.486525974025974,0.4729707792207792,0.0956,0.1158,280662.9865,350673.33284999995,False,False,False,False
+135.0,compensation and benefits managers,"Management, business, and financial",0.513157894736842,0.4605263157894737,0.0,0.0,23653.290074999997,17603.934466666666,False,False,False,False
+136.0,human resources managers,"Management, business, and financial",0.4799999999999999,0.45,0.0,0.042,321121.94765833335,294766.31849166664,False,False,False,False
+137.0,training and development managers,"Management, business, and financial",0.5,0.4772727272727273,0.3776999999999999,0.3776999999999999,45416.06456666667,62695.00591666667,False,False,False,False
+205.0,"farmers, ranchers, and other agricultural managers","Management, business, and financial",0.3673469387755101,0.2448979591836734,0.0,0.0591,959494.4418166666,943502.4494250001,False,False,False,False
+220.0,construction managers,"Management, business, and financial",0.4444444444444445,0.4,0.1186,0.1186,991963.299425,1056380.3238333333,False,False,False,False
+230.0,education administrators,"Management, business, and financial",0.44198540280857346,0.4819267368810052,0.05213333333333333,0.0845,957908.7995416666,987986.5806666667,False,False,False,False
+300.0,architectural and engineering managers,"Management, business, and financial",0.4426108374384236,0.3307881773399014,0.030599999999999995,0.0484,153409.24775833334,201402.09526666664,False,False,False,False
+310.0,food service managers,"Management, business, and financial",0.4166666666666666,0.3958333333333333,0.0,0.0,1248387.5489083333,1153718.6987583332,False,False,False,False
+430.0,"miscellaneous managers, including funeral service managers and postmasters and mail superintendents","Management, business, and financial",0.4984365968371184,0.45707480691052776,0.06807403796578024,0.06807403796578024,5355968.223,6455732.764133178,False,False,False,False
+330.0,gaming managers,"Management, business, and financial",0.463235294117647,0.4338235294117646,0.0,0.0,19192.910766666668,22128.39960492446,False,False,False,False
+340.0,lodging managers,"Management, business, and financial",0.4565217391304347,0.3804347826086956,0.1215,0.1215,161992.59255,113175.95645,False,False,False,False
+350.0,medical and health services managers,"Management, business, and financial",0.4285714285714285,0.3714285714285714,0.0659,0.0967,676113.7203166666,796488.5332666667,False,False,False,False
+360.0,natural sciences managers,"Management, business, and financial",0.5306967984934087,0.4865325432915346,0.0613,0.0838,14749.018075,28413.432275,False,False,False,False
+410.0,"property, real estate, and community association managers","Management, business, and financial",0.4431818181818182,0.4318181818181818,0.16529999999999997,0.16529999999999997,777957.1406583333,832461.7406333335,False,False,False,False
+420.0,social and community service managers,"Management, business, and financial",0.3928571428571428,0.4464285714285714,0.1808,0.1808,469663.06544166664,434927.7673833333,False,False,False,False
+425.0,emergency management directors,"Management, business, and financial",0.4222222222222222,0.6,0.0,0.0,6893.616283333334,21585.344383333333,False,False,False,False
+500.0,"agents and business managers of artists, performers, and athletes","Management, business, and financial",0.5434782608695652,0.3695652173913043,0.118,0.1634,47016.21149166667,38375.82790833333,False,False,False,False
+510.0,"buyers and purchasing agents, farm products","Management, business, and financial",0.5277777777777778,0.25,0.14634911257380837,0.16359427043551797,16046.649808333334,4349.5891249999995,False,False,True,True
+520.0,"wholesale and retail buyers, except farm products","Management, business, and financial",0.46666666666666673,0.4,0.14634911257380837,0.16359427043551797,226062.71389166664,178724.3352,False,False,True,True
+530.0,"purchasing agents, except wholesale, retail, and farm products","Management, business, and financial",0.4736842105263157,0.3684210526315789,0.14634911257380837,0.16359427043551797,278996.6516916667,266166.0715416667,False,False,True,True
+540.0,"claims adjusters, appraisers, examiners, and investigators","Management, business, and financial",0.51,0.49499999999999994,0.0409,0.0409,317255.40499999997,365922.14372500003,False,False,False,False
+565.0,compliance officers,"Management, business, and financial",0.5263042749310427,0.5265367802901109,0.12109999999999999,0.1369,297902.079325,293340.53034166666,False,False,False,False
+600.0,cost estimators,"Management, business, and financial",0.5,0.4807692307692308,0.0,0.1138,127218.33473333332,139785.49839166665,False,False,False,False
+630.0,human resources workers,"Management, business, and financial",0.44482379954078066,0.34409503843466105,0.13446666666666665,0.15506666666666666,769597.6528500001,936390.26315,False,False,False,False
+700.0,logisticians,"Management, business, and financial",0.5278605318327264,0.5965664590292197,0.1571,0.1571,153382.88515,168840.886775,False,False,False,False
+710.0,management analysts,"Management, business, and financial",0.4047619047619047,0.5,0.2435,0.2435,950004.7960416666,1044062.2764166667,False,False,False,False
+725.0,"meeting, convention, and event planners","Management, business, and financial",0.4864864864864865,0.3648648648648649,0.1023,0.1023,146224.26,158413.33673333333,False,False,False,False
+726.0,fundraisers,"Management, business, and financial",0.5192307692307693,0.4903846153846154,0.0466,0.1099,93152.05665833334,75780.382075,False,False,False,False
+640.0,"compensation, benefits, and job analysis specialists","Management, business, and financial",0.4736842105263157,0.4736842105263157,0.0649,0.0649,51386.31689166667,65173.92140833333,False,False,False,False
+650.0,training and development specialists,"Management, business, and financial",0.5526315789473684,0.5921052631578947,0.2793,0.2793,124608.29932500001,156990.16994166668,False,False,False,False
+735.0,market research analysts and marketing specialists,"Management, business, and financial",0.5245901639344263,0.5425598991172762,0.6483000000000001,0.6483000000000001,368598.523175,455424.7643666667,False,False,False,False
+740.0,"business operations specialists, all other","Management, business, and financial",0.5828407658874374,0.5379899330134414,0.1846,0.2271,268247.08859999996,408684.6079675778,False,False,False,False
+800.0,accountants and auditors,"Management, business, and financial",0.56,0.52,0.3478,0.4858,1963375.6078166666,1650022.0896500002,False,False,False,False
+810.0,appraisers and assessors of real estate,"Management, business, and financial",0.53125,0.5178571428571428,0.14634911257380837,0.16359427043551797,83691.534675,99399.24478333333,False,False,True,True
+820.0,budget analysts,"Management, business, and financial",0.52,0.64,0.0672,0.0672,51594.40818333334,48536.750725,False,False,False,False
+830.0,credit analysts,"Management, business, and financial",0.5555555555555556,0.5555555555555556,0.1685,0.1685,27970.708283333337,50932.756916666665,False,False,False,False
+840.0,financial analysts,"Management, business, and financial",0.4628363804013912,0.5011791242476314,0.5671854461695787,0.5671854461695787,344258.6439083333,391602.2455155991,False,False,False,False
+850.0,personal financial advisors,"Management, business, and financial",0.5,0.6710526315789473,0.3504,0.4059,549662.2682500001,542420.9540916666,False,False,False,False
+860.0,insurance underwriters,"Management, business, and financial",0.5714285714285714,0.5,0.0625,0.0625,104412.31910000001,105049.00925833335,False,False,False,False
+900.0,financial examiners,"Management, business, and financial",0.5,0.5757575757575758,0.0428,0.0428,21283.386408333336,18937.112033333335,False,False,False,False
+910.0,credit counselors and loan officers,"Management, business, and financial",0.6079545454545454,0.6704545454545454,0.2099,0.28125,403747.7110833333,390650.4631666667,False,False,False,False
+930.0,"tax examiners and collectors, and revenue agents","Management, business, and financial",0.5806451612903225,0.6774193548387096,0.0275,0.0275,52808.04600833333,71403.41528333334,False,False,False,False
+940.0,tax preparers,"Management, business, and financial",0.625,0.625,0.1283,0.1283,96776.09058333334,98232.92341666667,False,False,False,False
+950.0,"financial specialists, all other","Management, business, and financial",0.5582821457821459,0.5878890253890254,0.24255000000000002,0.24255000000000002,57082.085625,80635.53220940089,False,False,False,False
+1005.0,computer and information research scientists,"Computer, engineering, and science",0.6346153846153847,0.5,0.3404,0.3404,23699.426333333333,41157.91805833333,False,False,False,False
+1006.0,computer systems analysts,"Computer, engineering, and science",0.6174242424242424,0.553475935828877,0.2763,0.39799999999999996,662633.7158666666,499771.86495,False,False,False,False
+1007.0,information security analysts,"Computer, engineering, and science",0.6521739130434783,0.5434782608695652,0.4859,0.4859,124738.98692499999,177012.84734166667,False,False,False,False
+1010.0,computer programmers,"Computer, engineering, and science",0.95,0.6833333333333333,0.7451000000000001,0.7451000000000001,454142.6895833334,456256.6341583333,False,False,False,False
+1020.0,"software developers, applications and systems software","Computer, engineering, and science",0.8687556916904826,0.4537265631718018,0.29683145940352756,0.6829185099237177,1815861.7410249999,2165987.682091667,False,False,False,False
+1030.0,web developers,"Computer, engineering, and science",0.8360681038818134,0.6339373200272408,0.3579205444324963,0.3579205444324963,192586.23286666666,167274.70645,False,False,False,False
+1060.0,database administrators,"Computer, engineering, and science",0.9233652417169333,0.6213884517877437,0.4551,0.6357999999999999,106060.10344166665,137183.55030825816,False,False,False,False
+1105.0,network and computer systems administrators,"Computer, engineering, and science",0.7297297297297298,0.5135135135135136,0.3373,0.5169,198747.46910833335,216205.2796583333,False,False,False,False
+1106.0,computer network architects ,"Computer, engineering, and science",0.6352227393617021,0.5433011968085106,0.1987,0.2269,106508.39963333333,98193.794225,False,False,False,False
+1050.0,computer support specialists,"Computer, engineering, and science",0.6228632478632479,0.6025641025641026,0.37760000000000005,0.37760000000000005,547047.210525,704966.5584166666,False,False,False,False
+1107.0,"computer occupations, all other","Computer, engineering, and science",0.7295601064637315,0.5903630119238192,0.3106000000000122,0.3616000000000232,808651.579125,919397.8613862296,False,False,False,False
+1200.0,actuaries,"Computer, engineering, and science",0.5,0.537037037037037,0.0539,0.0539,32988.246625,30418.666491666667,False,False,False,False
+1240.0,"miscellaneous mathematical science occupations, including mathematicians and statisticians","Computer, engineering, and science",0.7807449494949494,0.6157512626262627,0.4699,0.49129999999999996,125978.12365000001,368020.7899166667,False,False,False,False
+1220.0,operations research analysts,"Computer, engineering, and science",0.6290322580645161,0.6290322580645161,0.4288,0.5822,152187.22484166667,135532.62989166667,False,False,False,False
+1300.0,"architects, except naval",Architecture and engineering,0.4783578485902396,0.42103766097831086,0.0667374473487437,0.08333668489084194,207489.88205000001,213621.03244166667,False,False,False,False
+1310.0,"surveyors, cartographers, and photogrammetrists",Architecture and engineering,0.5150347222222222,0.4398958333333334,0.0411,0.0411,48018.138575,42670.33831666667,False,False,False,False
+1320.0,aerospace engineers,Architecture and engineering,0.5714285714285714,0.5178571428571428,0.0753,0.0753,133495.92196666668,173299.16774166666,False,False,False,False
+1340.0,biomedical and agricultural engineers,Architecture and engineering,0.5897435897435898,0.5384615384615384,0.1328,0.1328,25327.766825,27380.993683333334,False,False,False,False
+1350.0,chemical engineers,Architecture and engineering,0.4615384615384615,0.3461538461538461,0.0,0.0,86619.32515833333,74924.93590833333,False,False,False,False
+1360.0,civil engineers,Architecture and engineering,0.48214285714285715,0.45454545454545453,0.0081,0.0081,475045.0605083333,481218.6811916667,False,False,False,False
+1400.0,computer hardware engineers,Architecture and engineering,0.7272727272727273,0.3181818181818182,0.1453,0.1453,76841.51305,90258.93560833333,False,False,False,False
+1410.0,electrical and electronics engineers,Architecture and engineering,0.5912990196078431,0.4270395658263305,0.07944999999999999,0.07944999999999999,284689.0764166667,295798.48565833335,False,False,False,False
+1420.0,environmental engineers,Architecture and engineering,0.5555555555555556,0.5,0.0358,0.0358,25030.916533333333,46474.94564166667,False,False,False,False
+1430.0,"industrial engineers, including health and safety",Architecture and engineering,0.5292929028791291,0.5438682836387203,0.01835,0.01835,245198.73375833334,220691.65275833334,False,False,False,False
+1440.0,marine engineers and naval architects,Architecture and engineering,0.4210526315789473,0.4035087719298245,0.0358,0.0358,11937.043808333334,8197.27075,False,False,False,False
+1450.0,materials engineers,Architecture and engineering,0.4878048780487805,0.3170731707317073,0.0,0.0,44405.45238333333,47680.89269166667,False,False,False,False
+1460.0,mechanical engineers,Architecture and engineering,0.5312935096519228,0.5007630338957288,0.0813,0.0813,350975.61535000004,402757.61446666665,False,False,False,False
+1520.0,"petroleum, mining and geological engineers, including mining safety engineers",Architecture and engineering,0.5277777777777778,0.4305555555555555,0.0,0.0,31805.07503333333,21146.559233333333,False,False,False,False
+1530.0,"miscellaneous engineers, including nuclear engineers",Architecture and engineering,0.5226496200276688,0.4461732967325072,0.0659,0.0659,595205.9047,641501.1851583334,False,False,False,False
+1540.0,drafters,Architecture and engineering,0.5382453304135739,0.4930004289897671,0.02819821512678529,0.030867237164456093,112572.743525,125248.36558333335,False,False,False,False
+1550.0,"engineering technicians, except drafters",Architecture and engineering,0.3988483609936808,0.32278126341334,0.03256249314142831,0.05363598816518761,495470.0013833333,464446.34719999996,False,False,False,False
+1560.0,surveying and mapping technicians,Architecture and engineering,0.5,0.5106382978723404,0.0,0.0391,53225.23033333333,83244.41175833333,False,False,False,False
+1600.0,agricultural and food scientists,"Life, physical and social science",0.45551142697881825,0.6580615942028986,0.0171,0.028533333333333327,36616.452991666665,19204.704091666666,False,False,False,False
+1610.0,biological scientists,"Life, physical and social science",0.46299294223954723,0.4350963394304248,0.119575,0.149,103893.76489166667,109830.38248333333,False,False,False,False
+1640.0,conservation scientists and foresters,"Life, physical and social science",0.40354397056468255,0.4236438208996341,0.0,0.0,19607.018050000002,29525.542933333334,False,False,False,False
+1650.0,"medical scientists, and life scientists, all other","Life, physical and social science",0.4825174825174825,0.5629370629370629,0.01905,0.01905,172143.1524,160386.16055833333,False,False,False,False
+1700.0,astronomers and physicists,"Life, physical and social science",0.59375,0.5291193181818181,0.3288,0.3288,16894.981799999998,26210.141774999996,False,False,False,False
+1710.0,atmospheric and space scientists,"Life, physical and social science",0.5652173913043478,0.6086956521739131,0.038,0.038,10445.612583333334,12365.286483333331,False,False,False,False
+1720.0,chemists and materials scientists,"Life, physical and social science",0.43137931034482757,0.45862068965517244,0.22285,0.22285,97122.14202500001,77545.10295,False,False,False,False
+1740.0,environmental scientists and geoscientists,"Life, physical and social science",0.500079666455862,0.594299256056641,0.05711118635877288,0.05711118635877288,119332.53490000001,77044.48948333334,False,False,False,False
+1760.0,"physical scientists, all other","Life, physical and social science",0.4565217391304347,0.4456521739130434,0.0379,0.0379,297965.72390833334,441393.8324916667,False,False,False,False
+1800.0,economists,"Life, physical and social science",0.5526315789473684,0.6173245614035088,0.2418,0.2418,34770.556691666665,29309.744383333335,False,False,False,False
+1860.0,"miscellaneous social scientists, including survey researchers and sociologists","Life, physical and social science",0.4831523727120527,0.519339748730286,0.15154,0.18078,40439.17411666667,62385.901849999995,False,False,False,False
+1820.0,psychologists,"Life, physical and social science",0.4476607778962619,0.47251758752172573,0.07044035017566067,0.11056022514780897,233366.20934166666,214863.75610833336,False,False,False,False
+1840.0,urban and regional planners,"Life, physical and social science",0.4772727272727273,0.5795454545454546,0.0959,0.0959,24583.266033333333,34831.156575,False,False,False,False
+1900.0,agricultural and food science technicians,"Life, physical and social science",0.38343253968253965,0.30952380952380953,0.1048,0.1048,20255.344825,42534.645825,False,False,False,False
+1910.0,biological technicians,"Life, physical and social science",0.4166666666666666,0.2666666666666666,0.0599,0.0599,23499.441358333333,24409.052475,False,False,False,False
+1920.0,chemical technicians,"Life, physical and social science",0.3928571428571428,0.3928571428571428,0.3148,0.3148,56020.68131666666,50653.21134166667,False,False,False,False
+1930.0,"geological and petroleum technicians, and nuclear technicians","Life, physical and social science",0.44859981933152665,0.4194500903342367,0.1867,0.1867,19689.488875,15557.391440993335,False,False,False,False
+1965.0,"miscellaneous life, physical, and social science technicians, including social science research assistants","Life, physical and social science",0.41685165359076554,0.33278455654449296,0.04179140953170741,0.04179140953170741,156684.84880833334,331034.2171006733,False,False,False,False
+2000.0,counselors,Community and social service,0.2589493923286533,0.30536985463658434,0.10324051409159524,0.19390350362380832,926094.5025833333,1046002.3170166668,False,False,False,False
+2010.0,social workers,Community and social service,0.29497169699132425,0.36560159760244987,0.04689398216358858,0.04689398216358858,822400.5476583334,915475.4671166666,False,False,False,False
+2025.0,"miscellaneous community and social service specialists, including health educators and community health workers",Community and social service,0.4258512544802867,0.4236111111111111,0.0688,0.0688,77636.70821666667,112107.75895833333,False,False,False,False
+2015.0,probation officers and correctional treatment specialists,Community and social service,0.3947368421052631,0.4473684210526315,0.0,0.0,96933.66123333333,69939.905425,False,False,False,False
+2016.0,social and human service assistants,Community and social service,0.3928571428571428,0.375,0.0,0.0,238134.66780833332,228295.736825,False,False,False,False
+2040.0,clergy,Community and social service,0.3333333333333333,0.23809523809523797,0.11159999999999999,0.1818,412115.73295000003,432908.8127333333,False,False,False,False
+2050.0,"directors, religious activities and education",Community and social service,0.4393939393939394,0.4545454545454546,0.153,0.153,71845.65026666666,67861.354175,False,False,False,False
+2100.0,"lawyers, and judges, magistrates, and other judicial workers",Legal,0.425,0.475,0.1673,0.2267,1307483.7834083333,1209086.852525,False,False,False,False
+2105.0,judicial law clerks,Legal,0.5172413793103449,0.44827586206896547,0.1704,0.1704,7176.378708333334,21493.207758333334,False,False,False,False
+2145.0,paralegals and legal assistants,Legal,0.525,0.45,0.2927,0.2927,444465.424475,444401.6670166667,False,False,False,False
+2160.0,miscellaneous legal support workers,Legal,0.6617366456347217,0.5459299761386004,0.09664184160034756,0.11572989181543727,192847.41134166668,216110.26198333336,False,False,False,False
+2200.0,postsecondary teachers,"Education, training and library",0.46499322355789224,0.4342706597734285,0.126690833608724,0.1839181945665352,1384643.9066666667,1360301.059080272,False,False,False,False
+2300.0,preschool and kindergarten teachers,"Education, training and library",0.23007471980074717,0.302563304275633,0.0,0.0,655798.0931583333,644451.53295,False,False,False,False
+2310.0,elementary and middle school teachers,"Education, training and library",0.32707251430954093,0.3300333994583643,0.1334,0.14236666666666667,3601251.802075,3334036.7842916665,False,False,False,False
+2320.0,secondary school teachers,"Education, training and library",0.3333333333333333,0.3373015873015873,0.14505,0.2081,1015757.2599583333,999672.0762416666,False,False,False,False
+2330.0,special education teachers,"Education, training and library",0.30802392052392047,0.30953490953490953,0.0661,0.0661,330426.22109166667,368872.7312333333,False,False,False,False
+2340.0,other teachers and instructors,"Education, training and library",0.404182839193737,0.3095461624250986,0.12420320211324927,0.12806102418771095,1017497.76945,972521.36925,False,False,False,False
+2400.0,"archivists, curators, and museum technicians","Education, training and library",0.4122807017543859,0.4184535412605588,0.18236666666666668,0.18236666666666668,47793.26775,69478.2739,False,False,False,False
+2430.0,librarians,"Education, training and library",0.5350877192982456,0.5,0.20320000000000002,0.20320000000000002,178043.66004166668,164670.44281755132,False,False,False,False
+2440.0,library technicians,"Education, training and library",0.5673076923076923,0.5288461538461539,0.054,0.054,32945.05311666667,37941.44439166667,False,False,False,False
+2550.0,"other education, training, and library workers","Education, training and library",0.4309707254825058,0.5304237192993083,0.15312891522841598,0.1593081088437143,188978.88826666668,158422.57084911538,False,False,False,False
+2540.0,teacher assistants,"Education, training and library",0.3878787878787879,0.298989898989899,0.1002,0.3688,998003.479975,1105110.554736395,False,False,False,False
+2600.0,artists and related workers,"Arts, design, entertainment, sports and media",0.4271551724137931,0.3606681034482758,0.24432499999999996,0.24432499999999996,247469.13790833333,324741.92744166666,False,False,False,False
+2630.0,designers,"Arts, design, entertainment, sports and media",0.42972429897028774,0.36974493762109056,0.12911888330477608,0.15506914855844692,983842.3432499999,949416.271725,False,False,False,False
+2700.0,actors,"Arts, design, entertainment, sports and media",0.1875,0.15625,0.1011,0.1011,40349.90149166667,55797.13551666667,False,False,False,False
+2710.0,producers and directors,"Arts, design, entertainment, sports and media",0.4695853791598472,0.4369885433715221,0.092,0.101,186519.90980833335,184783.82636666668,False,False,False,False
+2720.0,"athletes, coaches, umpires, and related workers","Arts, design, entertainment, sports and media",0.26921302583709933,0.13102815278034394,0.0,0.0,347015.1899416667,371169.8995333333,False,False,False,False
+2740.0,dancers and choreographers,"Arts, design, entertainment, sports and media",0.14613095238095236,0.10654761904761902,0.04005,0.04005,22638.161200000002,21640.086666666666,False,False,False,False
+2750.0,"musicians, singers, and related workers","Arts, design, entertainment, sports and media",0.4790537134066314,0.18763326922678014,0.00788834490575461,0.00788834490575461,202015.57801666667,237015.15014166664,False,False,False,False
+2800.0,announcers,"Arts, design, entertainment, sports and media",0.65,0.5375,0.0634,0.0634,58336.938174999996,40957.83402140026,False,False,False,False
+2810.0,"news analysts, reporters and correspondents","Arts, design, entertainment, sports and media",0.65,0.6333333333333333,0.2098,0.228,92906.94433333333,87659.41757500001,False,False,False,False
+2825.0,public relations specialists,"Arts, design, entertainment, sports and media",0.5909090909090909,0.7878787878787878,0.453,0.5242,137021.42581666666,119989.170275,False,False,False,False
+2830.0,editors,"Arts, design, entertainment, sports and media",0.6470588235294117,0.6470588235294117,0.246,0.32830000000000004,146300.23279166667,104450.57456666666,False,False,False,False
+2840.0,technical writers,"Arts, design, entertainment, sports and media",0.7,0.6333333333333333,0.47469999999999996,0.47469999999999996,61376.01926666667,53466.32719166666,False,False,False,False
+2850.0,writers and authors,"Arts, design, entertainment, sports and media",0.8771367521367521,0.7742165242165242,0.24620000000000003,0.3958,224294.78445,275793.5288583333,False,False,False,False
+2860.0,miscellaneous media and communication workers,"Arts, design, entertainment, sports and media",0.88,0.84,0.4304,0.4304,117527.50399166666,101989.57517859974,False,False,False,False
+2900.0,"broadcast and sound engineering technicians and radio operators, and media and communication equipment workers, all other","Arts, design, entertainment, sports and media",0.3858713624338624,0.22145337301587298,0.012333333333333333,0.012333333333333333,120029.91366666666,121862.08373498365,False,False,False,False
+2910.0,photographers,"Arts, design, entertainment, sports and media",0.3854166666666666,0.21875,0.195,0.195,188274.88887500003,209474.29495,False,False,False,False
+2920.0,"television, video, and motion picture camera operators and editors","Arts, design, entertainment, sports and media",0.476010101010101,0.327020202020202,0.19425,0.19425,59928.68188333333,110653.67259166668,False,False,False,False
+3000.0,chiropractors,Healthcare practitioners and technical ,0.4545454545454546,0.3181818181818182,0.0,0.0,60771.054325,56671.92118333333,False,False,False,False
+3010.0,dentists,Healthcare practitioners and technical ,0.15886363636363635,0.14897727272727274,0.007725,0.007725,162013.514825,140125.12635,False,False,False,False
+3030.0,dietitians and nutritionists,Healthcare practitioners and technical ,0.5487804878048781,0.4634146341463415,0.1328,0.367,128558.99850833333,140865.283275,False,False,False,False
+3040.0,optometrists,Healthcare practitioners and technical ,0.3,0.05,0.0,0.0,43162.38274166667,41923.03041666667,False,False,False,False
+3050.0,pharmacists,Healthcare practitioners and technical ,0.42857142857142844,0.39999999999999986,0.0896,0.0896,340766.97448333335,374837.35274166666,False,False,False,False
+3060.0,physicians and surgeons,Healthcare practitioners and technical ,0.41354587149664246,0.34107108999370134,0.032419572176656454,0.0521441015268552,1096634.8975666666,1026894.5244333333,False,False,False,False
+3110.0,physician assistants,Healthcare practitioners and technical ,0.2708333333333333,0.1101190476190476,0.0,0.0,131196.26285833333,159493.91300833333,False,False,False,False
+3120.0,podiatrists,Healthcare practitioners and technical ,0.2857142857142857,0.2857142857142857,0.0,0.0,0.0,13075.806283333333,False,False,False,False
+3150.0,occupational therapists,Healthcare practitioners and technical ,0.2890151515151515,0.34071969696969695,0.008,0.008,135844.69699166666,148731.89125833331,False,False,False,False
+3160.0,physical therapists,Healthcare practitioners and technical ,0.1914893617021276,0.3404255319148936,0.0174,0.0174,303804.66715,273329.1533083333,False,False,False,False
+3200.0,radiation therapists,Healthcare practitioners and technical ,0.2804878048780488,0.1707317073170731,0.0,0.0,16470.829416666664,15626.912058333333,False,False,False,False
+3210.0,recreational therapists,Healthcare practitioners and technical ,0.3181818181818182,0.3636363636363636,0.0,0.0,10072.275816666666,14166.711491666667,False,False,False,False
+3220.0,respiratory therapists,Healthcare practitioners and technical ,0.2023809523809523,0.19047619047619044,0.0,0.0,112184.56775,104419.14917500001,False,False,False,False
+3230.0,speech-language pathologists,Healthcare practitioners and technical ,0.45121951219512196,0.3902439024390244,0.0,0.0,179834.66876666667,170943.501475,False,False,False,False
+3245.0,"other therapists, including exercise physiologists",Healthcare practitioners and technical ,0.3656028368794326,0.4095744680851064,0.0402,0.0402,236559.9650666667,259178.640125,False,False,False,False
+3250.0,veterinarians,Healthcare practitioners and technical ,0.2702702702702703,0.22972972972972966,0.0926,0.0926,103612.05410000001,83043.68128333332,False,False,False,False
+3255.0,registered nurses,Healthcare practitioners and technical ,0.3801900070372976,0.3349831886777699,0.05949999999999999,0.05949999999999999,3239836.017091667,3361703.3056416665,False,False,False,False
+3256.0,nurse anesthetists,Healthcare practitioners and technical ,0.1666666666666666,0.125,0.0,0.0,32664.256875000003,37263.412866666666,False,False,False,False
+3258.0,nurse practitioners and nurse midwives,Healthcare practitioners and technical ,0.4814814814814814,0.3148148148148147,0.0944,0.1377,235896.70874166666,269198.6749,False,False,False,False
+3140.0,audiologists,Healthcare practitioners and technical ,0.4545454545454546,0.4545454545454546,0.0,0.0,14184.853625000002,12133.899616666667,False,False,False,False
+3260.0,"health diagnosing and treating practitioners, all other",Healthcare practitioners and technical ,0.2784844112901103,0.30899749504173685,0.007528499891711501,0.007528499891711501,34624.186725,43342.206524999994,False,False,False,False
+3300.0,clinical laboratory technologists and technicians,Healthcare practitioners and technical ,0.25429725985221674,0.12266574302134645,0.053571073652464454,0.06036663862221206,323593.9954083333,332309.92525833333,False,False,True,True
+3310.0,dental hygienists,Healthcare practitioners and technical ,0.1875,0.09375,0.0,0.0,208508.86663333335,216938.02806666668,False,False,False,False
+3320.0,diagnostic related technologists and technicians,Healthcare practitioners and technical ,0.35246956231037835,0.26426173611995674,0.00783066863293348,0.00783066863293348,398069.71105833334,442247.7292,False,False,False,False
+3400.0,emergency medical technicians and paramedics,Healthcare practitioners and technical ,0.18469377030520956,0.2013805206780028,0.0,0.0,206804.7502583333,247767.56598333336,False,False,False,False
+3420.0,health practitioner support technologists and technicians,Healthcare practitioners and technical ,0.2949442618805757,0.29114311565405376,0.04452959959699047,0.04452959959699047,710009.1225166667,784176.2862440795,False,False,False,False
+3500.0,licensed practical and licensed vocational nurses,Healthcare practitioners and technical ,0.25,0.25,0.0,0.0,686564.6713583333,588110.337525,False,False,False,False
+3510.0,medical records and health information technicians,Healthcare practitioners and technical ,0.5863778773404885,0.5351501245523106,0.5923288551995233,0.5923288551995233,184898.27443333334,220122.13449027817,False,False,False,False
+3520.0,"opticians, dispensing",Healthcare practitioners and technical ,0.2857142857142857,0.238095238095238,0.0,0.0,48675.76389166666,45696.944541666664,False,False,False,False
+3535.0,miscellaneous health technologists and technicians,Healthcare practitioners and technical ,0.29575693304141576,0.17161786170406862,0.014833333333333332,0.014833333333333332,151999.10368333335,116569.43975592063,False,False,False,False
+3540.0,other healthcare practitioners and technical occupations,Healthcare practitioners and technical ,0.3672485956156229,0.38023923205420573,0.032814538417327586,0.032814538417327586,143029.96910000002,142038.80585138852,False,False,False,False
+3600.0,"nursing, psychiatric, and home health aides",Healthcare support,0.09249688129808811,0.10272917468290706,0.0,0.008113779580746036,2085002.5390916665,1910623.6353916666,False,False,False,False
+3610.0,occupational therapy assistants and aides,Healthcare support,0.25409130060292845,0.15331610680447885,0.03305,0.03305,29725.44358333333,24321.727108333333,False,False,False,False
+3620.0,physical therapist assistants and aides,Healthcare support,0.1678321678321678,0.127039627039627,0.0,0.0,100829.11709999999,77856.51713333333,False,False,False,False
+3630.0,massage therapists,Healthcare support,0.074074074074074,0.1851851851851851,0.0,0.0,183390.49043333333,148787.50666666668,False,False,False,False
+3640.0,dental assistants,Healthcare support,0.2666666666666666,0.1,0.0,0.0,284002.87925,326522.77030000003,False,False,False,False
+3645.0,medical assistants,Healthcare support,0.358974358974359,0.141025641025641,0.0476,0.0476,596885.3815333333,540859.4587916667,False,False,False,False
+3655.0,"healthcare support workers, all other, including medical equipment preparers",Healthcare support,0.23812134502923976,0.0711500974658869,0.0,0.0,207635.41405,228226.13256666667,False,False,False,False
+3646.0,medical transcriptionists,Healthcare support,0.8749999999999999,0.2321428571428571,0.6365,0.6365,40667.21624166667,38497.130125,False,False,False,False
+3647.0,pharmacy aides,Healthcare support,0.38000000000000006,0.14,0.022,0.022,49150.40975833333,45092.27395833333,False,False,False,False
+3648.0,veterinary assistants and laboratory animal caretakers,Healthcare support,0.2222222222222222,0.1481481481481481,0.0179,0.0179,58588.731175,66687.99005000001,False,False,False,False
+3649.0,phlebotomists,Healthcare support,0.18292682926829262,0.1097560975609756,0.0,0.0,124175.21704999999,114873.311675,False,False,False,False
+3700.0,first-line supervisors of correctional officers,Protective service,0.2826086956521739,0.2826086956521739,0.0315,0.0315,43638.24535833333,47419.535299999996,False,False,False,False
+3710.0,first-line supervisors of police and detectives,Protective service,0.3289473684210526,0.3552631578947368,0.0,0.0,83212.127175,91725.541125,False,False,False,False
+3720.0,first-line supervisors of fire fighting and prevention workers,Protective service,0.4150943396226415,0.4056603773584905,0.0,0.0,42164.44885833334,62611.527725,False,False,False,False
+3740.0,firefighters,Protective service,0.1403508771929824,0.087719298245614,0.0,0.0,318304.72387499997,306907.3971416667,False,False,False,False
+3750.0,fire inspectors,Protective service,0.2536057692307693,0.3798076923076923,0.0,0.0,20932.324525,34499.14471666667,False,False,False,False
+3800.0,"bailiffs, correctional officers, and jailers",Protective service,0.24465145333903715,0.2328652500739121,0.0,0.04777836859894461,371556.6325666667,307384.13065833336,False,False,False,False
+3820.0,detectives and criminal investigators,Protective service,0.397410759175465,0.3477375565610859,0.0374,0.0653,164290.01380833334,142590.00428333334,False,False,False,False
+3840.0,miscellaneous law enforcement workers,Protective service,0.3205128205128205,0.3205128205128205,0.0,0.0,7952.590783333333,14448.191966666665,False,False,False,False
+3850.0,police officers,Protective service,0.300595238095238,0.3424158456486042,0.0617,0.0617,720290.3742583334,745686.7664666666,False,False,False,False
+3900.0,animal control workers,Protective service,0.35,0.1333333333333333,0.0,0.0,9607.819975,8575.970041666666,False,False,False,False
+3910.0,private detectives and investigators,Protective service,0.3888888888888888,0.3888888888888888,0.0,0.0,96859.09441666666,105091.24905833334,False,False,False,False
+3930.0,security guards and gaming surveillance officers,Protective service,0.3020833333333333,0.28124999999999994,0.0,0.0,937053.8157083333,836008.2483583334,False,False,False,False
+3940.0,crossing guards,Protective service,0.10526315789473678,0.2631578947368421,0.0,0.0,52352.79484166667,48017.96376666666,False,False,False,False
+3955.0,"lifeguards and other recreational, and all other protective service workers",Protective service,0.21445308732890558,0.23757890585925112,0.02855,0.02855,141112.63275833332,193310.09425833332,False,False,False,False
+3945.0,transportation security screeners,Protective service,0.26,0.23000000000000004,0.0,0.0,42980.463241666665,36866.81743333334,False,False,False,False
+4000.0,chefs and head cooks,Food preparation and serving,0.2619047619047618,0.2619047619047618,0.0,0.0,474426.9626083334,465055.7653083333,False,False,False,False
+4010.0,first-line supervisors of food preparation and serving workers,Food preparation and serving,0.5111111111111112,0.2555555555555555,0.0564,0.0564,598948.6855416667,492320.49443333334,False,False,False,False
+4020.0,cooks,Food preparation and serving,0.09105684995340166,0.10282886152940598,0.00232,0.00232,2033746.9313,2015841.6891166668,False,False,False,False
+4030.0,food preparation workers,Food preparation and serving,0.037037037037037,0.046296296296296204,0.0,0.0,1081109.1581249998,934368.5024916666,False,False,False,False
+4040.0,bartenders,Food preparation and serving,0.1944444444444444,0.1388888888888889,0.0,0.0,464425.0656416667,457304.48085833335,False,False,False,False
+4050.0,"combined food preparation and serving workers, including fast food",Food preparation and serving,0.0970394736842105,0.1154057017543859,0.0,0.0,373165.1402333334,511677.661193782,False,False,False,False
+4060.0,"counter attendants, cafeteria, food concession, and coffee shop",Food preparation and serving,0.0970394736842105,0.1154057017543859,0.0,0.0,201808.09651666667,276715.81212288473,False,False,False,False
+4110.0,waiters and waitresses,Food preparation and serving,0.183673469387755,0.2244897959183673,0.0,0.0,2046808.4674916668,1770492.5341,False,False,False,False
+4120.0,"food servers, nonrestaurant",Food preparation and serving,0.1296296296296296,0.11111111111111109,0.0,0.0,191916.05185833332,201769.11453333334,False,False,False,False
+4130.0,"miscellaneous food preparation and serving related workers, including dining room and cafeteria attendants and bartender helpers",Food preparation and serving,0.0,0.0,0.0,0.0,346856.17504166666,278096.76154166664,False,False,False,False
+4140.0,dishwashers,Food preparation and serving,0.0,0.0,0.0,0.0,265322.67251666664,236726.4243083333,False,False,False,False
+4150.0,"hosts and hostesses, restaurant, lounge, and coffee shop",Food preparation and serving,0.2285714285714285,0.3285714285714285,0.0734,0.0734,324807.85181666666,296647.857425,False,False,False,False
+4200.0,first-line supervisors of housekeeping and janitorial workers,Food preparation and serving,0.2653061224489795,0.2551020408163265,0.0436,0.0865,352084.02764166665,313339.4518833333,False,False,False,False
+4210.0,"first-line supervisors of landscaping, lawn service, and groundskeeping workers",Food preparation and serving,0.3545454545454545,0.24545454545454537,0.1083,0.1083,284750.8601333333,280323.6712,False,False,False,False
+4220.0,janitors and building cleaners,Food preparation and serving,0.0,0.0277777777777777,0.0,0.0,2262711.7890916667,2182689.1631833334,False,False,False,False
+4230.0,maids and housekeeping cleaners,Food preparation and serving,0.0,0.0588235294117647,0.0,0.0,1472964.0344166665,1362190.2003,False,False,False,False
+4240.0,pest control workers,Food preparation and serving,0.25,0.2291666666666666,0.046,0.046,96346.75901666666,99792.36407499999,False,False,False,False
+4250.0,grounds maintenance workers,Food preparation and serving,0.032401067340848945,0.03166769015120086,0.00035786044384146114,0.00035786044384146114,1274707.8125916666,1353259.695524345,False,False,False,False
+4300.0,first-line supervisors of gaming workers,Personal care and service ,0.4049688212573875,0.34690423007119914,0.028333333333333332,0.028333333333333332,210555.90200833333,150375.4446526777,False,False,False,False
+4320.0,first-line supervisors of personal service workers,Personal care and service ,0.3475240750735347,0.29014041214330893,0.010139737138749447,0.010139737138749447,212589.413425,180468.19069507878,False,False,False,False
+4340.0,animal trainers,Personal care and service ,0.1034482758620689,0.1379310344827586,0.0,0.0,62559.71155,66263.60096666667,False,False,False,False
+4350.0,nonfarm animal caretakers,Personal care and service ,0.2727272727272727,0.1818181818181818,0.0,0.0,297238.20543333335,305958.0956333333,False,False,False,False
+4400.0,gaming services workers,Personal care and service ,0.20218295218295218,0.18970893970893965,0.0,0.0,93398.14840833335,74144.439725,False,False,False,False
+4410.0,motion picture projectionists,"Arts, design, entertainment, sports and media",0.18044041531944754,0.2056036481439707,0.015475000000000001,0.015475000000000001,986.6569833333333,1103.3561236799271,False,False,False,False
+4420.0,"ushers, lobby attendants, and ticket takers",Personal care and service ,0.1428571428571428,0.1999999999999999,0.0,0.0,39122.061108333335,38824.66724166666,False,False,False,False
+4430.0,miscellaneous entertainment attendants and related workers,Personal care and service ,0.18044041531944754,0.2056036481439707,0.015475,0.015475,211152.53235,236127.08725965346,False,False,False,False
+4460.0,embalmers and funeral attendants,Personal care and service ,0.08648148148148144,0.13277777777777777,0.0,0.0,15417.677091666666,21336.70889380451,False,False,False,False
+4465.0,"morticians, undertakers, and funeral directors",Personal care and service ,0.1627906976744186,0.0930232558139534,0.0,0.0,25423.365749999997,35665.727775,False,False,False,False
+4500.0,barbers,Personal care and service ,0.1617647058823529,0.0735294117647058,0.0,0.0,136830.36454166667,123480.62321666667,False,False,False,False
+4510.0,"hairdressers, hairstylists, and cosmetologists",Personal care and service ,0.0789473684210526,0.0526315789473684,0.030400000000000003,0.030400000000000003,801517.7306499999,719285.6376416666,False,False,False,False
+4520.0,miscellaneous personal appearance workers,Personal care and service ,0.12067967545756164,0.0744198039679906,0.0,0.0,408402.907025,420702.8772666667,False,False,False,False
+4530.0,"baggage porters, bellhops, and concierges",Personal care and service ,0.3074074074074074,0.48888888888888893,0.13025,0.13025,92646.93205833335,77537.00335,False,False,False,False
+4540.0,tour and travel guides,Personal care and service ,0.32461538461538464,0.3730769230769231,0.014405557080051371,0.014405557080051371,61271.21098333333,57991.35211666667,False,False,True,True
+4600.0,childcare workers,Personal care and service ,0.1414312039312039,0.3404484029484029,0.0122,0.0122,1194614.902575,1007852.1595666666,False,False,False,False
+4610.0,personal care aides,Personal care and service ,0.2222222222222222,0.3333333333333333,0.014405557080051371,0.014405557080051371,1454986.0488666666,1406970.5695583334,False,False,True,True
+4620.0,recreation and fitness workers,Personal care and service ,0.10478251663108029,0.2412239274271244,0.0,0.0,440216.272325,393511.45209999994,False,False,False,False
+4640.0,residential advisors,Personal care and service ,0.24000000000000002,0.28,0.067,0.067,30526.733658333334,28094.414591666664,False,False,False,False
+4700.0,first-line supervisors of retail sales workers,Sales and related,0.4864864864864865,0.4054054054054054,0.2627,0.2627,3229628.6687499997,3078988.3727333336,False,False,False,False
+4710.0,first-line supervisors of non-retail sales workers,Sales and related,0.537037037037037,0.4444444444444444,0.2295,0.2295,1245226.9515083332,1202846.2364916666,False,False,False,False
+4720.0,cashiers,Sales and related,0.23560354374307857,0.3349944629014396,0.0423,0.0423,3180871.2607833333,2724410.522041667,False,False,False,False
+4740.0,counter and rental clerks,Sales and related,0.532258064516129,0.6774193548387096,0.2048,0.2048,97001.7614,82934.94496666668,False,False,False,False
+4750.0,parts salespersons,Sales and related,0.3428571428571428,0.3428571428571428,0.0,0.0,141550.17634166667,108410.97194166668,False,False,False,False
+4760.0,retail salespersons,Sales and related,0.3421052631578947,0.3552631578947368,0.3222,0.3222,3108187.3766583335,2583883.560575,False,False,False,False
+4800.0,advertising sales agents,Sales and related,0.5384615384615384,0.6923076923076923,0.1482,0.1482,190444.36643333334,129965.354175,False,False,False,False
+4810.0,insurance sales agents,Sales and related,0.5757575757575758,0.5303030303030303,0.3188,0.3188,595036.5838583334,613854.0091,False,False,False,False
+4820.0,"securities, commodities, and financial services sales agents",Sales and related,0.6057692307692307,0.5192307692307693,0.4413,0.4412,230043.56519166668,225860.3451,False,False,False,False
+4830.0,travel agents,Sales and related,0.5625,0.5625,0.4054,0.6597,81524.37474166667,71397.14435,False,False,False,False
+4840.0,"sales representatives, services, all other",Sales and related,0.6333333333333333,0.5666666666666667,0.2453715817158653,0.2544734677818186,557600.332875,616427.6835916666,False,False,True,True
+4850.0,"sales representatives, wholesale and manufacturing",Sales and related,0.5595013727953837,0.640222904741961,0.44925000000000004,0.49095000000000005,1280505.3720083332,1153966.3010166667,False,False,False,False
+4900.0,"models, demonstrators, and product promoters",Sales and related,0.18076923076923074,0.39871794871794874,0.0394,0.0394,61907.912508333335,22672.846374999997,False,False,False,False
+4920.0,real estate brokers and sales agents,Sales and related,0.46875000000000006,0.41629464285714285,0.27185000000000004,0.31855,1093024.0613499999,1181979.0206250001,False,False,False,False
+4930.0,sales engineers,Sales and related,0.5113636363636364,0.5340909090909091,0.3224,0.3224,34898.992308333334,51165.606949999994,False,False,False,False
+4940.0,telemarketers,Sales and related,0.8055555555555555,0.5277777777777778,0.2852,0.2852,49171.11365000001,38596.980833333335,False,False,False,False
+4950.0,"door-to-door sales workers, news and street vendors, and related workers",Sales and related,0.2608695652173913,0.5217391304347826,0.1758,0.1758,134477.13985833334,72733.25043333333,False,False,False,False
+5000.0,first-line supervisors of office and administrative support workers,Office and administrative support,0.4895833333333333,0.53125,0.1856,0.1856,1305622.3583583334,1196889.603475,False,False,False,False
+5010.0,"switchboard operators, including answering service",Office and administrative support,0.6290322580645161,0.4838709677419355,0.3863,0.3863,20945.689583333333,15598.319691666666,False,False,False,False
+5020.0,telephone operators,Office and administrative support,0.894736842105263,0.5526315789473684,0.0,0.0,42471.435600000004,26149.157441666666,False,False,False,False
+5100.0,bill and account collectors,Office and administrative support,0.6964285714285714,0.4285714285714285,0.2989,0.2989,115445.27233333333,103172.71728333335,False,False,False,False
+5110.0,billing and posting clerks ,Office and administrative support,0.7738095238095237,0.4166666666666666,0.1924,0.2419,458813.8921333333,462615.7398416667,False,False,False,False
+5120.0,"bookkeeping, accounting, and auditing clerks",Office and administrative support,0.8023255813953488,0.313953488372093,0.3104,0.3104,1013920.6616416667,1129615.9700083334,False,False,False,False
+5130.0,gaming cage workers,Office and administrative support,0.4193548387096774,0.4193548387096774,0.0653,0.0653,12323.628558333332,0.0,False,False,False,False
+5140.0,payroll and timekeeping clerks,Office and administrative support,0.8378378378378379,0.4864864864864865,0.0487,0.0487,154932.17295,126201.393575,False,False,False,False
+5150.0,procurement clerks,Office and administrative support,0.6142857142857143,0.4571428571428571,0.2436,0.2436,29082.702933333334,30298.082341666668,False,False,False,False
+5160.0,tellers,Office and administrative support,0.5416666666666666,0.3333333333333333,0.0231,0.0231,294200.9710083333,218311.02536666664,False,False,False,False
+5200.0,brokerage clerks,Office and administrative support,0.7666666666666666,0.8,0.1744,0.1744,2942.0405916666664,0.0,False,False,False,False
+5350.0,correspondence clerks and order clerks,Office and administrative support,0.7142857142857143,0.6,0.07480000000000002,0.07480000000000002,116840.71037500001,126952.75512500001,False,False,False,False
+5220.0,"court, municipal, and license clerks",Office and administrative support,0.7,0.5909090909090908,0.10200000000000001,0.10200000000000001,94404.64805833333,83950.085725,False,False,False,False
+5230.0,"credit authorizers, checkers, and clerks",Office and administrative support,0.65,0.5750000000000001,0.1296,0.1296,40768.741350000004,44399.643475,False,False,False,False
+5240.0,customer service representatives,Office and administrative support,0.5681818181818182,0.7045454545454546,0.7011,0.7011,2557807.1809333335,2717973.2627083333,False,False,False,False
+5250.0,"eligibility interviewers, government programs",Office and administrative support,0.68,0.62,0.0597,0.0852,70187.548175,79502.74978333333,False,False,False,False
+5260.0,file clerks,Office and administrative support,0.7941176470588235,0.4705882352941176,0.1568,0.1568,174688.71703333335,126954.9959,False,False,False,False
+5300.0,"hotel, motel, and resort desk clerks",Office and administrative support,0.5,0.3974358974358974,0.1725,0.1725,116666.28725833334,131482.26128333333,False,False,False,False
+5310.0,"interviewers, except eligibility and loan",Office and administrative support,0.6724137931034483,0.4310344827586206,0.3851,0.3851,131360.785925,171059.53398333333,False,False,False,False
+5320.0,"library assistants, clerical",Office and administrative support,0.5344827586206896,0.4396551724137931,0.0978,0.0978,87944.68750833334,76048.56661666666,False,False,False,False
+5330.0,loan interviewers and clerks,Office and administrative support,0.59375,0.5,0.2022,0.2022,115763.32081666666,169062.4558,False,False,False,False
+5340.0,new accounts clerks,Office and administrative support,0.56,0.6,0.0,0.0,22050.403325000003,14220.579324999999,False,False,False,False
+5360.0,"human resources assistants, except payroll and timekeeping",Office and administrative support,0.6206896551724138,0.4655172413793103,0.4046,0.4046,60292.37843333333,88852.20014166668,False,False,False,False
+5400.0,receptionists and information clerks,Office and administrative support,0.5333333333333333,0.5833333333333334,0.4338,0.4338,1289856.8618333333,1171094.7505083333,False,False,False,False
+5410.0,reservation and transportation ticket agents and travel clerks,Office and administrative support,0.4571428571428571,0.5285714285714286,0.2467,0.3622,118841.37478333333,111872.08645,False,False,False,False
+5500.0,cargo and freight agents,Office and administrative support,0.5273013150371642,0.4288164665523156,0.0165,0.0165,20052.221141666665,29351.21174166667,False,False,False,False
+5510.0,couriers and messengers,Office and administrative support,0.31034482758620685,0.1551724137931034,0.0412,0.0412,402621.20006666664,935687.9030083334,False,False,False,False
+5520.0,dispatchers,Office and administrative support,0.6683975825415613,0.6339304653297798,0.16981179235235655,0.16981179235235655,261018.52532500002,262963.910175,False,False,False,False
+5530.0,"meter readers, utilities",Office and administrative support,0.4374999999999999,0.3541666666666666,0.0,0.0,17202.87255,16382.414916666667,False,False,False,False
+5540.0,postal service clerks,Office and administrative support,0.3148148148148147,0.2777777777777778,0.0,0.0,95701.164125,106794.55280833332,False,False,False,False
+5550.0,postal service mail carriers,Office and administrative support,0.2307692307692307,0.3461538461538461,0.0,0.0,330514.38282500004,279579.40375,False,False,False,False
+5560.0,"postal service mail sorters, processors, and processing machine operators",Office and administrative support,0.1,0.125,0.0,0.0,76406.78704166667,58761.99591666667,False,False,False,False
+5600.0,"production, planning, and expediting clerks",Office and administrative support,0.5961538461538461,0.5192307692307693,0.0934,0.0934,296564.00759999995,212650.84754166668,False,False,False,False
+5610.0,"shipping, receiving, and traffic clerks",Office and administrative support,0.5,0.3571428571428571,0.0,0.1957,563678.9274166666,646181.342975,False,False,False,False
+5620.0,stock clerks and order fillers,Office and administrative support,0.1818181818181818,0.1909090909090909,0.0,0.0,1515070.8261583333,1725507.5736666666,False,False,False,False
+5630.0,"weighers, measurers, checkers, and samplers, recordkeeping",Office and administrative support,0.29310344827586204,0.2758620689655172,0.0,0.0,65289.27123333333,59449.412275,False,False,False,False
+5700.0,secretaries and administrative assistants,Office and administrative support,0.6464719318675255,0.5914744693844225,0.41725185036562035,0.4202401681432868,2683555.953991667,2278441.5512,False,False,False,False
+5800.0,computer operators,Office and administrative support,0.7357861863332168,0.5969636725035986,0.3106,0.3616,71740.25653333333,81771.83264983224,False,False,False,False
+5810.0,data entry keyers,Office and administrative support,0.8928571428571427,0.4999999999999999,0.6707,0.7406,249871.03135833333,237123.31179166667,False,False,False,False
+5820.0,word processors and typists,Office and administrative support,0.7432432432432433,0.4864864864864865,0.23850000000000002,0.5937,56823.260925,35453.51243333333,False,False,False,False
+5940.0,"miscellaneous office and administrative support workers, including desktop publishers",Office and administrative support,0.6451612903225806,0.4838709677419355,0.464,0.464,618084.0498416667,581816.7136083333,False,False,False,False
+5840.0,insurance claims and policy processing clerks,Office and administrative support,0.8333333333333333,0.5119047619047619,0.1467,0.41820000000000007,269163.215325,313650.17857499997,False,False,False,False
+5850.0,"mail clerks and mail machine operators, except postal service",Office and administrative support,0.2162162162162162,0.1216216216216216,0.0,0.0,68517.62733333334,52948.09943333333,False,False,False,False
+5860.0,"office clerks, general",Office and administrative support,0.5757575757575758,0.5,0.4504,0.4504,1358428.8207833334,1253343.3666,False,False,False,False
+5900.0,"office machine operators, except computer",Office and administrative support,0.3970588235294117,0.1764705882352941,0.0239,0.0239,32521.407683333335,29010.089241666665,False,False,False,False
+5910.0,proofreaders and copy markers,Office and administrative support,0.975,0.6000000000000001,0.1781,0.1781,7125.004083333333,7353.715166666666,False,False,False,False
+5920.0,statistical assistants,Office and administrative support,0.8913043478260869,0.6739130434782609,0.5099,0.5634,58435.16031666667,16810.664891666667,False,False,False,False
+6005.0,"first-line supervisors of farming, fishing, and forestry workers","Farming, fishing and forestry",0.2807017543859649,0.1578947368421052,0.0,0.0,51140.46524166667,52065.789091666666,False,False,False,False
+6010.0,agricultural inspectors,"Farming, fishing and forestry",0.2916666666666666,0.2916666666666666,0.0,0.0,18033.528208333333,13746.781633333332,False,False,False,False
+6050.0,"miscellaneous agricultural workers, including animal breeders","Farming, fishing and forestry",0.06845238095238093,0.049851190476190466,0.0067666666666666665,0.0067666666666666665,877954.1749666667,763307.8556666666,False,False,False,False
+6040.0,"graders and sorters, agricultural products","Farming, fishing and forestry",0.1,0.05,0.0,0.0,87971.09584166667,48121.843525000004,False,False,False,False
+6100.0,fishing and hunting workers,"Farming, fishing and forestry",0.043859649122807,0.0087719298245614,0.00544402172325297,0.00544402172325297,36543.08664166667,32038.076825,False,False,True,True
+6120.0,forest and conservation workers,"Farming, fishing and forestry",0.0434782608695652,0.0652173913043478,0.0,0.0,20905.192241666668,15167.38375,False,False,False,False
+6130.0,logging workers,"Farming, fishing and forestry",0.14309210526315785,0.1151315789473684,0.0,0.0,66428.36840833334,56346.63091666667,False,False,False,False
+6200.0,first-line supervisors of construction trades and extraction workers,Construction and extraction,0.41666666666666663,0.23333333333333334,0.029600000000000005,0.051899999999999995,681174.2694833333,661343.8546916667,False,False,False,False
+6210.0,boilermakers,Construction and extraction,0.0303030303030303,0.0,0.0,0.0,24266.16275,14630.266641666667,False,False,False,False
+6220.0,"brickmasons, blockmasons, stonemasons, and reinforcing iron and rebar workers",Construction and extraction,0.0192307692307692,0.0,0.0,0.0,158302.05111666667,128230.74408333334,False,False,False,False
+6230.0,carpenters,Construction and extraction,0.1444444444444444,0.0888888888888888,0.0,0.0,1292979.4066916667,1282132.1757083333,False,False,False,False
+6240.0,"carpet, floor, and tile installers and finishers",Construction and extraction,0.05535714285714285,0.0171875,0.0,0.0,169293.76409166667,146899.79058333332,False,False,False,False
+6250.0,"cement masons, concrete finishers, and terrazzo workers",Construction and extraction,0.0,0.01136363636363635,0.0,0.0,64776.8699,70344.01367500001,False,False,False,False
+6260.0,construction laborers,Construction and extraction,0.05,0.025,0.0281,0.0281,2050448.6313416667,2227014.6399416667,False,False,False,False
+6300.0,"paving, surfacing, and tamping equipment operators",Construction and extraction,0.0181159420289855,0.0289855072463768,0.0,0.0,22576.955091666667,20962.969412555238,False,False,False,False
+6320.0,"construction equipment operators except paving, surfacing, and tamping equipment operators",Construction and extraction,0.0181159420289855,0.0289855072463768,0.0,0.0,375450.1978833333,348609.94240411144,False,False,False,False
+6330.0,"drywall installers, ceiling tile installers, and tapers",Construction and extraction,0.0208333333333333,0.01041666666666665,0.0,0.0,177765.13866666667,160332.65553333334,False,False,False,False
+6355.0,electricians,Construction and extraction,0.1463414634146341,0.1463414634146341,0.0,0.0,914569.8224583333,918732.8250833334,False,False,False,False
+6360.0,glaziers,Construction and extraction,0.0833333333333333,0.03125,0.0,0.0,38427.64239166666,31838.55244166667,False,False,False,False
+6400.0,insulation workers,Construction and extraction,0.0477272727272727,0.0727272727272727,0.02195,0.02195,58746.56210833334,52104.51651666666,False,False,False,False
+6420.0,painters and paperhangers,Construction and extraction,0.042084942084942054,0.01428571428571425,0.0,0.0,604680.6158500001,643276.711625,False,False,False,False
+6440.0,"pipelayers, plumbers, pipefitters, and steamfitters",Construction and extraction,0.07222275203465772,0.05933555218667386,0.010693890424414274,0.010693890424414274,637232.16745,662104.6662583334,False,False,False,False
+6460.0,plasterers and stucco masons,Construction and extraction,0.0769230769230769,0.0384615384615384,0.0,0.0,22729.41418333333,23051.1251,False,False,False,False
+6515.0,roofers,Construction and extraction,0.04,0.0,0.0157,0.0157,222647.21245833335,207999.6188666667,False,False,False,False
+6520.0,sheet metal workers,Construction and extraction,0.0657894736842105,0.0394736842105263,0.0,0.0,139668.16241666666,130869.19291666667,False,False,False,False
+6530.0,structural iron and steel workers,Construction and extraction,0.0285714285714285,0.0,0.0491,0.0491,65752.53493333333,65929.60900833334,False,False,False,False
+6765.0,"miscellaneous construction workers, including solar photovoltaic installers, septic tank servicers and sewer pipe cleaners",Construction and extraction,0.11629143769788776,0.12839035634767196,0.0,0.0,57779.805191666666,66251.84248333333,False,False,False,False
+6600.0,"helpers, construction trades",Construction and extraction,0.0040650406504065,0.0,0.0,0.0,49860.85765833333,54027.32006666667,False,False,False,False
+6660.0,construction and building inspectors,Construction and extraction,0.33410428931875524,0.28238015138772077,0.0481,0.0481,104890.45686666667,112727.886375,False,False,False,False
+6700.0,elevator installers and repairers,Construction and extraction,0.1842105263157894,0.0789473684210526,0.0,0.0,19791.3797,43284.06595833333,False,False,False,False
+6710.0,fence erectors,Construction and extraction,0.0512820512820512,0.0256410256410256,0.0,0.0,41359.81459166667,47743.20282500001,False,False,False,False
+6720.0,hazardous materials removal workers,Construction and extraction,0.0806451612903225,0.032258064516129,0.0,0.0,39612.76416666667,25471.269608333332,False,False,False,False
+6730.0,highway maintenance workers,Construction and extraction,0.0161290322580645,0.0,0.0,0.0,112846.21528333332,107438.53910833334,False,False,False,False
+6740.0,rail-track laying and maintenance equipment operators,Construction and extraction,0.0,0.0,0.0,0.0,4201.839275,16719.982916666664,False,False,False,False
+6800.0,"derrick, rotary drill, and service unit operators, and roustabouts, oil, gas, and mining",Construction and extraction,0.0390492359932088,0.057159026598754936,0.0,0.0,36674.706775,35738.44465,False,False,False,False
+6820.0,"earth drillers, except oil and gas",Construction and extraction,0.1363636363636363,0.1136363636363636,0.0,0.0,22045.38478333333,30097.12226666667,False,False,False,False
+6830.0,"explosives workers, ordnance handling experts, and blasters",Construction and extraction,0.1354166666666666,0.11458333333333329,0.0,0.0,7750.722675,6852.149858333333,False,False,False,False
+6840.0,mining machine operators,Construction and extraction,0.016905554027030152,0.05426712131682377,0.0,0.0,55854.861475000005,47192.23052897831,False,False,False,False
+6940.0,"miscellaneous extraction workers, including roof bolters and helpers",Construction and extraction,0.03846153846153845,0.07107023411371235,0.0,0.0,49733.83591666666,36851.12284602169,False,False,False,False
+7000.0,"first-line supervisors of mechanics, installers, and repairers","Installation, maintenance and repair",0.4102564102564102,0.2692307692307692,0.1015,0.1015,272078.85743333335,244930.49440833332,False,False,False,False
+7010.0,"computer, automated teller, and office machine repairers","Installation, maintenance and repair",0.3673469387755101,0.20408163265306123,0.10670000000000002,0.10670000000000002,183422.10496666667,177300.7160416667,False,False,False,False
+7020.0,radio and telecommunications equipment installers and repairers,"Installation, maintenance and repair",0.19419642857142852,0.14322916666666666,0.01665,0.0249,131070.156625,111664.17335833334,False,False,False,False
+7030.0,avionics technicians,"Installation, maintenance and repair",0.24,0.14,0.0,0.0,13516.280275,7745.896100000001,False,False,False,False
+7040.0,"electric motor, power tool, and related repairers","Installation, maintenance and repair",0.1057692307692307,0.0192307692307692,0.0,0.0,15781.418241666666,20404.292866666667,False,False,False,False
+7100.0,"electrical and electronics repairers, transportation equipment, and industrial and utility","Installation, maintenance and repair",0.3238461538461539,0.22102564102564096,0.0,0.0,23301.673833333334,24614.167508333336,False,False,False,False
+7110.0,"electronic equipment installers and repairers, motor vehicles","Installation, maintenance and repair",0.1666666666666666,0.125,0.0,0.0,8567.004466666667,0.0,False,False,False,False
+7120.0,electronic home entertainment equipment installers and repairers,"Installation, maintenance and repair",0.23809523809523803,0.0952380952380952,0.0,0.0,32320.015333333333,25708.24685,False,False,False,False
+7130.0,security and fire alarm systems installers,"Installation, maintenance and repair",0.1666666666666666,0.1833333333333333,0.0303,0.0303,58089.51718333334,67354.78048333334,False,False,False,False
+7140.0,aircraft mechanics and service technicians,"Installation, maintenance and repair",0.1343283582089552,0.059701492537313404,0.0,0.0,151636.25948333333,148846.69970833333,False,False,False,False
+7150.0,automotive body and related repairers,"Installation, maintenance and repair",0.0425531914893617,0.0425531914893617,0.0,0.0,125623.061025,151500.59775833334,False,False,False,False
+7160.0,automotive glass installers and repairers,"Installation, maintenance and repair",0.0,0.0,0.0,0.0,20502.441450000002,27292.046741666665,False,False,False,False
+7200.0,automotive service technicians and mechanics,"Installation, maintenance and repair",0.0818181818181818,0.0727272727272727,0.0,0.0,880457.8383166665,927379.6166249999,False,False,False,False
+7210.0,bus and truck mechanics and diesel engine specialists,"Installation, maintenance and repair",0.0,0.0,0.0,0.0,346983.00303333334,346766.2615083333,False,False,False,False
+7220.0,heavy vehicle and mobile equipment service technicians and mechanics,"Installation, maintenance and repair",0.10405293631100081,0.12086435070306033,0.0,0.0,211468.76855,224180.30045833334,False,False,False,False
+7240.0,small engine mechanics,"Installation, maintenance and repair",0.08516483516483514,0.048534798534798494,0.0,0.0,44604.8859,51089.053308333336,False,False,False,False
+7260.0,"miscellaneous vehicle and mobile equipment mechanics, installers, and repairers","Installation, maintenance and repair",0.054684778822709834,0.05329153605015673,0.0,0.0,73494.97568333334,81385.68633333333,False,False,False,False
+7300.0,control and valve installers and repairers,"Installation, maintenance and repair",0.1336580086580086,0.06980519480519475,0.0,0.0,22020.971758333337,18252.448283333335,False,False,False,False
+7315.0,"heating, air conditioning, and refrigeration mechanics and installers","Installation, maintenance and repair",0.1052631578947368,0.1403508771929824,0.0191,0.0191,465194.2642416667,471586.1832,False,False,False,False
+7320.0,home appliance repairers,"Installation, maintenance and repair",0.1454545454545454,0.10909090909090899,0.0,0.0,50513.641841666664,45693.15795833333,False,False,False,False
+7330.0,industrial and refractory machinery mechanics,"Installation, maintenance and repair",0.13709677419354835,0.0725806451612903,0.01195,0.01195,406881.9466166667,401029.93945,False,False,False,False
+7350.0,"maintenance workers, machinery","Installation, maintenance and repair",0.1428571428571428,0.11428571428571421,0.0,0.0,20809.191433333333,18554.919383333334,False,False,False,False
+7360.0,millwrights,"Installation, maintenance and repair",0.0217391304347826,0.0434782608695652,0.0,0.0,51801.186324999995,40360.45765833333,False,False,False,False
+7410.0,electrical power-line installers and repairers,"Installation, maintenance and repair",0.0,0.0,0.0,0.0,133608.14660833334,118511.08787500001,False,False,False,False
+7420.0,telecommunications line installers and repairers,"Installation, maintenance and repair",0.03125,0.03125,0.0,0.0,184024.2195,133698.632025,False,False,False,False
+7430.0,precision instrument and equipment repairers,"Installation, maintenance and repair",0.1906595365418894,0.11984848484848482,0.010299999999999998,0.010299999999999998,68599.03558333333,53471.21944166667,False,False,False,False
+7340.0,"maintenance and repair workers, general","Installation, maintenance and repair",0.1372549019607843,0.0784313725490196,0.0,0.0,578091.6045416667,645416.0931416667,False,False,False,False
+7630.0,"miscellaneous installation, maintenance, and repair workers, including wind turbine service technicians","Installation, maintenance and repair",0.1433002481389578,0.1724565756823821,0.0,0.0,194630.93739166667,189210.08265,False,False,False,False
+7510.0,"coin, vending, and amusement machine servicers and repairers","Installation, maintenance and repair",0.3214285714285714,0.1964285714285714,0.0,0.0,27557.73635833333,36595.407,False,False,False,False
+7540.0,locksmiths and safe repairers,"Installation, maintenance and repair",0.08,0.08,0.0,0.0,31840.683325,18936.04069166667,False,False,False,False
+7560.0,riggers,"Installation, maintenance and repair",0.0,0.037037037037037,0.0,0.0,11961.264675,10240.000891666667,False,False,False,False
+7610.0,"helpers--installation, maintenance, and repair workers ","Installation, maintenance and repair",0.0333333333333333,0.0,0.0,0.0,19429.578908333333,14656.405366666666,False,False,False,False
+7700.0,first-line supervisors of production and operating workers,Production,0.4,0.225,0.0,0.0,843249.915875,798557.4934083334,False,False,False,False
+7710.0,"aircraft structure, surfaces, rigging, and systems assemblers",Production,0.025,0.025,0.0494,0.0494,7963.309,0.0,False,False,False,False
+7720.0,"electrical, electronics, and electromechanical assemblers",Production,0.12127687127687124,0.0655270655270655,0.0,0.0,100859.05475833332,101877.79910833335,False,False,False,False
+7730.0,engine and other machine assemblers,Production,0.0952380952380952,0.0,0.0,0.0663,9242.41715,8437.6252,False,False,False,False
+7740.0,structural metal fabricators and fitters,Production,0.0227272727272727,0.0227272727272727,0.0,0.0,25050.707175,20199.508250000003,False,False,False,False
+7750.0,miscellaneous assemblers and fabricators,Production,0.10537581699346403,0.057189542483660094,0.0196,0.0196,1000293.7192166667,1051617.0639833333,False,False,False,False
+7800.0,bakers,Production,0.2647058823529412,0.1176470588235294,0.0,0.0,227681.898625,230174.2985,False,False,False,False
+7810.0,"butchers and other meat, poultry, and fish processing workers",Production,0.043859649122806994,0.0087719298245614,0.0,0.0,296560.51680833334,251999.454375,False,False,False,False
+7830.0,"food and tobacco roasting, baking, and drying machine operators and tenders",Production,0.0666666666666666,0.0666666666666666,0.0,0.0,16972.5336,9458.00385,False,False,False,False
+7840.0,food batchmakers,Production,0.11538461538461528,0.1538461538461538,0.0,0.0,81568.14413333334,94659.46238333332,False,False,False,False
+7850.0,food cooking machine operators and tenders,Production,0.1290322580645161,0.032258064516129,0.0,0.0,3305.705391666667,12974.379816666667,False,False,False,False
+7900.0,computer control programmers and operators,Production,0.5267857142857142,0.26857142857142857,0.0711,0.14985,107564.90793333332,61793.31270344404,False,False,False,False
+7920.0,"extruding and drawing machine setters, operators, and tenders, metal and plastic",Production,0.07965686274509799,0.06617647058823524,0.0,0.0,12714.250775,11685.31234463244,False,False,False,False
+7930.0,"forging machine setters, operators, and tenders, metal and plastic",Production,0.07965686274509799,0.06617647058823524,0.0,0.0,0.0,0.0,False,False,False,False
+7940.0,"rolling machine setters, operators, and tenders, metal and plastic",Production,0.07965686274509799,0.06617647058823524,0.0,0.0,20154.169566666667,18523.133655367554,False,False,False,False
+7950.0,"machine tool cutting setters, operators, and tenders, metal and plastic",Production,0.041725495000348306,0.03331973141421607,0.0,0.0,120180.88443333334,97877.40936666667,False,False,False,False
+8030.0,machinists,Production,0.23469387755102036,0.1326530612244897,0.0,0.0,374009.85267500003,312783.97336666664,False,False,False,False
+8040.0,"metal furnace operators, tenders, pourers, and casters",Production,0.0520833333333333,0.0208333333333333,0.0,0.0,22768.576416666667,17610.41595,False,False,False,False
+8100.0,"model makers, patternmakers, and molding machine setters, metal and plastic",Production,0.04069767441860465,0.01744186046511625,0.0,0.0,45134.270358333335,19792.967775,False,False,False,False
+8220.0,"miscellaneous metal workers and plastic workers, including multiple machine tool setters",Production,0.10939389468161842,0.07873795002951009,0.0,0.005,436260.48915000004,386952.3343583333,False,False,False,False
+8130.0,tool and die makers,Production,0.1875,0.109375,0.0,0.0,55569.3292,40430.37195,False,False,False,False
+8140.0,"welding, soldering, and brazing workers",Production,0.07820855614973254,0.0480169340463458,0.0,0.0,592133.5492583333,550068.8326,False,False,False,False
+8250.0,prepress technicians and workers,Production,0.43750000000000006,0.10937500000000001,0.10179999999999999,0.10179999999999999,26777.377233333333,20564.781383333335,False,False,False,False
+8255.0,printing press operators,Production,0.2875,0.125,0.0,0.0,132439.61161666666,151150.77140833333,False,False,False,False
+8256.0,print binding and finishing workers,Production,0.0897435897435897,0.0641025641025641,0.0,0.0,13785.45345,6754.122541666667,False,False,False,False
+8300.0,laundry and dry-cleaning workers,Production,0.05,0.05,0.0,0.0,134165.31914166667,115298.73653333333,False,False,False,False
+8310.0,"pressers, textile, garment, and related materials",Production,0.0104166666666666,0.0208333333333333,0.0,0.0,27937.314241666667,21315.4907,False,False,False,False
+8320.0,sewing machine operators,Production,0.0813953488372093,0.0232558139534883,0.0,0.0,179157.51554999998,130466.70490833333,False,False,False,False
+8330.0,shoe and leather workers,Production,0.07289002557544755,0.04028132992327365,0.0,0.0,6631.626391666668,11031.803675000001,False,False,False,False
+8350.0,"tailors, dressmakers, and sewers",Production,0.06628787878787876,0.05492424242424235,0.0171,0.0171,86568.04751666666,57390.38619166667,False,False,False,False
+8400.0,"textile bleaching and dyeing, and cutting machine setters, operators, and tenders",Production,0.14014332706766916,0.11442669172932327,0.017075,0.017075,3655.387725,2888.170853975766,False,False,False,False
+8410.0,"textile knitting and weaving machine setters, operators, and tenders",Production,0.14014332706766913,0.11442669172932327,0.017075,0.017075,9279.036266666668,7331.490970187239,False,False,False,False
+8420.0,"textile winding, twisting, and drawing out machine setters, operators, and tenders",Production,0.14014332706766916,0.11442669172932327,0.017075,0.017075,10588.6407,8366.226992503662,False,False,False,False
+8460.0,"miscellaneous textile, apparel, and furnishings workers except upholsterers",Production,0.26885775862068967,0.13685344827586204,0.0,0.0,20356.186866666667,19216.51945,False,False,False,False
+8450.0,upholsterers,Production,0.1911764705882352,0.088235294117647,0.0,0.0,30526.424791666668,17603.49575,False,False,False,False
+8500.0,cabinetmakers and bench carpenters,Production,0.11764705882352941,0.0441176470588235,0.0,0.0,65071.616525,70557.78543333332,False,False,False,False
+8510.0,furniture finishers,Production,0.028571428571428505,0.0714285714285714,0.0,0.0,18113.189308333334,14139.331325,False,False,False,False
+8550.0,"miscellaneous woodworkers, including model makers and patternmakers",Production,0.2051282051282051,0.2179487179487179,0.015049999999999997,0.015049999999999997,22665.266825,25180.650458333334,False,False,False,False
+8530.0,"sawing machine setters, operators, and tenders, wood",Production,0.0588235294117647,0.014705882352941098,0.0,0.0,32969.81119166667,26790.003125,False,False,False,False
+8540.0,"woodworking machine setters, operators, and tenders, except sawing",Production,0.0652173913043478,0.0326086956521739,0.0,0.0,12275.123866666667,15180.540358333334,False,False,False,False
+8600.0,"power plant operators, distributors, and dispatchers",Production,0.2828035254505843,0.15422030765168016,0.008566666666666667,0.008566666666666667,42516.575833333336,23211.52740833333,False,False,False,False
+8610.0,stationary engineers and boiler operators,Production,0.1627906976744186,0.1046511627906976,0.0,0.0,52495.312008333334,84841.5704,False,False,False,False
+8620.0,water and wastewater treatment plant and system operators,Production,0.125,0.125,0.0,0.0,110140.18292499999,93203.62899166667,False,False,False,False
+8630.0,miscellaneous plant and system operators,Production,0.13374542433231457,0.12036323497832639,0.028200000000000003,0.028200000000000003,50455.66721666666,38044.09420833333,False,False,False,False
+8640.0,"chemical processing machine setters, operators, and tenders",Production,0.14751552795031048,0.07546583850931675,0.0,0.0,73031.98323333333,73259.89091666667,False,False,False,False
+8650.0,"crushing, grinding, polishing, mixing, and blending workers",Production,0.08497783497783497,0.06670956670956667,0.014166666666666666,0.014166666666666666,90064.62108333333,76321.98899166666,False,False,False,False
+8710.0,cutting workers,Production,0.03409090909090905,0.0284090909090909,0.01605,0.01605,59667.727133333334,57247.387825000005,False,False,False,False
+8720.0,"extruding, forming, pressing, and compacting machine setters, operators, and tenders",Production,0.075,0.075,0.0,0.0,26651.393500000002,12028.6054,False,False,False,False
+8730.0,"furnace, kiln, oven, drier, and kettle operators and tenders",Production,0.16,0.04,0.0,0.0,17081.800766666667,9880.950875,False,False,False,False
+8740.0,"inspectors, testers, sorters, samplers, and weighers",Production,0.4166666666666665,0.17708333333333326,0.0324,0.0324,800801.484475,780164.5475916667,False,False,False,False
+8750.0,jewelers and precious stone and metal workers,Production,0.2053571428571428,0.1339285714285714,0.0,0.0,40296.20716666667,64903.95544166666,False,False,False,False
+8760.0,"medical, dental, and ophthalmic laboratory technicians",Production,0.09111590038314174,0.06920498084291184,0.0,0.0,90714.02522499999,95490.64864166667,False,False,False,False
+8800.0,packaging and filling machine operators and tenders,Production,0.0,0.075,0.0,0.0,261635.52644166668,304426.3609166667,False,False,False,False
+8810.0,painting workers,Production,0.0217391304347826,0.0201406649616368,0.0,0.0101,171055.30105833334,172906.609625,False,False,False,False
+8965.0,"miscellaneous production workers, including semiconductor processors",Production,0.238059115206384,0.06509631691491122,0.0008957968308847905,0.001887976865092628,1145329.8263666667,1267429.7400965558,False,False,False,False
+8830.0,photographic process workers and processing machine operators,Production,0.37999999999999995,0.17,0.0108,0.0108,13428.492941666666,14346.441574999999,False,False,False,False
+8850.0,adhesive bonding machine operators and tenders,Production,0.064516129032258,0.0,0.0,0.0,10069.885533333332,4471.78645,False,False,False,False
+8910.0,etchers and engravers,Production,0.1363636363636363,0.030303030303030304,0.0,0.0,7876.471966666667,2456.744975,False,False,False,False
+8920.0,"molders, shapers, and casters, except metal and plastic",Production,0.07098155467720682,0.046565191430258876,0.0,0.0,30742.741341666668,24484.05215,False,False,False,False
+8930.0,"paper goods machine setters, operators, and tenders",Production,0.0,0.0263157894736842,0.0,0.0,23682.191024999996,19640.144866666666,False,False,False,False
+8940.0,tire builders,Production,0.0192307692307692,0.0,0.0,0.0,8448.035483333333,8489.542524999999,False,False,False,False
+8950.0,helpers--production workers,Production,0.0888888888888888,0.0555555555555555,0.0393,0.0393,54969.31509166667,65760.17504166666,False,False,False,False
+9000.0,supervisors of transportation and material moving workers,Transportation and material moving,0.31550870988257557,0.2585045449609878,0.0,0.0,205358.89130833335,194811.1378362321,False,False,False,False
+9030.0,aircraft pilots and flight engineers,Transportation and material moving,0.2954545454545454,0.22159090909090912,0.0,0.0,141109.31550833335,186834.20800833334,False,False,False,False
+9040.0,air traffic controllers and airfield operations specialists,Transportation and material moving,0.3533813747228381,0.3180432372505543,0.0238,0.0319,42507.244675,34811.299783333336,False,False,False,False
+9050.0,flight attendants,Transportation and material moving,0.1666666666666666,0.1458333333333333,0.0913,0.0913,109966.13654166665,116421.48885833334,False,False,False,False
+9110.0,"ambulance drivers and attendants, except emergency medical technicians",Transportation and material moving,0.0909090909090909,0.0454545454545454,0.0,0.0,14898.612883333333,15406.694324999999,False,False,False,False
+9120.0,bus drivers,Transportation and material moving,0.2823590520314206,0.17159549480874217,0.0,0.0,544985.440475,494197.82143272576,False,False,False,False
+9130.0,driver/sales workers and truck drivers,Transportation and material moving,0.32585470085470086,0.18732193732193728,0.009366666666666667,0.009366666666666667,3604183.5475083333,3538269.3912083334,False,False,False,False
+9140.0,taxi drivers and chauffeurs,Transportation and material moving,0.27767706842066603,0.24120509149702413,0.0,0.0,788703.8176333333,512977.57278394094,False,False,False,False
+9200.0,locomotive engineers and operators,Transportation and material moving,0.2451298701298701,0.14448051948051946,0.0,0.0,41625.406258333336,51636.56404999999,False,False,False,False
+9260.0,"subway, streetcar, and other rail transportation workers",Transportation and material moving,0.28787878787878785,0.12310606060606054,0.0,0.0,8948.6704,17812.69913333333,False,False,False,False
+9240.0,railroad conductors and yardmasters,Transportation and material moving,0.2777777777777778,0.2083333333333333,0.0,0.0,53961.94920833333,38368.276966666665,False,False,False,False
+9300.0,"sailors and marine oilers, and ship engineers",Transportation and material moving,0.0425531914893617,0.0106382978723404,0.0,0.0,24963.38321666667,30679.310500000003,False,False,False,False
+9310.0,ship and boat captains and operators,Transportation and material moving,0.1318181818181818,0.16906158357771256,0.0,0.0,45067.68759166667,40924.63628333333,False,False,False,False
+9420.0,"miscellaneous transportation workers, including bridge and lock tenders and traffic technicians",Transportation and material moving,0.3286106335100688,0.2391930060811026,0.0,0.0,38493.575958333335,57592.261509933975,False,False,False,False
+9350.0,parking lot attendants,Transportation and material moving,0.1071428571428571,0.125,0.0,0.0,83655.60058333333,68330.218125,False,False,False,False
+9360.0,automotive and watercraft service attendants   ,Transportation and material moving,0.13466183574879226,0.08816425120772944,0.0,0.0,88467.05199166667,79258.69027339936,False,False,False,False
+9410.0,transportation inspectors,Transportation and material moving,0.41257575757575765,0.23439393939393938,0.0,0.0,41107.08723333333,44263.498824999995,False,False,False,False
+9415.0,"transportation attendants, except flight attendants",Transportation and material moving,0.2222222222222222,0.1388888888888889,0.1169,0.1169,43471.98144166667,21193.481216666667,False,False,False,False
+9560.0,"conveyor operators and tenders, and hoist and winch operators",Transportation and material moving,0.034482758620689634,0.0777230432402846,0.0,0.0,11261.414850000001,11056.45770438533,False,False,False,False
+9510.0,crane and tower operators,Transportation and material moving,0.1842105263157894,0.0263157894736842,0.0,0.0,63009.02324166667,60096.41539166667,False,False,False,False
+9520.0,"dredge, excavating, and loading machine operators",Transportation and material moving,0.04709812201398608,0.09386603602689174,0.0,0.0,27873.079941666667,26942.70379985923,False,False,False,False
+9600.0,industrial truck and tractor operators,Transportation and material moving,0.03125,0.03125,0.0,0.0,570109.671,634525.4095083334,False,False,False,False
+9610.0,cleaners of vehicles and equipment,Transportation and material moving,0.0833333333333333,0.0,0.0,0.0,345529.9867666667,351113.90031666664,False,False,False,False
+9620.0,"laborers and freight, stock, and material movers, hand",Transportation and material moving,0.0417391304347826,0.040869565217391296,0.0,0.0,2239820.700883333,2246974.185066667,False,False,False,False
+9630.0,machine feeders and offbearers,Transportation and material moving,0.0909090909090909,0.0909090909090909,0.0,0.0,24109.192941666668,23804.810558333334,False,False,False,False
+9640.0,"packers and packagers, hand",Transportation and material moving,0.09999999999999999,0.09999999999999999,0.0,0.0,627645.39825,720015.6719333334,False,False,False,False
+9650.0,pumping station operators,Transportation and material moving,0.17307692307692304,0.08119658119658117,0.0,0.0,16408.331524999998,18982.8945,False,False,False,False
+9720.0,refuse and recyclable material collectors,Transportation and material moving,0.1964285714285714,0.2321428571428571,0.0,0.0,99352.00460833334,113110.648175,False,False,False,False
+9750.0,"miscellaneous material moving workers, including mine shuttle car operators, and tank car, truck, and ship loaders",Transportation and material moving,0.0714285714285714,0.125,0.0,0.0,48818.288291666664,45822.46578742211,False,False,False,False

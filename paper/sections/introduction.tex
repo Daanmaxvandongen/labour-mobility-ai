@@ -1,0 +1,64 @@
+\section{Introduction}
+
+Has generative AI reduced the demand for labour in the occupations most exposed to it? Four years after the release
+of ChatGPT, most of the evidence says that it has not, at least not visibly. \citet{gimbel2025} find that the
+occupational mix of US employment has been stable and that measures of exposure are unrelated to changes in employment
+or unemployment. \citet{massenkoff2026} find no systematic rise in unemployment among workers in highly exposed
+occupations. In Danish administrative data, \citet{humlum2025} estimate effects on earnings and hours that are close
+to zero and rule out effects larger than two percent. The main exception concerns workers at the start of their
+careers: \citet{brynjolfsson2025} document a relative fall in employment of 22 to 25 year olds in the most exposed
+occupations, which they present as a descriptive early indicator.
+
+All of these studies compare workers or occupations that differ in exposure. This paper is about what such comparisons
+can and cannot say. There are two separate problems.
+
+The first is one of power. A point estimate near zero with a wide interval rules out little.
+\citet{meng2026} re-estimate two published designs on a common scale and conclude that neither excludes a full
+conversion of reported time savings from AI into lower employment. The right question to put to a null result is how large an
+effect it still allows.
+
+The second is one of identification. A comparison across occupations identifies relative effects. Anything that
+moves all occupations together is absorbed by the intercept, a problem that macroeconomists who work with regional data
+call the missing intercept \citep{nakamura2018,chodorow2020,wolf2023}. For AI the missing piece has a concrete form.
+Workers who lose jobs in exposed occupations do not disappear from the labour market. They look for work in the
+occupations their experience gives access to, compete there with other job seekers, and find jobs or not depending on
+whether demand has moved elsewhere or has simply gone. \citet{meng2026} name this channel and set it aside:
+their bounds assume no spillovers between occupations. In the Danish data of \citet{humlum2025}, adopters of AI tools
+do change occupation.
+
+I address both problems with a model that was built for the second one. The model of \citet{delrio2021} represents
+the US labour market as a network of 464 occupations in which the unemployed search along empirically measured
+mobility links, and its authors use it to study automation scenarios. I take that model through three steps.
+
+\emph{Replicate.} I rebuild the model from the equations, in a reference implementation and in a differentiable one,
+and reproduce the published results to floating-point precision (Section~\ref{sec:model}).
+
+\emph{Recalibrate.} With gradients available, I estimate the model's parameters jointly with a latent path of
+aggregate demand on monthly US unemployment and job openings from 2001 to 2019 (Section~\ref{sec:calibration}). The
+separation and vacancy rates of the original calibration are confirmed. The speeds at which employment adjusts to
+demand turn out not to be identified by aggregate data, and I carry that uncertainty through the rest of the paper.
+
+\emph{Estimate and simulate.} I build a panel of the model's 464 occupations from the Current Population Survey,
+January 2015 to November 2026 (Section~\ref{sec:data}), start the model from the observed state of 2022, and estimate
+the size of a demand shock proportional to AI exposure from employment changes to 2026
+(Section~\ref{sec:estimation}). I then use the model to ask what a comparison across occupations recovers when a shock
+of known size is fed in (Section~\ref{sec:spillovers}).
+
+\input{sections/findings}
+
+\paragraph{Related work.} The paper joins three literatures. The first measures the exposure of occupations to AI
+\citep{frey2017,felten2021,eloundou2024,handa2025,massenkoff2026} and relates it to labour market outcomes
+\citep{acemoglu2022jole,brynjolfsson2025,gimbel2025,humlum2025}. I take the exposure measures as given and
+contribute an estimate with a structural interpretation, a bound in the spirit of \citet{meng2026}, and an account of
+what the cross-section leaves out. The second studies how workers move between occupations and how the structure of
+those moves shapes adjustment to shocks \citep{gathmann2010,mealy2018,frank2019,moro2021,delrio2021}. I add a
+harmonised panel that extends the occupations of \citet{delrio2021} to 2026 and a first confrontation of their model
+with data from the period of generative AI. The third develops differentiable simulators and gradient-based Bayesian
+inference for agent-based models \citep{dyer2024,quera2023bayes,blackbirds2023,knoblauch2019}. This paper is a small
+application of those methods to a labour market model and real data: a calibration with 150 unknowns and a
+six-parameter posterior, both solved through the simulator on a laptop. A fourth, older, literature combines
+cross-sectional estimates with a model to recover aggregate effects
+\citep{acemoglu2020robots,beraja2019}; the simulations in Section~\ref{sec:spillovers} follow that logic.
+
+The code is public as a documented and tested Python package, together with the data, so that every estimate in the
+paper can be reproduced with one command.

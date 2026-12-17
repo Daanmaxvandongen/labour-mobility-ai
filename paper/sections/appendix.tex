@@ -1,0 +1,81 @@
+\section{Data construction}\label{app:data}
+
+\paragraph{Sources.} Basic monthly CPS public-use files and record layouts from the US Census Bureau; the Census
+2010 and 2018 occupation code lists and the 2010 to 2018 crosswalk; the occupation grouping of the American Community
+Survey public-use files; the O*NET-SOC to SOC crosswalks of the O*NET Resource Center; the exposure scores published
+with \citet{eloundou2024}; the observed exposure files of the Anthropic Economic Index \citep{massenkoff2026}; the JOLTS
+job openings rate; and the replication archive of \citet{delrio2021} (Zenodo record 4453162, CC BY 4.0), which supplies
+the mobility network, the list of \nOcc{} occupations and the aggregate series to 2018.
+
+\paragraph{Steps.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item Read each monthly file at the positions given in its record layout: labour force status, occupation of the main
+job (for the unemployed, of the last job), age, duration of unemployment and the composite final weight. Keep civilians
+aged 16 and over.
+\item Map Census 2010 occupation codes to the model's occupations. The 540 detailed civilian codes collapse to 479
+groups in the public-use grouping, of which the model uses \nOcc.
+\item Map Census 2018 codes to 2010 codes with the Census crosswalk (629 civilian code pairs). Where a 2018 code feeds
+more than one model occupation, allocate it with shares obtained by iterative proportional fitting, so that the
+allocation reproduces the 2019 employment of the model occupations from the early 2020 employment of the 2018 codes.
+\item Aggregate to occupation by month: weighted employment, unemployment and long-term unemployment, and unweighted
+counts of sampled workers.
+\item Map exposure scores from O*NET-SOC or SOC 2018 codes to Census 2018 codes, matching broad codes by prefix, and
+then to model occupations with 2022 employment weights.
+\end{enumerate}
+
+\paragraph{Checks.} All CPS codes observed between 2015 and 2019 are in the Census 2010 list and all codes from 2020
+are in the 2018 list. Annual unemployment rates from the panel against the published series: 5.28 against 5.27 in
+2015, 4.87 against 4.87 in 2016 and 4.36 against 4.35 in 2017. The median absolute year-on-year log change in
+occupational employment across the January 2020 change of coding is 0.106 (January and February), against 0.085 and
+0.103 in the two preceding years. The script \texttt{scripts/build\_panel.py} in the repository documents every step.
+
+\section{Estimation details}\label{app:estimation}
+
+\paragraph{Calibration.} The simulation starts 60 steps before January 2001 with the demand index held at its first
+value, so that the model is at rest when the data begin. Initial employment is the 2016 distribution in the archive.
+Parameters are optimised on an unconstrained scale, $\delta = 0.1\,\sigma(\cdot)$ and $\gamma = \sigma(\cdot)$ with
+$\sigma$ the logistic function. Iterations stop when the relative improvement of the loss falls below $5 \times 10^{-4}$.
+
+\paragraph{The rest point.} Let $e_i$ and $u_i$ be observed employment and unemployment. For a vector of vacancies $v$
+define $w_i = u_i / (Av)_i$, applications per vacancy $b_j = (A^\top w)_j$, the matching probability
+$p_j = (1 - e^{-b_j})/b_j$, hires $h_j = v_j b_j p_j$ and exits from unemployment $z_i = w_i \,(A (v \circ p))_i$. The
+rest point solves
+\begin{equation*}
+h_i = z_i \ \ \text{for all } i, \qquad \sum_i z_i = \delta_u \sum_i e_i ,
+\end{equation*}
+for $v$, by Levenberg-Marquardt in $\log v$, and then sets
+\begin{equation*}
+m_i = \frac{z_i}{\delta_u e_i}, \qquad
+d_i^\dagger(0) = e_i + v_i + \frac{(\delta_u - \delta_v)\, m_i\, e_i}{(1 - \delta_v m_i)\, \gamma_v} .
+\end{equation*}
+With these values separations, hires and vacancy openings are all equal to $\delta_u m_i e_i$ in every occupation.
+The remaining imbalance at the solution is below $10^{-10}$ in relative terms. Employment and unemployment are means
+over January to November 2022. Unemployment is by occupation of last job; relative unemployment rates are kept between
+a fifth and five times the aggregate rate, occupations with fewer than ten sampled workers a month take the aggregate
+rate, and the total is scaled to the published seasonally adjusted rate, because the unemployed without work experience
+have no occupation in the survey. The rest point is recomputed whenever the network or the structural parameters change.
+
+\paragraph{The 2022 to 2026 simulation.} The model runs for 35 steps from mid-June 2022, the centre of the base
+window. The demand index starts at one, follows a random walk in logs with an innovation of one percent per step and
+is estimated for $\kappa = 0$ so that the model follows the monthly unemployment rate, with a measurement standard
+deviation of 0.15 \pp. Job openings are not targeted. The model matches unemployment to \aggRmseU{} \pp. Its job
+openings rate lies below the data, with a root mean squared gap of \aggRmseV{} \pp{} over the window and of
+\aggRmseVLast{} \pp{} in 2026, when job openings had moved back towards their earlier relation with unemployment.
+
+\paragraph{Trends and covariate.} Pre-period trends are slopes of log employment shares on time over 2015 to 2019,
+estimated occupation by occupation and shrunk towards zero by an empirical-Bayes factor that depends on each slope's
+standard error. The pandemic covariate is the log gap between an occupation's 2022 employment share and its 2019 share
+extrapolated on the shrunk trend. It crosses the 2020 change of occupation coding and therefore also absorbs level
+shifts caused by the recoding.
+
+\paragraph{Priors.} $\kappa \sim N(0, 1)$, $\alpha \sim N(0, 0.5^2)$, $\rho \sim N(0, 1)$, $\lambda \sim N(1, 0.5^2)$,
+$\log c_0 \sim N(0, 2^2)$ and $\log \omega \sim N(\log 0.1, 2^2)$. All are wide relative to the posterior.
+
+\paragraph{Estimators.} The mode is found by 150 Adam steps followed by Newton steps with the exact Hessian, obtained
+by differentiating twice through the simulator, until the step is below $10^{-9}$. The variational family is a Gaussian
+with a full Cholesky factor, started away from the mode and fitted by 1,000 Adam steps on the evidence lower bound,
+with sixteen reparameterised draws per step and a cosine learning-rate schedule; the reported mean and covariance
+average the last quarter of the iterations. The Metropolis sampler runs eight chains of 6,000 steps from dispersed starting points, with a
+Gaussian proposal equal to the Laplace covariance scaled by $2.4^2/6$ and a burn-in of 1,000 steps per chain.
+\accRate\% of proposals are accepted and the largest Gelman-Rubin statistic across parameters is \rhatMax. On two CPU
+cores one evaluation of the posterior and one gradient each take about ten milliseconds.
