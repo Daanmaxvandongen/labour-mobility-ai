@@ -28,21 +28,20 @@ do change occupation.
 
 I address both problems with a model that was built for the second one. The model of \citet{delrio2021} represents
 the US labour market as a network of 464 occupations in which the unemployed search along empirically measured
-mobility links, and its authors use it to study automation scenarios. I take that model through three steps.
+mobility links, and its authors use it to study automation scenarios. I rebuild it as a differentiable simulator,
+reproduce the published results to floating-point precision (Section~\ref{sec:model}), and recalibrate it on monthly
+US unemployment and job openings from 2001 to 2019 with gradients taken through the simulation
+(Section~\ref{sec:calibration}). The separation and vacancy rates of the original calibration are confirmed. The
+speeds at which employment adjusts to demand turn out not to be identified by aggregate data, and I carry that
+uncertainty through the rest of the paper.
 
-\emph{Replicate.} I rebuild the model from the equations, in a reference implementation and in a differentiable one,
-and reproduce the published results to floating-point precision (Section~\ref{sec:model}).
-
-\emph{Recalibrate.} With gradients available, I estimate the model's parameters jointly with a latent path of
-aggregate demand on monthly US unemployment and job openings from 2001 to 2019 (Section~\ref{sec:calibration}). The
-separation and vacancy rates of the original calibration are confirmed. The speeds at which employment adjusts to
-demand turn out not to be identified by aggregate data, and I carry that uncertainty through the rest of the paper.
-
-\emph{Estimate and simulate.} I build a panel of the model's 464 occupations from the Current Population Survey,
-January 2015 to November 2026 (Section~\ref{sec:data}), start the model from the observed state of 2022, and estimate
-the size of a demand shock proportional to AI exposure from employment changes to 2026
-(Section~\ref{sec:estimation}). I then use the model to ask what a comparison across occupations recovers when a shock
-of known size is fed in (Section~\ref{sec:spillovers}).
+I then build a panel of the model's 464 occupations from the Current Population Survey, January 2015 to November
+2026 (Section~\ref{sec:data}), start the model from the observed state of 2022, and use it for three things. I
+estimate the size of a demand shock proportional to AI exposure from employment changes to 2026
+(Section~\ref{sec:estimation}). I feed shocks of known size into the model and ask what a comparison across
+occupations recovers and what it leaves out (Section~\ref{sec:spillovers}). And I test the mechanism that the model
+adds to such a comparison, the search of the unemployed along the network, against unemployment and job-finding
+rates by exposure group that the estimation does not use (Section~\ref{sec:mechanism}).
 
 \input{sections/findings}
 
@@ -50,7 +49,7 @@ of known size is fed in (Section~\ref{sec:spillovers}).
 \citep{frey2017,felten2021,eloundou2024,handa2025,massenkoff2026} and relates it to labour market outcomes
 \citep{acemoglu2022jole,brynjolfsson2025,gimbel2025,humlum2025}. I take the exposure measures as given and
 contribute an estimate with a structural interpretation, a bound in the spirit of \citet{meng2026}, and an account of
-what the cross-section leaves out. The second studies how workers move between occupations and how the structure of
+what the cross-section can and cannot identify. The second studies how workers move between occupations and how the structure of
 those moves shapes adjustment to shocks \citep{gathmann2010,mealy2018,frank2019,moro2021,delrio2021}. I add a
 harmonised panel that extends the occupations of \citet{delrio2021} to 2026 and a first confrontation of their model
 with data from the period of generative AI. The third develops differentiable simulators and gradient-based Bayesian

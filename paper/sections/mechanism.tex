@@ -1,0 +1,163 @@
+\section{Does the model describe how unemployment spreads?}\label{sec:mechanism}
+
+The result that unemployment from a displacement shock spreads far beyond the exposed occupations rests on one
+mechanism: the unemployed search along the mobility network, so that workers from different occupations compete for
+the same vacancies. The estimation of Section~\ref{sec:estimation} does not test it, because it uses employment
+only. This section confronts the mechanism with two sets of moments that were not used: changes in unemployment by
+exposure group, now with sampling uncertainty, and the rate at which the unemployed find jobs, measured from linked
+survey records. Both were chosen after looking at Table~\ref{tab:groups}, and they should be read as diagnostics and
+not as tests planned in advance.
+
+\subsection{Unemployment by exposure group}
+
+\begin{table}[t]
+\centering
+\caption{Change in the unemployment rate by exposure group, 2022 to 2026, with uncertainty}\label{tab:mechu}
+\begin{threeparttable}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{generated/tab_mechanism_u}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} Change in the unemployment rate by occupation of last job between January to November 2022
+and the same months of 2026, in \pp, for the exposure groups of Table~\ref{tab:groups}. Data: standard deviations
+(in parentheses) and percentile intervals from \muBoot{} resamples of households, drawn separately in the two years
+(\muHhFirst{} and \muHhLast{} households). Model with the fitted shock: the standard deviation is over
+\muModelBoot{} runs, each restarted from a resampled 2022 state with a draw of $(\kappa, \lambda)$ from the posterior.
+Last column: data less the model with the fitted shock, within these paired replicates. Last row: the most exposed of
+four equal groups of the occupations with some exposure, less all occupations without exposure (\zeroShare\% of
+employment) taken as one group; its last entry is a difference of point values. The resampling ignores the geographic clustering of the survey, so the
+standard deviations are somewhat too small.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:groups} showed that the model expects unemployment to rise most among the less exposed, while the
+data show a slightly larger rise among the more exposed. Table~\ref{tab:mechu} adds uncertainty. For the data I
+resample households with all their members and months, which keeps the dependence between repeated interviews of
+the same people, and hold the groups at their 2022 definition. For the model I restart the simulation from each
+resampled 2022 state with a draw from the posterior, so that the gap between data and model carries the uncertainty
+of both.
+
+Sampling error is large relative to the differences of interest. The standard deviation of the change in one
+group's unemployment rate is between \muObsSdMin{} and \muObsSdMax{} \pp. The observed difference between the most
+and the least exposed fifth is \muObs{} \pp, with a standard deviation of \muObsSd{} and a 95\% interval from
+\muObsLo{} to \muObsHi. The model with the fitted shock predicts \muFit{} (\muFitSd), and \muNone{} without a
+shock: the fitted shock moves the model's contrast by \muShift{} only. The gap between data and model is \muGap{}
+\pp{} with a standard deviation of \muGapSd{} and an interval from \muGapLo{} to \muGapHi; it is positive in
+\muGapPos\% of the replicates. Against the model without a shock it is \muGapNone{} (\muGapNoneSd), positive in
+\muGapNonePos\%. For the profile as a whole I take the deviations of the five gaps from their mean, weighted by
+labour force. Their squared distance from zero, in units of their covariance across replicates, is \muProfile, a
+value that a chi-squared variable with four degrees of freedom exceeds with probability \muProfileP. Taken one at a
+time, the interval for the gap excludes zero in \muGapExcl{} of the five groups.
+
+The sign of the disagreement does not depend on how the groups are drawn. The gap is positive under every one of
+the \tiOrders{} orders of tied occupations of Section~\ref{sec:estimation}, between \tiGapLo{} and \tiGapHi{} \pp,
+and with all occupations without exposure in one group the observed contrast is \muZeroObs{} (\muZeroObsSd)
+against \muZeroFit{} in the model. Its size, however, is within what household sampling produces, and more so once
+the clustering that the resampling ignores is allowed for. The table neither rejects the model's ordering nor
+supports it.
+
+\subsection{Job finding from linked records}
+
+The mechanism works through the rate at which the unemployed find jobs, and that rate can be measured. The CPS
+interviews the same addresses in consecutive months. I take the respondents who are unemployed and due another
+interview the following month, link them to it by household identifier and line number, and accept the link if sex
+agrees and age is consistent. In January to October of 2022 there are \jfFirst{} such respondents, of whom
+\jfFirstMatched{} are linked; in 2026 there are \jfLast{} and \jfLastMatched. Between \jfMatchMin\% and
+\jfMatchMax\% are linked in every exposure group and year. The job-finding rate is the weighted share of the linked
+who are employed a month later, by exposure group of the last occupation. The model's counterpart is the outflow
+from unemployment within a step, converted to the length of a month.\footnote{A month is \jfMonth{} of a model
+step, and the monthly rate is $1 - (1 - f)^{\jfMonth}$ for a rate $f$ per step. The model has no exit from the
+labour force. In the data between \jfExitFirstMin\% and \jfExitFirstMax\% of the linked unemployed leave it within a
+month in 2022, and between \jfExitLastMin\% and \jfExitLastMax\% in 2026; they are in the denominator of the
+job-finding rate. Monthly transitions in the CPS are also known to be inflated by errors in the classification of
+labour force status, which I do not correct. Standard deviations are from \muBoot{} resamples of households.}
+
+\begin{table}[t]
+\centering
+\caption{Monthly job finding of the unemployed by exposure group of the last occupation}\label{tab:mechf}
+\begin{threeparttable}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{generated/tab_mechanism_f}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} Data: share of unemployed respondents who are employed at the next month's interview, January
+to October, by exposure group of the last occupation (groups of Table~\ref{tab:groups}); standard deviations from
+resampled households in parentheses. Model: outflow from unemployment at the 2022 rest point, at a monthly rate, and
+its change to the 2026 outcome months in four runs: without a shock, with the fitted shock, and with a shock at the
+upper bound ($\kappa = \spHiKappa$) when all of the lost demand is replaced and when it is lost. The demand index
+is the same in the four runs. ``No occupation'' are unemployed respondents without a coded last occupation, who
+have no counterpart in the model.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_mechanism.png}
+\caption{The model against moments that the estimation does not use, by exposure group. (a) Change in the
+unemployment rate, 2022 to 2026: data with 95\% intervals, and the model without and with the fitted shock. (b)
+Monthly job-finding rate of the unemployed in 2022: data and the model's rest point. (c) Change in that rate, 2022
+to 2026: data, the model without a shock, and the model with a shock at the upper bound and no demand replaced.
+Intervals are from resampled households.}
+\label{fig:mechanism}
+\end{figure}
+
+Table~\ref{tab:mechf} and Figure~\ref{fig:mechanism} give three results.
+
+\paragraph{The level is right on average.} At the rest point \jfAllModel\% of the model's unemployed find a job
+within a month. In the data for 2022 the share is \jfAllFirst\%. The model was not fitted to this number, which
+follows from the unemployment rate, the calibrated separation rate and the conditions of the rest point.
+
+\paragraph{The pattern across exposure groups is not.} In the data the rate lies between \jfDataMin\% and
+\jfDataMax\% and is lower for the more exposed: the rate of the most exposed fifth is \jfLevelAbs{} \pp{} below
+that of the least exposed, with a standard deviation of \jfLevelSd{} and a 95\% interval from \jfLevelNear{} to
+\jfLevelFar{} \pp{} below. The model spreads the groups from \jfModelMin\% to \jfModelMax\%, puts its highest
+rate in the fourth group, misses single groups by up to \jfErrMax{} \pp{} and has the most exposed fifth only
+\jfLevelModelAbs{} \pp{} below the least exposed. The rank correlation between its five rates and those of
+the data is \jfRank. The reason is in the construction of the rest point. It makes the unemployment of every
+occupation stationary by giving the occupation its own turnover factor, and an occupation's unemployment rate can
+be high because its workers lose jobs often or because they find them slowly. The model takes the job-finding
+side from the network and assigns the rest to turnover. The flows say that this division is not the one in the
+data.
+
+\paragraph{Job finding fell more than in the model, with no gradient in exposure.} Between 2022 and 2026 the rate
+fell in every group, by between \jfChSmall{} and \jfChLarge{} \pp, and by \jfAllFall{} \pp{} overall, from
+\jfAllFirst\% to \jfAllLast\%. The model without a shock, driven by the demand index that reproduces aggregate
+unemployment, implies falls of \jfNoneSmall{} to \jfNoneLarge{} \pp. The observed fall is larger in every group,
+and in \jfBelowNone{} of the five the 95\% interval excludes the model's value. The model thus reaches the observed
+rise in unemployment with a smaller fall in job finding than took place, which means that separations do more of
+the work in the model than they did in the labour market, although I do not measure separations here. A shock at
+the upper bound with no demand replaced implies falls of
+\jfDiSmall{} to \jfDiLarge{} \pp, more than observed in every group. The data lie between the two runs. That
+does not identify a shock, for the reason given in Section~\ref{sec:checks}: a lower demand index produces the
+same fall. On the gradient, the rate fell by \jfCh{} \pp{} less in the most exposed fifth than in the least exposed,
+with a standard deviation of \jfChSd{} and an interval from \jfChLo{} to \jfChHi. The same difference in the model
+is \jfChNone{} without a shock, \jfChFit{} with the fitted shock, and \jfChRe{} and \jfChDi{} at the upper bound
+with all and with none of the demand replaced. All four are inside the interval. Among spells shorter than 27 weeks the falls are between
+\jfShortSmall{} and \jfShortLarge{} \pp; among longer spells the rates are too imprecise to compare, with standard
+deviations of \jfLongSdMin{} to \jfLongSdMax{} \pp{} on the changes.
+
+\subsection{What this means for the results}
+
+The three parts of the paper depend on this mechanism to different degrees.
+
+The proposition of Section~\ref{sec:model} and the experiments on what a comparison across occupations identifies
+do not depend on it. The equivalence between a common shift in demand and the share of lost demand that returns
+holds for any network, and so does the conclusion that the aggregate effect needs a restriction from outside.
+
+The estimate of $\kappa$ depends on it little. The network enters the estimate only through predicted employment
+changes, and the frictionless network gives nearly the same answer (Table~\ref{tab:robustness}).
+
+The statement about who becomes unemployed depends on it entirely, and here the evidence is not favourable. The
+model reproduces the average job-finding rate, misses its pattern across exposure groups, and understates its fall
+over the period. The unemployment changes by group go in the opposite direction from the model's, by an amount
+that sampling error can explain. The share of \spHiDiLow\% of the additional unemployed in the least exposed
+three-fifths of employment is therefore a property of this model. What the data add is that the fall in job
+finding has no detectable gradient in exposure, which is compatible with the model under either closure and
+also with a general slowdown in which AI plays no role.
+
+Flow data of this kind can test how a shock is transmitted. They cannot say how much demand AI has removed, which
+still requires a restriction on the path of demand without it. A joint estimation on stocks and flows, with
+separations and job finding by occupation matched at the start, is the natural next step, and I leave it to future
+work.

@@ -24,6 +24,8 @@ in the units of ``kappa``, with a standard normal prior.
 """
 from __future__ import annotations
 
+from statistics import NormalDist
+
 import jax
 import jax.numpy as jnp
 import numpy as np
@@ -182,6 +184,62 @@ def sample_rwm(cfg, obs, init, prop_cov, n_steps=6000, n_chains=8, seed=1):
     run_chains = jax.jit(lambda s0, keys: jax.lax.scan(body, (s0, batch_lp(s0)), keys))
     _, (draws, acc) = run_chains(start, jax.random.split(k_run, n_steps))
     return np.asarray(draws), float(np.mean(np.asarray(acc)))
+
+
+def _split(x):
+    half = x.shape[0] // 2
+    return np.concatenate([x[:half], x[half:2 * half]], axis=1)
+
+
+def _rank_normal(x):
+    """Replace draws by normal scores of their ranks over all chains."""
+    ranks = np.argsort(np.argsort(x.ravel(), kind="stable"), kind="stable") + 1.0
+    return np.vectorize(NormalDist().inv_cdf)((ranks - 0.375) / (x.size + 0.25)).reshape(x.shape)
+
+
+def _r_hat_1d(x):
+    n = x.shape[0]
+    within = x.var(axis=0, ddof=1).mean()
+    return float(np.sqrt(((n - 1) / n * within + x.mean(axis=0).var(ddof=1)) / within))
+
+
+def _ess(x):
+    """Effective sample size of draws of shape (n_steps, n_chains), from the autocorrelations of the chains."""
+    n, m = x.shape
+    centred = x - x.mean(axis=0)
+    size = 2 ** int(np.ceil(np.log2(2 * n)))
+    f = np.fft.rfft(centred, size, axis=0)
+    acov = np.fft.irfft(f * np.conj(f), size, axis=0)[:n] / n
+    mean_var = acov[0].mean() * n / (n - 1)
+    var_plus = mean_var * (n - 1) / n + (x.mean(axis=0).var(ddof=1) if m > 1 else 0.0)
+    if var_plus <= 0:
+        return float(n * m)
+    rho = 1.0 - (mean_var - acov.mean(axis=1)) / var_plus
+    rho[0] = 1.0
+    pairs = rho[: 2 * (n // 2)].reshape(-1, 2).sum(axis=1)           # sums of adjacent autocorrelations
+    stop = np.argmax(pairs <= 0) if np.any(pairs <= 0) else len(pairs)
+    pairs = np.minimum.accumulate(pairs[:stop])                      # ... kept positive and decreasing
+    return float(n * m / max(-1.0 + 2.0 * pairs.sum(), 1.0 / np.log10(n * m)))
+
+
+def diagnostics(draws, names=NAMES, quantiles=(0.025, 0.975)):
+    """Convergence and precision of a sample of shape (n_steps, n_chains, d), per parameter.
+
+    Rank-normalised split R-hat and the bulk and tail effective sample sizes follow
+    Vehtari et al. (2021). The Monte Carlo standard error of the mean uses the effective
+    sample size; that of each quantile is the spread of the chains' own quantiles.
+    """
+    out = {}
+    m = draws.shape[1]
+    for k, name in enumerate(names):
+        x = draws[:, :, k]
+        s = _split(x)
+        folded = np.abs(s - np.median(s))
+        tails = [_ess(_split((x <= np.quantile(x, p)).astype(float))) for p in (0.05, 0.95)]
+        out[name] = dict(r_hat=max(_r_hat_1d(_rank_normal(s)), _r_hat_1d(_rank_normal(folded))), ess_bulk=_ess(_rank_normal(s)), ess_tail=min(tails),
+                         mcse_mean=float(x.std(ddof=1) / np.sqrt(_ess(s))),
+                         **{f"mcse_q{1000 * p:03.0f}": float(np.quantile(x, p, axis=0).std(ddof=1) / np.sqrt(m)) for p in quantiles})
+    return out
 
 
 def r_hat(draws):

@@ -72,7 +72,14 @@ def main():
     rob = pd.read_csv(RES / "robustness.csv")
     sp = pd.read_csv(RES / "spillover.csv")
     draws = pd.read_csv(RES / "posterior_draws.csv")
+    ec = json.loads((RES / "estimation_checks.json").read_text())
+    ect = pd.read_csv(RES / "estimation_checks.csv")
+    mech = json.loads((RES / "mechanism.json").read_text())
+    mu = pd.read_csv(RES / "mechanism_unemployment.csv")
+    mf = pd.read_csv(RES / "mechanism_flows.csv")
     N = {}
+    sci = lambda v: f"{v:.0e}".replace("e-", r" \times 10^{-").replace("{-0", "{-") + "}"
+    both = lambda v, s_, d=2: f"{f(v, d)} ({f(s_, d)})"
 
     # exposure data
     expo = pd.read_csv(ROOT / "data" / "processed" / "exposure_by_model_occ.csv")
@@ -144,12 +151,39 @@ def main():
              passThroughPub=f(res["pass_through_published_theta"], 2), passThroughKn=f(res["pass_through_frictionless"], 2),
              passShort=f(100 * (1 - pt["ratio"][1]), 0), passShortPub=f(100 * (1 - res["pass_through_published_theta"]), 0))
 
-    # robustness table
-    lines = [r"\begin{tabular}{lcccc}", r"\toprule", r"Specification & $\kappa$ & SD & $\bar{x}$ & Removed (\%) \\", r"\midrule"]
-    for _, r in rob.iterrows():
-        lines.append(f"{r.variant} & {f(r.kappa, 3)} & {f(r.sd, 3)} & {f(r.mean_exposure, 3)} & {f(r.hours_removed_pct * ramp, 1)} ({f(r.hours_removed_sd * ramp, 1)}) \\\\")
+    # robustness table. The last two columns give the shift on common scales: the demand that the shock
+    # removes before any of it is replaced, in the aggregate and between the most and least exposed fifths.
+    gaps = ec["contrast_scale"]["exposure_gap_by_measure"]
+    measure = lambda v: "aei_mar" if "March" in v else "eloundou_gpt4" if "GPT-4" in v else "eloundou_human" if "human" in v else "aei"
+    cell = lambda k, sd_, scale: f"{f(100 * k * scale * ramp, 1)} ({f(100 * sd_ * scale * ramp, 1)})"
+    lines = [r"\begin{tabular}{lccccc}", r"\toprule", r" & & & & \multicolumn{2}{c}{Direct shift in demand (\%)} \\", r"\cmidrule(lr){5-6}",
+             r"Specification & $\kappa$ & SD & $\bar{x}$ & Aggregate & Fifths, 5 less 1 \\", r"\midrule",
+             r"\multicolumn{6}{l}{\textit{Panel A. Exposure, controls, network, outcome year and parameters}} \\"]
+    for r in rob.itertuples():
+        lines.append(f"{r.variant} & {f(r.kappa, 3)} & {f(r.sd, 3)} & {f(r.mean_exposure, 3)} & {cell(r.kappa, r.sd, r.mean_exposure)} & {cell(r.kappa, r.sd, gaps[measure(r.variant)])} \\\\")
+    lab_e = {"Without occupations with imputed exposure": "No imputed exposure scores", "Without cells of fewer than 20 sampled workers": "No cells under 20 workers",
+             "Without occupations fed by a split 2018 code": "No split 2018 codes", "Outcome 2026 without October": "Outcome without October",
+             "Outcome and covariate from separate halves of 2022": "Outcome, covariate on separate samples"}
+    cells = ect[ect.check != "Baseline"]
+    assert set(cells.check) == set(lab_e), "a row of estimation_checks.csv has no label"
+    lines += [r"\addlinespace", r"\multicolumn{6}{l}{\textit{Panel B. Cells and samples}} \\"]
+    for r in cells.itertuples():
+        size = "" if r.occupations == res["n_occupations_in_likelihood"] else f" [{r.occupations}; {f(100 * r.employment_share, 1)}\\%]"
+        lines.append(f"{lab_e[r.check]}{size} & {f(r.kappa, 3)} & {f(r.sd, 3)} & {f(xbar, 3)} & {cell(r.kappa, r.sd, xbar)} & {cell(r.kappa, r.sd, gaps['aei'])} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (GEN / "tab_robustness.tex").write_text("\n".join(lines) + "\n")
+    base_e = ect[ect.check == "Baseline"].iloc[0]
+    assert abs(base_e.kappa - h["laplace"]["mean"]) < 1e-8, "the checks were not run on the current estimate"
+    by = cells.set_index("check")
+    for tag, key in (("Imp", "Without occupations with imputed exposure"), ("Small", "Without cells of fewer than 20 sampled workers"),
+                     ("Split", "Without occupations fed by a split 2018 code"), ("NoOct", "Outcome 2026 without October"), ("Half", "Outcome and covariate from separate halves of 2022")):
+        r = by.loc[key]
+        N.update({f"fg{tag}K": f(r.kappa, 3), f"fg{tag}Sd": f(r.sd, 3), f"fg{tag}Occ": str(int(r.occupations)), f"fg{tag}Share": f(100 * r.employment_share, 1),
+                  f"fg{tag}Dropped": "" if np.isnan(r.flagged) else str(int(r.flagged))})
+    N.update(fgCellMin=f(cells.kappa.min(), 3), fgCellMax=f(cells.kappa.max(), 3), fgHalfRho=f(by.loc["Outcome and covariate from separate halves of 2022"].rho, 2),
+             fgSplitCodes=str(ec["flags"]["split_2018_codes"]), fgSplitFed=str(ec["flags"]["occupations_fed_by_them"]))
+    cs = ec["contrast_scale"]
+    N.update(ctGap=f(cs["exposure_gap"], 2), ctMed=f(cs["demand_gap_pct"]["q50"], 1), ctLo=f(cs["demand_gap_pct"]["q025"], 1), ctHi=f(cs["demand_gap_pct"]["q975"], 1))
     kn = rob[rob.variant == "Frictionless network"].iloc[0]
     N["kappaKn"], N["kappaKnSd"] = f(kn.kappa, 3), f(kn.sd, 3)
     N["robMin"], N["robMax"] = f(rob.kappa.min(), 2), f(rob.kappa.max(), 2)
@@ -221,9 +255,11 @@ def main():
     line = lambda lab, r: f"{lab} & {f(r.agg_du_pp, 2)} & {f(r.did_u_slope_pp, 2)} & {f(r.did_implied_agg_pp, 2)} & {f(ratio(r), 2)} & {share(r)} \\\\"
     clo = chk[chk.check == "closure"].sort_values("replaced")
     lab_a = {0.0: "None (displacement)", 0.25: "A quarter", 0.5: "Half", 0.75: "Three quarters", 1.0: "All (reallocation)"}
-    other = chk[chk.check.isin(["parameters", "exposure"]) & ~chk.variant.str.contains("baseline")]
+    other = chk[chk.check.isin(["parameters", "vacancies", "exposure"]) & ~chk.variant.str.contains("baseline")]
+    other = other.sort_values("check", key=lambda c: c.map({"parameters": 0, "vacancies": 1, "exposure": 2}), kind="stable")
     lab_b = {"Published parameters": r"Published parameters ($\gamma = 0.16$)", "Slower adjustment": r"Slower adjustment ($\gamma = 0.30$)",
-             "Faster adjustment": r"Faster adjustment ($\gamma = 0.95$)", "Exposure: Eloundou et al., GPT-4 rating": "Exposure rated by GPT-4",
+             "Faster adjustment": r"Faster adjustment ($\gamma = 0.95$)", "Start with the observed job openings rate": "Start from observed job openings",
+             "Exposure: Eloundou et al., GPT-4 rating": "Exposure rated by GPT-4",
              "Exposure: Eloundou et al., human rating": "Exposure rated by humans"}
     lines = [r"\begin{tabular}{lccccc}", r"\toprule",
              r" & True & \multicolumn{2}{c}{Regression of $\Delta u_i$ on $x_i$} & $\hat\kappa / \kappa$ from & Least exposed \\", r"\cmidrule(lr){3-4}",
@@ -231,7 +267,7 @@ def main():
              r"\multicolumn{6}{l}{\textit{Panel A. Share of the lost demand that reappears in other occupations}} \\"]
     lines += [line(lab_a[r.replaced], r) for r in clo.itertuples()]
     for panel, closure in (("B. Displacement", "displacement"), ("C. Reallocation", "reallocation")):
-        lines += [r"\addlinespace", rf"\multicolumn{{6}}{{l}}{{\textit{{Panel {panel} with other parameters and exposure measures}}}} \\"]
+        lines += [r"\addlinespace", rf"\multicolumn{{6}}{{l}}{{\textit{{Panel {panel} with other parameters, initial vacancies and exposure measures}}}} \\"]
         lines += [line(lab_b.get(r.variant, r.variant), r) for r in other[other.closure == closure].itertuples()]
     lines += [r"\bottomrule", r"\end{tabular}"]
     (GEN / "tab_spillover_checks.tex").write_text("\n".join(lines) + "\n")
@@ -311,8 +347,171 @@ def main():
               "dsZMax": f(max(abs(e["psi"] / e["psi_sd"]) for e in (zero_d, arr_d)), 1), "destDraws": f"{zero_d['effect_pp']['draws']:d}",
               "tiltFactor": f(np.ceil(100 * ci["tilt"]["largest_level_factor"]) / 100, 2)})   # rounded up: the text says "at most"
 
+    # further checks on the experiment: adjustment speeds, rest points, the start with observed vacancies, parts of the fit
+    sk = pd.DataFrame(ci["speeds"])
+    lines = [r"\begin{tabular}{cccccccc}", r"\toprule",
+             r" & & RMSE of & & & \multicolumn{2}{c}{True $\Delta u$, upper bound} & $\hat\kappa/\kappa$, all \\", r"\cmidrule(lr){6-7}",
+             r"$\gamma_u$ & $\gamma_v$ & $u$ (pp) & $\hat\kappa$ & SD & None replaced & All replaced & replaced \\", r"\midrule"]
+    lines += [f"{f(r.gamma_u)} & {f(r.gamma_v)} & {f(r.rmse_u_pp, 3)} & {f(r.kappa, 3)} & {f(r.sd, 3)} & {f(r.effect_displacement_pp)} & {f(r.effect_reallocation_pp)} & {f(r.recovery_reallocation)} \\\\"
+              for r in sk.itertuples()]
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (GEN / "tab_speeds.tex").write_text("\n".join(lines) + "\n")
+    rpn, vs, fit = ci["rest_points"], ci["vacancy_start"], ci["fit_at_upper_bound"]
+    vac = chk[chk.check == "vacancies"].set_index("closure")
+    N.update(skKappaMin=f(sk.kappa.min(), 3), skKappaMax=f(sk.kappa.max(), 3), skSdMin=f(sk.sd.min(), 3), skSdMax=f(sk.sd.max(), 3),
+             skDiMin=f(sk.effect_displacement_pp.min()), skDiMax=f(sk.effect_displacement_pp.max()), skReMin=f(sk.effect_reallocation_pp.min()), skReMax=f(sk.effect_reallocation_pp.max()),
+             skPassMin=f(sk.recovery_reallocation.min()), skPassMax=f(sk.recovery_reallocation.max()), skRmseMin=f(sk.rmse_u_pp.min(), 3), skRmseMax=f(sk.rmse_u_pp.max(), 3),
+             skSlowPass=f(sk[sk.gamma_v == sk.gamma_v.min()].recovery_reallocation.max()), skSlowRmse=f(sk[sk.gamma_v == sk.gamma_v.min()].rmse_u_pp.min(), 3),
+             skCombos=str(len(sk)),
+             rpVacOmn=f(100 * rpn["omn"]["vacancy_rate"], 1), rpVacKn=f(100 * rpn["kn"]["vacancy_rate"], 1),
+             rpTurnKnLo=f(rpn["kn"]["turnover_p10_p50_p90"][0]), rpTurnKnMed=f(rpn["kn"]["turnover_p10_p50_p90"][1]), rpTurnKnHi=f(rpn["kn"]["turnover_p10_p50_p90"][2]),
+             vcScale=f(vs["scale"]), vcRate=f(100 * vs["vacancy_rate"], 1), vcRateEnd=f(100 * vs["vacancy_rate_2026"], 1), vcRmse=f(vs["rmse_u_pp"], 3),
+             vcDiU=f(vac.agg_du_pp["displacement"]), vcReU=f(vac.agg_du_pp["reallocation"]), vcLow=f(100 * vac.low_exposure_share_of_extra_unemployed["displacement"], 0),
+             vcPassRe=f(vac.did_implied_kappa["reallocation"] / vac.kappa["reallocation"]), vcPassDi=f(vac.did_implied_kappa["displacement"] / vac.kappa["displacement"]),
+             vcLtu=f(vac.agg_dltu_pp["displacement"]), vcQone=f(vac.du_q1["displacement"]), vcQfive=f(vac.du_q5["displacement"]),
+             fpUnemp=f(abs(fit["unemployment_fit_gap"]), 3), fpPenalty=f(abs(fit["index_penalty_gap"]), 3), fpDemand=f(100 * fit["largest_gap_in_fitted_demand"], 2),
+             fpExactStates=sci(fit["exact_counterpart"]["largest_gap_in_states"]), fpExactPenalty=f(abs(fit["exact_counterpart"]["index_penalty_gap"]), 3),
+             fpExactIndex=f(fit["exact_counterpart"]["index_2026_gap_pct"], 1),
+             tiltDrift=f(100 * max(v["relative_range"] for v in ci["tilt"]["seen_over_time"].values()), 1),
+             tiltDriftSize=f(100 * ci["tilt"]["seen_over_time"]["In proportion to size"]["relative_range"], 1))
+    assert fit["exact_counterpart"]["largest_gap_in_states"] < 1e-9, "the transformed demand path no longer gives the same economy"
+
+    # from the regression of Section 5 to the regressions of Section 6, one change at a time
+    br = ec["recovery_bridge"]
+    n_lik, n_all = str(res["n_occupations_in_likelihood"]), str(res["n_occupations"])
+    desc = [("Shock of 0.10, as in the text", "No", n_lik, "Precision", "All"), ("A very small shock", "No", n_lik, "Precision", "All"),
+            ("A shock at the upper bound", "No", n_lik, "Precision", "All"), ("With the estimated trends", "Yes", n_lik, "Precision", "All"),
+            ("All occupations", "Yes", n_all, "Precision", "All"), ("Employment weights", "Yes", n_all, "Employment", "All"), ("No demand replaced", "Yes", n_all, "Employment", "None")]
+    assert len(br) == len(desc) and "Section 5" in br[0]["step"] and "no demand replaced" in br[-1]["step"], "the steps of the bridge have changed"
+    lines = [r"\begin{tabular}{lcccccc}", r"\toprule", r"Step & $\kappa$ & Trends & Occupations & Weights & Replaced & $\hat\kappa/\kappa$ \\", r"\midrule"]
+    lines += [f"{d[0]} & {f(b['kappa'], 3 if b['kappa'] < 0.01 else 2)} & {d[1]} & {d[2]} & {d[3]} & {d[4]} & {f(b['ratio'], 2)} \\\\" for d, b in zip(desc, br)]
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (GEN / "tab_bridge.tex").write_text("\n".join(lines) + "\n")
+    N.update({k: f(br[i]["ratio"], 2) for i, k in enumerate(("brTen", "brLocal", "brHi", "brTrend", "brAll", "brEmp", "brLost"))})
+    assert N["brTen"] == N["passThrough"] and N["brEmp"] == N["ckPassMin"] and N["brLost"] == N["ckPassMax"], "the bridge no longer joins the numbers in the text"
+
+    # placebo, simulated data, sampler, residuals, vintages, support of the prior, tied occupations
+    pl, smp, sim, rs, vt, su, ti = ec["placebo_2015_2019"], ec["sampler"], ec["simulation"], ec["residuals"], ec["vintages"], ec["support"], ec["ties"]
+    N.update(plSlope=f(pl["slope"], 3), plSe=f(pl["se"], 3), plSlopeEmp=f(pl["slope_employment_weights"], 3), plSeEmp=f(pl["se_employment_weights"], 3), plOcc=str(pl["occupations"]),
+             plNow=f(pl["same_regression_2022_2026"]["slope"], 3), plNowSe=f(pl["same_regression_2022_2026"]["se"], 3),
+             plTrend=f(pl["trend_over_four_years"]["slope"], 3), plTrendSe=f(pl["trend_over_four_years"]["se"], 3))
+    greek = {"kappa": r"$\kappa$", "alpha": r"$\alpha$", "rho": r"$\rho$", "lam": r"$\lambda$", "log_c0": r"$\log c_0$", "log_omega": r"$\log \omega$"}
+    lines = [r"\begin{tabular}{lcccccc}", r"\toprule", r" & & \multicolumn{2}{c}{Effective sample size} & \multicolumn{3}{c}{Monte Carlo standard error} \\", r"\cmidrule(lr){3-4}\cmidrule(lr){5-7}",
+             r"Parameter & $\widehat{R}$ & Bulk & Tail & Mean & 2.5\% & 97.5\% \\", r"\midrule"]
+    lines += [f"{greek[k]} & {f(v['r_hat'], 3)} & {v['ess_bulk']:,.0f} & {v['ess_tail']:,.0f} & {f(v['mcse_mean'], 4)} & {f(v['mcse_q025'], 4)} & {f(v['mcse_q975'], 4)} \\\\" for k, v in smp.items()]
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (GEN / "tab_sampler.tex").write_text("\n".join(lines) + "\n")
+    N.update(smRhatMax=f(max(v["r_hat"] for v in smp.values()), 3), smEssKappa=f"{smp['kappa']['ess_bulk']:,.0f}", smEssTailKappa=f"{smp['kappa']['ess_tail']:,.0f}",
+             smEssMin=f"{min(v['ess_bulk'] for v in smp.values()):,.0f}", smEssTailMin=f"{min(v['ess_tail'] for v in smp.values()):,.0f}",
+             smMcseMean=f(smp["kappa"]["mcse_mean"], 4), smMcseEnds=f(max(smp["kappa"]["mcse_q025"], smp["kappa"]["mcse_q975"]), 3))
+    assert min(smp, key=lambda k: smp[k]["ess_tail"]) == "log_omega", "the text says that the variance parameter mixes worst"
+    lines = [r"\begin{tabular}{cccccc}", r"\toprule", r"True $\kappa$ & Mean estimate & Bias & SD of estimates & Mean reported SD & Coverage (\%) \\", r"\midrule"]
+    each = {k: v for k, v in sim.items() if k != "all"}
+    lines += [f"{f(float(k))} & {f(v['mean_estimate'], 3)} & {f(v['bias'], 3)} & {f(v['sd_of_estimates'], 3)} & {f(v['mean_reported_sd'], 3)} & {f(100 * v['coverage'], 0)} \\\\" for k, v in each.items()]
+    lines += [r"\midrule", f"All & & & & & {f(100 * sim['all']['coverage'], 0)} \\\\", r"\bottomrule", r"\end{tabular}"]
+    (GEN / "tab_simulation.tex").write_text("\n".join(lines) + "\n")
+    cov = sim["all"]["coverage"]
+    reps = {v["replications"] for v in each.values()}
+    assert len(reps) == 1 and sim["all"]["failures"] == 0, "the text says that every cell has the same number of replications and that no fit failed"
+    N.update(siCover=f(100 * cov, 0), siCoverMin=f(100 * min(v["coverage"] for v in each.values()), 0), siCoverMax=f(100 * max(v["coverage"] for v in each.values()), 0),
+             siCoverSe=f(100 * np.sqrt(cov * (1 - cov) / sim["all"]["replications"]), 0), siBiasMax=f(sim["all"]["largest_absolute_bias"], 3),
+             siBiasSe=f(max(v["sd_of_estimates"] for v in each.values()) / np.sqrt(reps.pop()), 3), siReps=str(sim["all"]["replications"]), siRepsEach=str(each["+0.00"]["replications"]),
+             rsGroupP=f(rs["broad_group_effects"]["permutation_p_value"]), rsGroups=str(rs["broad_group_effects"]["groups"]),
+             rsFeSlope=f(rs["reduced_form_with_broad_group_effects"]["slope"], 3), rsFeSe=f(rs["reduced_form_with_broad_group_effects"]["se"], 3),
+             rsFeKappa=f(-rs["reduced_form_with_broad_group_effects"]["slope"] / ramp, 3), rsFeKappaSe=f(rs["reduced_form_with_broad_group_effects"]["se"] / ramp, 3),
+             rsMsSmall=f(rs["by_sample_size"]["small"]["mean_square"]), rsMsMedium=f(rs["by_sample_size"]["medium"]["mean_square"]), rsMsLarge=f(rs["by_sample_size"]["large"]["mean_square"]),
+             rsMsExpMin=f(min(v["mean_square"] for v in rs["by_exposure_group"].values())), rsMsExpMax=f(max(v["mean_square"] for v in rs["by_exposure_group"].values())),
+             vtCorr=f(vt["correlation"]), vtRank=f(vt["rank_correlation"]), vtMeanMar=f(vt["mean_march"], 3), vtZeroMar=f(100 * vt["zero_share_march"], 0),
+             suMin=f(su["kappa_draw_min"]), suMax=f(su["kappa_draw_max"]), suLimit=f(su["kappa_limit"]), suFactor=f(su["smallest_demand_factor"]),
+             tiOrders=str(ti["orders"]), tiObsLo=f(ti["observed_contrast_range"][0]), tiObsHi=f(ti["observed_contrast_range"][1]), tiGapLo=f(ti["gap_range"][0]), tiGapHi=f(ti["gap_range"][1]),
+             tiModelLo=f(ti["model_contrast_range"][0]), tiModelHi=f(ti["model_contrast_range"][1]))
+    nd = ti["no_demand_replaced"]
+    assert nd["least_exposed_three_fifths_same_in_every_order"], "the least exposed three-fifths depend on the order of tied occupations"
+    N.update(tiDiFirstLo=f(nd["least_exposed_fifth_range"][0]), tiDiFirstHi=f(nd["least_exposed_fifth_range"][1]), tiDiSecondLo=f(nd["second_fifth_range"][0]), tiDiSecondHi=f(nd["second_fifth_range"][1]),
+             tiDiZero=f(nd["occupations_without_exposure"]), tiDiTop=f(nd["most_exposed_part_of_the_rest"]))
+
+    # does the model describe how unemployment spreads: unemployment by exposure group, with uncertainty
+    un, uz = mech["unemployment"], mech["unemployment_zero_exposure_together"]
+    fz = mu[mu.grouping == "fifths"].set_index("group")
+    rng_ = lambda lo, hi, d=2: f"{f(lo, d)} to {f(hi, d)}"
+    lines = [r"\begin{tabular}{lccccc}", r"\toprule", r" & \multicolumn{2}{c}{Data} & \multicolumn{2}{c}{Model} & Data less model \\", r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}",
+             r"Group & Change & 95\% interval & No shock & Fitted shock & (fitted shock) \\", r"\midrule"]
+    for j in range(1, 6):
+        r = fz.loc[j]
+        lines.append(f"{j} & {both(r.observed, r.observed_sd)} & {rng_(r.observed_q025, r.observed_q975)} & {f(r.model_no_shock)} & {both(r.model_fitted, r.model_fitted_sd)} & {both(r.gap_fitted, r.gap_fitted_sd)} \\\\")
+    oc, mfit, mnone, gf, gn = un["observed_contrast"], un["model_contrast_fitted"], un["model_contrast_no_shock"], un["gap_fitted"], un["gap_no_shock"]
+    lines += [r"\midrule", f"5 less 1 & {both(oc['point'], oc['sd'])} & {rng_(oc['q025'], oc['q975'])} & {f(mnone['point'])} & {both(mfit['point'], mfit['sd'])} & {both(gf['point'], gf['sd'])} \\\\",
+              f"Top less no exposure & {both(uz['observed_contrast']['point'], uz['observed_contrast']['sd'])} & {rng_(uz['observed_contrast']['q025'], uz['observed_contrast']['q975'])} & "
+              f"{f(uz['model_contrast_no_shock'])} & {f(uz['model_contrast_fitted'])} & {f(uz['observed_contrast']['point'] - uz['model_contrast_fitted'])} \\\\", r"\bottomrule", r"\end{tabular}"]
+    (GEN / "tab_mechanism_u.tex").write_text("\n".join(lines) + "\n")
+    wald = un["profile_statistic"]["value"]
+    assert un["profile_statistic"]["degrees_of_freedom"] == 4
+    N.update(muObs=f(oc["point"]), muObsSd=f(oc["sd"]), muObsLo=f(oc["q025"]), muObsHi=f(oc["q975"]), muFit=f(mfit["point"]), muFitSd=f(mfit["sd"]), muNone=f(mnone["point"]),
+             muGap=f(gf["point"]), muGapSd=f(gf["sd"]), muGapLo=f(gf["q025"]), muGapHi=f(gf["q975"]), muGapPos=f(100 * gf["share_of_replicates_above_zero"], 0),
+             muGapNone=f(gn["point"]), muGapNoneSd=f(gn["sd"]), muGapNoneLo=f(gn["q025"]), muGapNoneHi=f(gn["q975"]), muGapNonePos=f(100 * gn["share_of_replicates_above_zero"], 0),
+             muShift=f(un["shock_moves_contrast_by"]), muProfile=f(wald, 1), muProfileP=f(np.exp(-wald / 2) * (1 + wald / 2)),   # upper tail of a chi-squared with four degrees of freedom
+             muHhFirst=f"{mech['households']['2022']:,}", muHhLast=f"{mech['households']['2026']:,}", muBoot=f"{mech['replicates']:,}", muModelBoot=str(mech["model_replicates"]),
+             muZeroObs=f(uz["observed_contrast"]["point"]), muZeroObsSd=f(uz["observed_contrast"]["sd"]), muZeroFit=f(uz["model_contrast_fitted"]),
+             muObsSdMin=f(fz.observed_sd.min()), muObsSdMax=f(fz.observed_sd.max()), muPanelGap=sci(mech["panel_reproduced_to"]))
+    assert gf["q025"] < 0 < gf["q975"] and oc["q025"] < 0 < oc["q975"], "the text says that these intervals contain zero"
+    words = ["none", "one", "two", "three", "four", "all five"]
+    N["muGapExcl"] = words[int(((fz.gap_fitted_q025 > 0) | (fz.gap_fitted_q975 < 0)).sum())]
+
+    # job finding of the unemployed by exposure group of the last occupation, from interviews a month apart
+    jf, lk = mech["job_finding"], mech["linked"]
+    al = mf[mf.spell == "all"].set_index("group")
+    lev, chg, mdl = jf["level_2022"], jf["change"], jf["change"]["model"]
+    lines = [r"\begin{tabular}{lccccccc}", r"\toprule",
+             r" & \multicolumn{2}{c}{Rate in 2022 (\%)} & \multicolumn{5}{c}{Change, 2022 to 2026 (pp)} \\", r"\cmidrule(lr){2-3}\cmidrule(lr){4-8}",
+             r" & & & & \multicolumn{2}{c}{Model, estimate} & \multicolumn{2}{c}{Model, upper bound} \\", r"\cmidrule(lr){5-6}\cmidrule(lr){7-8}",
+             r"Group & Data & Model & Data & No shock & Shock & Replaced & Lost \\", r"\midrule"]
+    for j in range(5):
+        lines.append(f"{j + 1} & {both(lev['data'][j], lev['data_sd'][j], 1)} & {f(lev['model'][j], 1)} & {both(chg['data'][j], chg['data_sd'][j], 1)} & {f(mdl['no_shock'][j], 1)} & {f(mdl['fitted'][j], 1)} & "
+                     f"{f(mdl['upper_bound_reallocation'][j], 1)} & {f(mdl['upper_bound_displacement'][j], 1)} \\\\")
+    lc, cc, mc = lev["data_contrast"], chg["data_contrast"], chg["model_contrast"]
+    no = al.loc["no previous occupation"]
+    lines += [r"\midrule", f"5 less 1 & {both(lc['point'], lc['sd'], 1)} & {f(lev['model_contrast'], 1)} & {both(cc['point'], cc['sd'], 1)} & {f(mc['no_shock'], 1)} & {f(mc['fitted'], 1)} & "
+              f"{f(mc['upper_bound_reallocation'], 1)} & {f(mc['upper_bound_displacement'], 1)} \\\\",
+              f"No occupation & {both(no.job_finding_2022, no.job_finding_2022_sd, 1)} & & {both(no.change, no.change_sd, 1)} & & & & \\\\",
+              f"All unemployed & {f(jf['all_groups']['job_finding_2022'], 1)} & {f(jf['all_groups']['model_2022'], 1)} & {f(jf['all_groups']['job_finding_2026'] - jf['all_groups']['job_finding_2022'], 1)} & & & & \\\\",
+              r"\bottomrule", r"\end{tabular}"]
+    (GEN / "tab_mechanism_f.tex").write_text("\n".join(lines) + "\n")
+    five = al.loc[[str(j) for j in range(1, 6)]]
+    err = np.abs(np.array(lev["model"]) - np.array(lev["data"]))
+    spell = lambda name: mf[(mf.spell == name) & mf.group.isin([str(j) for j in range(1, 6)])]
+    N.update(jfFirst=f"{lk['2022']['unemployed_due_another_interview']:,}", jfFirstMatched=f"{lk['2022']['matched']:,}", jfLast=f"{lk['2026']['unemployed_due_another_interview']:,}",
+             jfLastMatched=f"{lk['2026']['matched']:,}", jfMatchMin=f(min(five.match_rate_2022.min(), five.match_rate_2026.min()), 0), jfMatchMax=f(max(five.match_rate_2022.max(), five.match_rate_2026.max()), 0),
+             jfAllFirst=f(jf["all_groups"]["job_finding_2022"], 1), jfAllLast=f(jf["all_groups"]["job_finding_2026"], 1), jfAllModel=f(jf["all_groups"]["model_2022"], 1),
+             jfAllFall=f(jf["all_groups"]["job_finding_2022"] - jf["all_groups"]["job_finding_2026"], 1),
+             jfDataMin=f(min(lev["data"]), 1), jfDataMax=f(max(lev["data"]), 1), jfModelMin=f(min(lev["model"]), 1), jfModelMax=f(max(lev["model"]), 1), jfErrMax=f(err.max(), 1),
+             jfErrGroup=str(int(err.argmax()) + 1), jfLevel=f(lc["point"], 1), jfLevelSd=f(lc["sd"], 1), jfLevelLo=f(lc["q025"], 1), jfLevelHi=f(lc["q975"], 1), jfLevelModel=f(lev["model_contrast"], 1),
+             jfRank=f(lev["rank_correlation"], 1), jfChMin=f(min(chg["data"]), 1), jfChMax=f(max(chg["data"]), 1), jfChSdMin=f(min(chg["data_sd"]), 1), jfChSdMax=f(max(chg["data_sd"]), 1),
+             jfNoneMin=f(min(mdl["no_shock"]), 1), jfNoneMax=f(max(mdl["no_shock"]), 1), jfDiMin=f(min(mdl["upper_bound_displacement"]), 1), jfDiMax=f(max(mdl["upper_bound_displacement"]), 1),
+             jfReMin=f(min(mdl["upper_bound_reallocation"]), 1), jfReMax=f(max(mdl["upper_bound_reallocation"]), 1),
+             jfCh=f(cc["point"], 1), jfChSd=f(cc["sd"], 1), jfChLo=f(cc["q025"], 1), jfChHi=f(cc["q975"], 1), jfChNone=f(mc["no_shock"], 1), jfChFit=f(mc["fitted"], 1),
+             jfChRe=f(mc["upper_bound_reallocation"], 1), jfChDi=f(mc["upper_bound_displacement"], 1),
+             jfExitFirstMin=f(min(jf["exit_2022"]), 0), jfExitFirstMax=f(max(jf["exit_2022"]), 0), jfExitLastMin=f(min(jf["exit_2026"]), 0), jfExitLastMax=f(max(jf["exit_2026"]), 0),
+             jfShortMin=f(spell("short").change.min(), 1), jfShortMax=f(spell("short").change.max(), 1), jfLongMin=f(spell("long").change.min(), 1), jfLongMax=f(spell("long").change.max(), 1),
+             jfLongSdMin=f(spell("long").change_sd.min(), 1), jfLongSdMax=f(spell("long").change_sd.max(), 1), jfMonth=f(jf["month_in_steps"]))
+    mag = lambda v: (f(min(abs(z) for z in v), 1), f(max(abs(z) for z in v), 1))        # the smallest and the largest fall, as positive numbers
+    assert max(chg["data"]) < 0 and max(mdl["no_shock"]) < 0 and max(mdl["upper_bound_displacement"]) < 0 and spell("short").change.max() < 0, "a rate no longer fell"
+    for tag, v in (("Ch", chg["data"]), ("None", mdl["no_shock"]), ("Di", mdl["upper_bound_displacement"]), ("Short", spell("short").change.values)):
+        N[f"jf{tag}Small"], N[f"jf{tag}Large"] = mag(v)
+    N.update(jfLevelAbs=f(-lc["point"], 1), jfLevelNear=f(-lc["q975"], 1), jfLevelFar=f(-lc["q025"], 1), jfLevelModelAbs=f(-lev["model_contrast"], 1),
+             kappaHiThree=f(h["mcmc"]["q975"], 3))
+    assert lev["model_contrast"] < 0 and int(np.argmax(lev["model"])) == 3, "the text describes the model's job-finding rates by group"
+    assert N["dsZeroMed"] == N["ckFitDiU"], "two numbers no longer agree to two digits: remove the footnote on that coincidence in Section 6"
+    # statements made in the text of Section 7; if a new run breaks one of them the text has to change
+    assert all(d < m for d, m in zip(chg["data"], mdl["no_shock"])), "job finding no longer fell by more than the model without a shock says, in every group"
+    assert all(d > m for d, m in zip(chg["data"], mdl["upper_bound_displacement"])), "job finding no longer fell by less than under the upper bound with no demand replaced"
+    N.update(jfBelowNone=words[sum(d + 1.96 * s_ < m for d, s_, m in zip(chg["data"], chg["data_sd"], mdl["no_shock"]))],
+             jfAboveDi=words[sum(d - 1.96 * s_ > m for d, s_, m in zip(chg["data"], chg["data_sd"], mdl["upper_bound_displacement"]))])
+    assert cc["q025"] < 0 < cc["q975"], "the change in job finding now has a gradient in exposure"
+    assert all(cc["q025"] < v < cc["q975"] for v in mc.values()), "a model contrast is no longer inside the interval of the data"
+    assert lc["q975"] < 0, "job finding in 2022 is no longer lower in the most exposed fifth"
+
     (GEN / "numbers.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in sorted(N.items())))
-    print(f"wrote {len(N)} numbers and 10 tables to {GEN}")
+    print(f"wrote {len(N)} numbers and {len(list(GEN.glob('tab_*.tex')))} tables to {GEN}")
 
 
 if __name__ == "__main__":

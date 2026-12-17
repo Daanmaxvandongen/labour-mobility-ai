@@ -11,6 +11,123 @@
     "share_of_extra_unemployed": 0.6137621658106914
   },
   "most_exposed_fifth_share_of_lost_demand": 0.6290129047771511,
+  "speeds": [
+    {
+      "gamma_u": 0.16,
+      "gamma_v": 0.16,
+      "rmse_u_pp": 0.08512243002736435,
+      "kappa": 0.028646280189496297,
+      "sd": 0.08515581300081498,
+      "effect_displacement_pp": 0.8755841263317382,
+      "effect_reallocation_pp": 0.016660686351961662,
+      "recovery_reallocation": 0.7413648251909697
+    },
+    {
+      "gamma_u": 0.16,
+      "gamma_v": 0.5,
+      "rmse_u_pp": 0.06744068368490362,
+      "kappa": 0.019539199895505174,
+      "sd": 0.07187958127999454,
+      "effect_displacement_pp": 1.044044796527658,
+      "effect_reallocation_pp": 0.012573482672791764,
+      "recovery_reallocation": 0.8817832318875969
+    },
+    {
+      "gamma_u": 0.16,
+      "gamma_v": 0.95,
+      "rmse_u_pp": 0.05289407080071613,
+      "kappa": 0.01877471076434624,
+      "sd": 0.06910238264705247,
+      "effect_displacement_pp": 1.0843576577944922,
+      "effect_reallocation_pp": 0.011943964389091871,
+      "recovery_reallocation": 0.9150054506463854
+    },
+    {
+      "gamma_u": 0.5,
+      "gamma_v": 0.16,
+      "rmse_u_pp": 0.08114909990800451,
+      "kappa": 0.03344292548361974,
+      "sd": 0.08263597598162901,
+      "effect_displacement_pp": 0.8943586758203254,
+      "effect_reallocation_pp": 0.024413753086693912,
+      "recovery_reallocation": 0.7566670967424659
+    },
+    {
+      "gamma_u": 0.5,
+      "gamma_v": 0.5,
+      "rmse_u_pp": 0.06604946693631085,
+      "kappa": 0.021207783610050365,
+      "sd": 0.07101368890430171,
+      "effect_displacement_pp": 1.0592798302680215,
+      "effect_reallocation_pp": 0.019014629264032384,
+      "recovery_reallocation": 0.8964509226561581
+    },
+    {
+      "gamma_u": 0.5,
+      "gamma_v": 0.95,
+      "rmse_u_pp": 0.05266592343774473,
+      "kappa": 0.019722589837544734,
+      "sd": 0.06847380819838156,
+      "effect_displacement_pp": 1.1003562440879293,
+      "effect_reallocation_pp": 0.018913520916424842,
+      "recovery_reallocation": 0.9302784848112282
+    },
+    {
+      "gamma_u": 0.95,
+      "gamma_v": 0.16,
+      "rmse_u_pp": 0.07475699214162368,
+      "kappa": 0.03339173474642828,
+      "sd": 0.08208707362339955,
+      "effect_displacement_pp": 0.8999971035689212,
+      "effect_reallocation_pp": 0.026794205127320808,
+      "recovery_reallocation": 0.7620706263129725
+    },
+    {
+      "gamma_u": 0.95,
+      "gamma_v": 0.5,
+      "rmse_u_pp": 0.05796363609058415,
+      "kappa": 0.02111520830939391,
+      "sd": 0.07083744180356483,
+      "effect_displacement_pp": 1.0621608083199576,
+      "effect_reallocation_pp": 0.020112778563645406,
+      "recovery_reallocation": 0.8997132567162619
+    },
+    {
+      "gamma_u": 0.95,
+      "gamma_v": 0.95,
+      "rmse_u_pp": 0.04986973902126045,
+      "kappa": 0.020292779288390655,
+      "sd": 0.06827968757761131,
+      "effect_displacement_pp": 1.102800495332236,
+      "effect_reallocation_pp": 0.019910492998542056,
+      "recovery_reallocation": 0.933345459604276
+    }
+  ],
+  "rest_points": {
+    "omn": {
+      "vacancy_rate": 0.04035345437111619,
+      "turnover_p10_p50_p90": [
+        0.32968727381701485,
+        0.8583868423376266,
+        1.777104502907334
+      ]
+    },
+    "kn": {
+      "vacancy_rate": 0.01874862468142399,
+      "turnover_p10_p50_p90": [
+        0.35068505037627523,
+        0.7643413264381845,
+        1.8923437990796157
+      ]
+    }
+  },
+  "vacancy_start": {
+    "scale": 1.7625035345304567,
+    "vacancy_rate": 0.069,
+    "rmse_u_pp": 0.05356187310101725,
+    "index_2026": 0.9686230475697499,
+    "vacancy_rate_2026": 0.04355474519228421
+  },
   "exposure_measures": {
     "aei": {
       "mean": 0.1395386524310833,
@@ -64,6 +181,8 @@
       "log_post_index_not_refitted": 377.1620915199551,
       "rmse_u_pp": 0.05579904954493753,
       "index_2026": 0.9949842009822669,
+      "unemployment_fit": 2.352447858311675,
+      "index_penalty": 1.0241947650288967,
       "true_effect_pp": 0.019089160756052825,
       "params": {
         "kappa": 0.14724539659918612,
@@ -79,6 +198,8 @@
       "log_post_index_not_refitted": 376.00274653805695,
       "rmse_u_pp": 0.05594276639037968,
       "index_2026": 1.0134708041624891,
+      "unemployment_fit": 2.3645814619531604,
+      "index_penalty": 1.0508693151769113,
       "true_effect_pp": 0.8525418123606847,
       "params": {
         "kappa": 0.14724539659918612,
@@ -92,12 +213,33 @@
     "log_post_gap": 0.001863383941383745,
     "log_post_gap_index_not_refitted": -1.1593449818981298,
     "index_gap_2026_pct": 1.8579795701250124,
-    "rmse_u_pp_no_shock": 0.055821892645167806
+    "rmse_u_pp_no_shock": 0.055821892645167806,
+    "unemployment_fit_gap": 0.012133603641485635,
+    "index_penalty_gap": 0.026674550148014564,
+    "largest_gap_in_fitted_demand": 0.0004625985882893424,
+    "exact_counterpart": {
+      "largest_gap_in_states": 1.1046719095020308e-13,
+      "index_penalty": 1.0646218074815113,
+      "index_penalty_gap": 0.040427042452614526,
+      "index_2026_gap_pct": 1.8653017513737158
+    }
   },
   "tilt": {
     "mean_exposure_demand_weighted": 0.13776137937590735,
     "max_exposure": 0.7451000000000001,
-    "largest_level_factor": 1.0248858725950016
+    "largest_level_factor": 1.0248858725950016,
+    "seen_over_time": {
+      "In proportion to size": {
+        "first": 0.1472011235339171,
+        "last": 0.14433528800301412,
+        "relative_range": 0.019855404527568732
+      },
+      "Tilted towards less exposed occupations": {
+        "first": 0.18060368645335317,
+        "last": 0.17650490776123048,
+        "relative_range": 0.023221896456654845
+      }
+    }
   },
   "destinations": {
     "In proportion to size": {

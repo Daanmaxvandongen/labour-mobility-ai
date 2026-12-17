@@ -65,6 +65,17 @@ def ramp():
     return np.clip(np.asarray((d - RELEASE) / (RAMP_END - RELEASE), dtype=float), 0.0, 1.0)
 
 
+def initial_stocks(emp_mean, unemp_mean, n_emp_mean, u_rate):
+    """Employment and unemployment by occupation of last job, in millions, from monthly means of the base window."""
+    e_init = np.maximum(emp_mean, 100.0) / 1e6
+    u_raw = unemp_mean / 1e6
+    rel = (u_raw / e_init) / (u_raw.sum() / e_init.sum())
+    rel = np.where(n_emp_mean >= 10, np.clip(rel, 0.2, 5.0), 1.0)
+    u_init = e_init * rel
+    u_init = u_init * (u_rate / (1 - u_rate) * e_init.sum()) / u_init.sum()
+    return e_init, u_init
+
+
 def prepare(panel, expo, agg, A, theta):
     """Initial state, trends, covariate and outcomes shared by all variants."""
     codes = expo.index.values
@@ -81,12 +92,7 @@ def prepare(panel, expo, agg, A, theta):
     # Relative unemployment rates are kept within a fifth and five times the aggregate rate, cells with
     # fewer than ten sampled workers a month take the aggregate rate, and the total is scaled to the
     # published seasonally adjusted rate (the unemployed without work experience have no occupation).
-    e_init = np.maximum(emp.loc[base].mean().values, 100.0) / 1e6
-    u_raw = unemp.loc[base].mean().values / 1e6
-    rel = (u_raw / e_init) / (u_raw.sum() / e_init.sum())
-    rel = np.where(n_emp.loc[base].mean().values >= 10, np.clip(rel, 0.2, 5.0), 1.0)
-    u_init = e_init * rel
-    u_init = u_init * (u_obs[0] / (1 - u_obs[0]) * e_init.sum()) / u_init.sum()
+    e_init, u_init = initial_stocks(emp.loc[base].mean().values, unemp.loc[base].mean().values, n_emp.loc[base].mean().values, u_obs[0])
 
     # pre-period trends in log employment shares, 2015 to 2019, shrunk towards zero
     ann = emp.groupby(emp.index.year).mean()
@@ -170,12 +176,28 @@ def summarise(draws):
 
 
 def quintiles(x, w):
-    """Exposure groups holding a fifth of employment each (1 = least exposed)."""
+    """Exposure groups holding a fifth of employment each (1 = least exposed).
+
+    Occupations with the same exposure keep the order of the occupation list, so the
+    occupations without exposure that do not fit in the first group open the second.
+    """
+    return _equal_parts(x, w, 5)
+
+
+def groups_with_zero_together(x, w):
+    """Group 1: all occupations without exposure. Groups 2 to 5: the others, in four parts of equal employment."""
+    g = np.ones(len(x), dtype=int)
+    pos = x > 0
+    g[pos] = _equal_parts(x[pos], w[pos], 4) + 1
+    return g
+
+
+def _equal_parts(x, w, k):
     order = np.argsort(x, kind="stable")
     cum = (np.cumsum(w[order]) - 0.5 * w[order]) / w.sum()
-    q = np.empty(len(x), dtype=int)
-    q[order] = np.minimum((cum * 5).astype(int), 4) + 1
-    return q
+    part = np.empty(len(x), dtype=int)
+    part[order] = np.minimum((cum * k).astype(int), k - 1) + 1
+    return part
 
 
 def shock_outcomes(P, cfg, kappa, lam, x, q, base=None, displacement=False, replaced=None, destination=None, added=0.0):

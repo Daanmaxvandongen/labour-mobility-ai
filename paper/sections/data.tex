@@ -23,13 +23,19 @@ weights each occupation by the precision that its sample size implies.
 \paragraph{Exposure.} The main measure is the observed exposure of \citet{massenkoff2026}, built on the usage data of
 \citet{handa2025}: the time-weighted share of an occupation's tasks that are feasible for a language model in the sense
 of \citet{eloundou2024} and that show sufficient work-related use on one AI platform, with automated use counted in
-full and augmenting use at half weight. I use the December 2026 vintage of the public data. It covers occupations
+full and augmenting use at half weight. I use the file released in December 2026. It covers occupations
 holding \coverShare\% of 2022 employment; \nImputed{} small occupations take the mean of their major group. The measure
 is strongly skewed: its employment-weighted mean is \xbar, occupations with \zeroShare\% of employment have a score of
-zero, and the most exposed fifth of employment averages \topQuintileX. Because exposure measures built from the logs of a single platform depend on who uses that
-platform \citep{yin2026}, I repeat the analysis with the March 2026 vintage and with the two task-feasibility ratings
-of \citet{eloundou2024}, by GPT-4 and by human annotators. Across occupations the correlation between the GPT-4
-rating and observed exposure is \corrExposure, and the rating is much larger on average (\xbarEloundou).
+zero, and the most exposed fifth of employment averages \topQuintileX. The documentation of the files states
+that the December release rests on the same usage data as the release of March 2026, from August and November 2025,
+and differs from it in how tasks are linked between two editions of the O*NET task list. The measure therefore
+records use about three years into the four-year window studied here, a point that Section~\ref{sec:designchecks}
+takes up. I repeat the analysis with the March file, whose employment-weighted correlation with the December file
+across occupations is \vtCorr. Because exposure measures built from the logs of a single platform depend on who
+uses that platform \citep{yin2026}, I also use the two task-feasibility ratings of \citet{eloundou2024}, by GPT-4
+and by human annotators, which rate tasks from their descriptions and do not depend on usage. Across occupations the
+correlation between the GPT-4 rating and observed exposure is \corrExposure, and the rating is much larger on
+average (\xbarEloundou).
 
 \paragraph{Aggregates.} The calibration uses the seasonally adjusted unemployment rate and the job openings rate from
 the Job Openings and Labor Turnover Survey, monthly from December 2000. For unemployment I extend the series in the
