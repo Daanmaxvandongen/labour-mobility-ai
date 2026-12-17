@@ -62,6 +62,29 @@ deviation of 0.15 \pp. Job openings are not targeted. The model matches unemploy
 openings rate lies below the data, with a root mean squared gap of \aggRmseV{} \pp{} over the window and of
 \aggRmseVLast{} \pp{} in 2026, when job openings had moved back towards their earlier relation with unemployment.
 
+\paragraph{Where the replaced demand goes.} Let $T_i(t) = d_i^\dagger(0)\, e^{\lambda g_i t}$, scaled to sum to $D_0$,
+and $\bar x(t) = \sum_i T_i x_i / D_0$. The shock removes $\kappa\, r\, \bar x\, D_0$ of demand. If a share $\rho$ of it
+reappears with weights proportional to $T_i z_i$, and $z$ is scaled so that $\sum_i T_i z_i = D_0$, target demand is
+\begin{equation*}
+d_i^\dagger = a\, T_i \bigl[ 1 - \kappa\, r\, x_i + \rho\, \kappa\, r\, \bar x\, z_i \bigr] .
+\end{equation*}
+With $z_i = \beta_0 + \beta_1 x_i$, so that $\beta_0 + \beta_1 \bar x = 1$, this is
+\begin{equation*}
+d_i^\dagger = a\, (1 + \rho\, \kappa\, r\, \bar x\, \beta_0)\; T_i \bigl[ 1 - \tilde\kappa\, r\, x_i \bigr], \qquad
+\tilde\kappa = \kappa\, \frac{1 - \rho\, \beta_1 \bar x}{1 + \rho\, \kappa\, r\, \bar x\, \beta_0} ,
+\end{equation*}
+which is equation~\eqref{eq:tilt}. Total demand is $a D_0 [1 - (1 - \rho)\kappa\, r\, \bar x]$. Because
+$\beta_0 \geq 0$ implies $\beta_1 \bar x \leq 1$, the demand that is not replaced satisfies
+$(1 - \rho)\kappa \leq \kappa (1 - \rho \beta_1 \bar x) = \tilde\kappa\, (1 + \rho\, \kappa\, r\, \bar x\, \beta_0)$.
+Displacement is the case $\rho = 0$, and the reallocation closure of Section~\ref{sec:model} is the case $\rho = 1$
+with the slight tilt $z_i \propto 1 - \kappa\, r\, x_i$. For a general destination, write
+$z_i = \beta_0 + \beta_1 x_i + \varepsilon_i$ with $\varepsilon$ uncorrelated with exposure under the weights $T_i$. The
+first two terms act as above. The term $\rho\, \kappa\, r\, \bar x\, \varepsilon_i$ is what the cross-section can
+identify, and the estimates of Section~\ref{sec:checks} rest on it: there $\psi = \rho \kappa$ enters as a seventh
+parameter with a standard normal prior, and the aggregate effect is computed from \destDraws{} draws of the Laplace
+approximation for $(\kappa, \psi)$ passed through the simulator, with the demand that is not put back at the
+destination treated as lost.
+
 \paragraph{Trends and covariate.} Pre-period trends are slopes of log employment shares on time over 2015 to 2019,
 estimated occupation by occupation and shrunk towards zero by an empirical-Bayes factor that depends on each slope's
 standard error. The pandemic covariate is the log gap between an occupation's 2022 employment share and its 2019 share

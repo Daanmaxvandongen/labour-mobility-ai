@@ -16,7 +16,7 @@ make all
 | 1 | `pytest` | Checks the model against the published results of del Rio-Chanona et al. (2021) and tests the new code on small synthetic economies | about 20 seconds |
 | 2 | `python scripts/run_calibration.py` | Calibrates the model to unemployment and job openings, 2001 to 2019 | about 30 seconds |
 | 3 | `python scripts/run_analysis.py` | Finds the 2022 rest point, fits the demand index, estimates the shock size three ways, runs the robustness variants, the backtest and the spillover experiments | about 4 minutes |
-| 3b | `python scripts/run_spillover_checks.py` | Repeats the spillover experiment with partial replacement of the lost demand, other model parameters and other exposure measures, and compares the fit of the two closures on the 2022 to 2026 data | about 1 minute |
+| 3b | `python scripts/run_spillover_checks.py` | Repeats the spillover experiment with partial replacement of the lost demand, other model parameters, other exposure measures and other destinations for the replaced demand, and compares the fit of the closures on the 2022 to 2026 data | about 1 minute |
 | 4 | `python scripts/make_figures.py` and `python scripts/make_tables.py` | Draws the figures and writes the LaTeX tables and the numbers quoted in the text | seconds |
 | 5 | `latexmk -pdf` in `paper/` | Compiles the paper | seconds |
 

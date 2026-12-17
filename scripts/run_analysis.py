@@ -178,7 +178,7 @@ def quintiles(x, w):
     return q
 
 
-def shock_outcomes(P, cfg, kappa, lam, x, q, base=None, displacement=False, replaced=None):
+def shock_outcomes(P, cfg, kappa, lam, x, q, base=None, displacement=False, replaced=None, destination=None, added=0.0):
     """Effects of a shock of size ``kappa`` by the 2026 outcome months, relative to the same run without it.
 
     Returns the true aggregate effects and what regressions across occupations recover from the
@@ -192,7 +192,7 @@ def shock_outcomes(P, cfg, kappa, lam, x, q, base=None, displacement=False, repl
     lf = P["e_init"] + P["u_init"]
     base = aishock.run(cfg, 0.0, trend_scale=lam) if base is None else base
     Ub, Eb, Lb = avg(base["U"]), avg(base["E"]), avg(base["LTU"])
-    shock = aishock.run(cfg, kappa, displacement=displacement, trend_scale=lam, replaced=replaced)
+    shock = aishock.run(cfg, kappa, displacement=displacement, trend_scale=lam, replaced=replaced, destination=destination, added=added)
     Us, Es, Ls = avg(shock["U"]), avg(shock["E"]), avg(shock["LTU"])
     du_rate = 100 * (Us / (Us + Es) - Ub / (Ub + Eb))
     dloge = np.log(Es / Eb)

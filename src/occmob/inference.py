@@ -17,6 +17,10 @@ the simulator, and a random-walk Metropolis sampler used as a check.
 
 The simulator runs under reallocation unless the configuration carries ``replaced``, the
 share of the removed demand that reappears in other occupations (0 = displacement).
+
+If the configuration carries ``destination`` (see :func:`occmob.aishock.demand_path`) the
+parameter vector has a seventh entry, ``psi``: demand that reappears in those occupations,
+in the units of ``kappa``, with a standard normal prior.
 """
 from __future__ import annotations
 
@@ -34,12 +38,16 @@ PRIOR_SD = jnp.array([1.0, 0.5, 1.0, 0.5, 2.0, 2.0])
 
 def log_post(phi, cfg, obs):
     """Unnormalised log posterior. ``obs`` has y, c, n, weights w and the outcome step mask."""
-    kappa, alpha, rho, lam, log_c0, log_om = phi
-    f = log_change(cfg, kappa, obs["mask"], trend_scale=lam, replaced=cfg.get("replaced"))
+    kappa, alpha, rho, lam, log_c0, log_om = (phi[k] for k in range(6))
+    if "destination" in cfg:
+        f = log_change(cfg, kappa, obs["mask"], trend_scale=lam, replaced=cfg.get("replaced"), destination=cfg["destination"], added=phi[6])
+        lp = -0.5 * jnp.sum(((phi[:6] - PRIOR_MEAN) / PRIOR_SD) ** 2) - 0.5 * phi[6] ** 2
+    else:
+        f = log_change(cfg, kappa, obs["mask"], trend_scale=lam, replaced=cfg.get("replaced"))
+        lp = -0.5 * jnp.sum(((phi - PRIOR_MEAN) / PRIOR_SD) ** 2)
     var = jnp.exp(log_c0) / obs["n"] + jnp.exp(2.0 * log_om)
     resid = obs["y"] - f - alpha - rho * obs["c"]
     ll = -0.5 * jnp.sum(obs["w"] * (resid ** 2 / var + jnp.log(var)))
-    lp = -0.5 * jnp.sum(((phi - PRIOR_MEAN) / PRIOR_SD) ** 2)
     return ll + lp
 
 

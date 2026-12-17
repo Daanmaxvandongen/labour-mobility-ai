@@ -144,6 +144,58 @@ have been \ckFitReU{} \pp{} lower without AI. In the second it would have been \
 path estimated without a shock, displacement fits worse by \ckLpGapFixed{} log points, which is the footprint of a
 lower level of demand of whatever origin.
 
+\paragraph{Where the replaced demand goes.} The closures of Section~\ref{sec:model} spread the replaced demand in
+proportion to size, and equation~\eqref{eq:tilt} extends the equivalence to any tilt towards or away from exposed
+occupations. Table~\ref{tab:destinations} looks at destinations more generally. Panel A repeats the experiment with
+all or half of the lost demand put back in one of five places: in proportion to size, tilted towards the less
+exposed, in the exposed occupations themselves, in the \zeroShare\% of employment with no exposure at all, and in the
+occupations that workers who leave exposed occupations move to.\footnote{The last destination gives occupation $i$ the
+weight $\sum_{j \neq i} e_j x_j A_{ji}$. In every case the demand that is not put back is lost.} How much is replaced
+decides the aggregate effect. It is between \dsFullMin{} and \dsFullMax{} \pp{} when all of the demand comes back and
+between \dsHalfMin{} and \dsHalfMax{} when half does, wherever it comes back. Where it comes back decides what the
+comparison across occupations measures: under full replacement the employment regression returns anything from
+\dsPassMin{} to \dsPassMax{} of the true $\kappa$, because it measures the shift net of the demand that returns. The
+estimate of Section~\ref{sec:estimation} is therefore a net relative shift, and the range in Table~\ref{tab:spillover}
+is the range of aggregate effects that a given net shift allows.
+
+\begin{table}[t]
+\centering
+\caption{Where the replaced demand goes}\label{tab:destinations}
+\begin{threeparttable}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}c@{}}
+\input{generated/tab_destination_sim} \\[10pt]
+\input{generated/tab_destination_data}
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Notes:} Panel A: simulated effect on the aggregate unemployment rate by the 2026 outcome months, in \pp,
+and the value of $\kappa$ implied by the regression of employment changes on exposure, relative to the true one, as
+in Table~\ref{tab:checks}. The demand that does not come back is lost. In proportion to size differs slightly from
+the reallocation closure, which spreads the replaced demand in proportion to demand after the shock. Panel B:
+posterior mode, with the standard deviation from the Laplace approximation in parentheses, when $\psi$, the demand that reappears at the destination
+in the units of $\kappa$, is estimated together with the parameters of Section~\ref{sec:estimation}. Implied
+$\Delta u$: effect on the aggregate unemployment rate, in \pp, when $\kappa - \psi$ is treated as lost, from \destDraws{}
+draws passed through the simulator.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Panel B takes up the case that the equivalence does not cover. If the destination were known and were not a tilt,
+could the data recover how much demand came back? I add a second parameter $\psi$, the demand that reappears at a
+given destination in the units of $\kappa$, and estimate it together with $\kappa$ for the two destinations of Panel A
+that are far from a tilt: \dsNotTiltZero\% and \dsNotTiltArr\% of their variation across occupations is not linear in
+exposure. In principle $\kappa - \psi$, the demand that was removed and not put back, is then identified. In practice
+it is not. If demand returns to occupations without exposure, the estimate of $\kappa - \psi$ is \dsZeroNet{}
+(\dsZeroNetSd) and the implied effect on unemployment has a median of \dsZeroMed{} \pp{} and a 95\% interval from
+\dsZeroLo{} to \dsZeroHi. If it returns to where workers from exposed occupations move, the estimate is \dsArrNet{}
+(\dsArrNetSd), the median \dsArrMed{} and the interval \dsArrLo{} to \dsArrHi. Neither estimate of $\psi$ is more than
+\dsZMax{} standard deviations from zero, the two assumptions give opposite signs, and both intervals are wider than
+the one between the polar closures. The identification also rests on an exclusion restriction that cannot be checked:
+any other reason why employment moved along the assumed destination is counted as demand that AI did or did not put
+back. Saying more about the aggregate therefore requires knowing where demand goes, and four years of data on
+occupations do not reveal it.
+
 \subsection{Implications for reading the evidence}
 
 Two implications follow. The first concerns what a null on relative employment means. Section~\ref{sec:estimation}

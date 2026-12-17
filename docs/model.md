@@ -83,7 +83,9 @@ demand unchanged, so demand moves to less exposed occupations. Under the *displa
 replaced. The argument `replaced` of `occmob.aishock.run` sets anything in between: the share of the removed demand that
 reappears in other occupations. The closure and the demand index enter only as a product, so displacement with index
 \(a(t)\) is the same simulation as reallocation with a correspondingly lower index. The closure is an assumption about
-what demand would have been without the shock, and data on occupations cannot test it.
+what demand would have been without the shock, and data on occupations cannot test it. The arguments `destination`
+and `added` put demand back in particular occupations instead of in proportion to size; if a configuration passed to
+`occmob.inference` carries `destination`, the amount is estimated as a seventh parameter.
 
 **Gradients.** `occmob.jaxmodel.simulate` is written with `jax.lax.scan`, and the search and matching block uses three
 matrix-vector products instead of the matrix of bilateral flows. The whole simulation can be differentiated

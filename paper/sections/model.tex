@@ -124,3 +124,18 @@ $a(t)\,c(t)$. The closure is not a property of the economy that is observed. It 
 counterfactual: about what demand in the rest of the economy would have been without AI. At a given index the two
 closures imply almost the same relative employment changes across occupations and very different aggregate outcomes.
 Section~\ref{sec:spillovers} quantifies both statements.
+
+Nothing in this argument requires the replaced demand to be spread in proportion to size. Suppose that a share
+$\rho$ of the lost demand reappears and that occupation $i$ receives it in proportion to its size times
+$\beta_0 + \beta_1 x_i$, with $\beta_0 \geq 0$: tilted towards less exposed occupations if $\beta_1 < 0$, back towards
+the exposed ones if $\beta_1 > 0$. Target demand is then again an index times
+$d_i^\dagger(0)\, e^{\lambda g_i t} \bigl(1 - \tilde\kappa\, x_i\, r(t)\bigr)$, with
+\begin{equation}
+\tilde\kappa = \kappa\, \frac{1 - \rho\, \beta_1 \bar x}{1 + \rho\, \kappa\, r(t)\, \bar x\, \beta_0} , \label{eq:tilt}
+\end{equation}
+where $\bar x$ is demand-weighted mean exposure (Appendix~\ref{app:estimation}). The data see one number, the net
+relative shift $\tilde\kappa$, and an index. The demand that is not replaced, $(1 - \rho)\kappa$, lies between zero
+and $\tilde\kappa$, up to the denominator of \eqref{eq:tilt}, which is at most \tiltFactor{} for the shocks considered
+here. Reallocation and displacement are therefore the two ends of the range for this whole family, not two cases
+among many. A destination leaves a trace that data on occupations could identify only to the extent that it is not
+a tilt of this kind. Section~\ref{sec:checks} estimates two such cases.

@@ -266,8 +266,53 @@ def main():
               "ckPostDiLo": f(post.agg_du_pp[("2.5%", "displacement")], 2), "ckPostDiMid": f(post.agg_du_pp[("median", "displacement")], 2),
               "ckPostReLo": f(post.agg_du_pp[("2.5%", "reallocation")], 2), "ckPostReMid": f(post.agg_du_pp[("median", "reallocation")], 2)})
 
+    # where the replaced demand goes
+    dst = chk[chk.check == "destination"]
+    names = list(dict.fromkeys(dst.variant))
+    lab_d = {"Tilted towards less exposed occupations": "Tilted towards the less exposed", "In the exposed occupations themselves": "The exposed occupations themselves",
+             "In occupations without exposure": "Occupations without exposure", "Where workers from exposed occupations move": "Occupations that exposed workers move to"}
+    pick_d = lambda v, share: dst[(dst.variant == v) & (dst.replaced == share)].iloc[0]
+    lines = [r"\begin{tabular}{lcccc}", r"\toprule",
+             rf"\multicolumn{{5}}{{l}}{{\textit{{Panel A. A known shock ($\kappa = {kap['upper bound (97.5%)']:.2f}$), by destination}}}} \\", r"\addlinespace",
+             r" & \multicolumn{2}{c}{All of it comes back} & \multicolumn{2}{c}{Half of it comes back} \\", r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}",
+             r"Where the lost demand reappears & True $\Delta u$ & $\hat\kappa / \kappa$ & True $\Delta u$ & $\hat\kappa / \kappa$ \\", r"\midrule"]
+    for v in names:
+        full, half = pick_d(v, 1.0), pick_d(v, 0.5)
+        lines.append(f"{lab_d.get(v, v)} & {f(full.agg_du_pp, 2)} & {f(ratio(full), 2)} & {f(half.agg_du_pp, 2)} & {f(ratio(half), 2)} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (GEN / "tab_destination_sim.tex").write_text("\n".join(lines) + "\n")
+    dd = ci["destinations"]
+    est_names = [v for v in names if "psi" in dd[v]]
+    lines = [r"\begin{tabular}{lcccccc}", r"\toprule",
+             r"\multicolumn{7}{l}{\textit{Panel B. Estimates on the data for 2022 to 2026, by assumed destination}} \\", r"\addlinespace",
+             r" & & & & \multicolumn{3}{c}{Implied $\Delta u$} \\", r"\cmidrule(lr){5-7}",
+             r"Assumed destination & $\hat\kappa$ & $\hat\psi$ & $\hat\kappa - \hat\psi$ & 2.5\% & Median & 97.5\% \\", r"\midrule"]
+    for v in est_names:
+        e = dd[v]
+        lines.append(f"{lab_d.get(v, v)} & {f(e['kappa'], 2)} & {f(e['psi'], 2)} & {f(e['net'], 2)} & "
+                     f"{f(e['effect_pp']['q025'], 2)} & {f(e['effect_pp']['q50'], 2)} & {f(e['effect_pp']['q975'], 2)} \\\\")
+        lines.append(f" & ({f(e['kappa_sd'], 2)}) & ({f(e['psi_sd'], 2)}) & ({f(e['net_sd'], 2)}) & & & \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (GEN / "tab_destination_data.tex").write_text("\n".join(lines) + "\n")
+
+    full_rows, half_rows = dst[dst.replaced == 1.0], dst[dst.replaced == 0.5]
+    zero_d, arr_d = dd["In occupations without exposure"], dd["Where workers from exposed occupations move"]
+    polar_width = post.agg_du_pp[("97.5%", "displacement")] - post.agg_du_pp[("2.5%", "displacement")]
+    widths = [e["effect_pp"]["q975"] - e["effect_pp"]["q025"] for e in (zero_d, arr_d)]
+    # statements made in the text of Section 6.3; if a new run breaks one of them the text has to change
+    assert min(widths) > polar_width, "an interval under a known destination is no longer wider than the polar range"
+    assert zero_d["effect_pp"]["q50"] * arr_d["effect_pp"]["q50"] < 0, "the two destinations no longer give opposite signs"
+    assert all(e["effect_pp"]["q025"] < 0 < e["effect_pp"]["q975"] for e in (zero_d, arr_d)), "an interval no longer contains zero"
+    N.update({"dsFullMin": f(full_rows.agg_du_pp.min(), 2), "dsFullMax": f(full_rows.agg_du_pp.max(), 2), "dsHalfMin": f(half_rows.agg_du_pp.min(), 2), "dsHalfMax": f(half_rows.agg_du_pp.max(), 2),
+              "dsPassMin": f((full_rows.did_implied_kappa / full_rows.kappa).min(), 2), "dsPassMax": f((full_rows.did_implied_kappa / full_rows.kappa).max(), 2),
+              "dsNotTiltZero": f(100 * zero_d["not_a_tilt"], 0), "dsNotTiltArr": f(100 * arr_d["not_a_tilt"], 0),
+              "dsZeroNet": f(zero_d["net"], 2), "dsZeroNetSd": f(zero_d["net_sd"], 2), "dsZeroMed": f(zero_d["effect_pp"]["q50"], 2), "dsZeroLo": f(zero_d["effect_pp"]["q025"], 2), "dsZeroHi": f(zero_d["effect_pp"]["q975"], 2),
+              "dsArrNet": f(arr_d["net"], 2), "dsArrNetSd": f(arr_d["net_sd"], 2), "dsArrMed": f(arr_d["effect_pp"]["q50"], 2), "dsArrLo": f(arr_d["effect_pp"]["q025"], 2), "dsArrHi": f(arr_d["effect_pp"]["q975"], 2),
+              "dsZMax": f(max(abs(e["psi"] / e["psi_sd"]) for e in (zero_d, arr_d)), 1), "destDraws": f"{zero_d['effect_pp']['draws']:d}",
+              "tiltFactor": f(np.ceil(100 * ci["tilt"]["largest_level_factor"]) / 100, 2)})   # rounded up: the text says "at most"
+
     (GEN / "numbers.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in sorted(N.items())))
-    print(f"wrote {len(N)} numbers and 8 tables to {GEN}")
+    print(f"wrote {len(N)} numbers and 10 tables to {GEN}")
 
 
 if __name__ == "__main__":

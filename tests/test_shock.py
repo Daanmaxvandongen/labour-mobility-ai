@@ -61,6 +61,25 @@ def test_displacement_is_reallocation_with_a_lower_demand_index():
         np.testing.assert_allclose(displaced[k], reallocated[k], rtol=1e-10, atol=1e-12)
 
 
+def test_a_destination_that_is_linear_in_exposure_is_a_reallocation_with_another_shock_size():
+    c = small_cfg()
+    c["g"] = jnp.zeros_like(c["g"])
+    kappa, share, x, ramp = 0.3, 0.6, c["x"], c["ramp"]
+    trend = c["d_base"][None, :] * jnp.ones((ramp.shape[0], 1))
+    xbar = float((c["d_base"] * x).sum() / c["d_base"].sum())
+    for b1 in (-0.4, 0.0, 1.0 / xbar):                                    # towards the unexposed, in proportion to size, back to the exposed
+        b0 = 1.0 - b1 * xbar
+        D = aishock.demand_path(c["a"], c["d_base"], c["g"], x, kappa, ramp, displacement=True, destination=b0 + b1 * x, added=share * kappa)
+        level = 1.0 + share * kappa * ramp * xbar * b0
+        kappa_seen = kappa * (1.0 - share * xbar * b1) / level
+        expected = c["a"][:, None] * level[:, None] * trend * (1.0 - kappa_seen[:, None] * ramp[:, None] * x[None, :])
+        np.testing.assert_allclose(D, expected, rtol=1e-12)
+        # what is not replaced never exceeds a full displacement of the shock size that the data see
+        assert np.all(np.asarray((1.0 - share) * kappa <= kappa_seen * level + 1e-12))
+    back = aishock.demand_path(c["a"], c["d_base"], c["g"], x, kappa, ramp, displacement=True, destination=x, added=share * kappa)
+    np.testing.assert_allclose(back, aishock.demand_path(c["a"], c["d_base"], c["g"], x, (1.0 - share) * kappa, ramp, displacement=True), rtol=1e-12)
+
+
 def test_shock_moves_employment_away_from_exposed_occupations():
     c = small_cfg()
     mask = last_steps(14)
@@ -147,6 +166,23 @@ def test_profile_at_the_mode_returns_the_mode_and_closure_is_read_from_the_confi
     same = float(inference.log_post(phi0, dict(c, replaced=jnp.asarray(1.0)), obs))
     other = float(inference.log_post(phi0, dict(c, replaced=jnp.asarray(0.0)), obs))
     assert abs(same - best) < 1e-8 and abs(other - best) > 1e-6
+
+
+def test_demand_added_at_a_destination_is_a_seventh_parameter():
+    n, T = 30, 14
+    c = small_cfg(n=n, T=T, seed=8)
+    mask = last_steps(T)
+    rng = np.random.default_rng(9)
+    z = jnp.asarray((rng.random(n) < 0.3).astype(float))                  # a destination that is not linear in exposure
+    size = rng.integers(200, 5000, n).astype(float)
+    y = np.asarray(aishock.log_change(c, 0.25, mask, destination=z, added=0.15)) + rng.normal(0, np.sqrt(1.0 / size + 0.005 ** 2))
+    obs = dict(y=jnp.asarray(y), c=jnp.asarray(rng.normal(0, 0.1, n)), n=jnp.asarray(size), w=jnp.ones(n), mask=mask)
+    cz = dict(c, destination=z)
+    six = jnp.asarray([0.1, 0.0, 0.0, 1.0, 0.0, -3.0])
+    assert abs(float(inference.log_post(jnp.concatenate([six, jnp.zeros(1)]), cz, obs)) - float(inference.log_post(six, c, obs))) < 1e-9
+    mode, cov = inference.fit_map(cz, obs, init=np.r_[np.asarray(inference.PRIOR_MEAN), 0.0])
+    sd = np.sqrt(np.diag(cov))
+    assert abs(mode[0] - 0.25) < 4 * sd[0] and abs(mode[6] - 0.15) < 4 * sd[6] and sd[6] < 0.2
 
 
 def test_metropolis_chains_and_r_hat():

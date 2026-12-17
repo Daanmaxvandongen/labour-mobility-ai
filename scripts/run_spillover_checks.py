@@ -15,6 +15,8 @@ mobility network, as in the main experiment.
 4. The data: the shock size estimated under displacement, and the fit of the two closures at the
    upper bound when each is given the demand index that matches aggregate unemployment.
 5. The range of aggregate effects that the posterior for the shock size allows under each closure.
+6. Destination: the lost demand reappears in particular occupations instead of in proportion to size.
+   A known shock by destination, and the amount of demand that the data place at two destinations.
 """
 from __future__ import annotations
 
@@ -23,6 +25,7 @@ import sys
 import time
 from pathlib import Path
 
+import jax
 import jax.numpy as jnp
 import numpy as np
 import pandas as pd
@@ -154,6 +157,58 @@ def main():
         for clo, r in CLOSURES:
             add("posterior", label, clo, kap, ra.shock_outcomes(P, cfg, kap, lam, x_main, q, base=base, replaced=r))
 
+    # 6. where the replaced demand goes. Destinations are intensities per unit of occupation size. The first three
+    # are tilts (linear in exposure), for which the economy is a reallocation economy with another shock size.
+    arrivals = (P["e_init"] * x_main) @ (A - np.diag(np.diag(A)))        # where workers who leave exposed occupations go
+    destinations = {"In proportion to size": np.ones_like(x_main), "Tilted towards less exposed occupations": 1.0 - x_main / x_main.max(),
+                    "In the exposed occupations themselves": x_main, "In occupations without exposure": (x_main == 0).astype(float),
+                    "Where workers from exposed occupations move": arrivals / P["e_init"]}
+    d0 = np.asarray(cfg["d_base"])
+    Xt = np.column_stack([np.ones_like(x_main), x_main])
+
+    def not_a_tilt(z):
+        """Share of the variation of a destination across occupations that is not linear in exposure."""
+        b = ra.wls(z, Xt, d0)[0]
+        return float(np.average((z - Xt @ b) ** 2, weights=d0) / np.cov(z, aweights=d0, ddof=0))
+
+    xbar_d = float(np.average(x_main, weights=d0))
+    info["tilt"] = dict(mean_exposure_demand_weighted=xbar_d, max_exposure=float(x_main.max()),
+                        largest_level_factor=float(1.0 + k_hi * xbar_d / (1.0 - xbar_d / x_main.max())))   # denominator of the tilt formula at rho = 1, r = 1
+    info["destinations"] = {name: dict(not_a_tilt=not_a_tilt(z) if np.ptp(z) > 0 else 0.0, employment_share=float(P["e_init"][z > 0].sum() / P["e_init"].sum()))
+                            for name, z in destinations.items()}
+    # (a) a known shock at the upper bound, with all or half of the lost demand back at the destination and the rest lost
+    for name, z in destinations.items():
+        for share in (1.0, 0.5):
+            add("destination", name, "displacement", k_hi, ra.shock_outcomes(P, cfg, k_hi, lam, x_main, q, base=base, displacement=True, destination=jnp.asarray(z), added=share * k_hi),
+                replaced=share)
+    tick("destinations: known shock done")
+
+    # (b) the data: demand removed in proportion to exposure (kappa) and demand added at a destination (psi), estimated
+    # together. The aggregate effect when nothing else is replaced comes from draws of the Laplace approximation.
+    m26j = jnp.asarray(m26)
+
+    def unemployment_rate(kappa, psi, z):
+        out = aishock.run(cfg, kappa, displacement=True, trend_scale=lam, destination=z, added=psi)
+        U, E = (m26j[:, None] * out["U"]).sum(), (m26j[:, None] * out["E"]).sum()
+        return U / (U + E)
+
+    rate_many = jax.jit(jax.vmap(unemployment_rate, in_axes=(0, 0, None)))
+    lp_base = float(inference.log_post(jnp.asarray(mode), cfg, obs))
+    for name in ("In occupations without exposure", "Where workers from exposed occupations move"):
+        z = jnp.asarray(destinations[name])
+        cz = dict(cfg, destination=z)
+        m7, C7 = inference.fit_map(cz, obs, init=np.r_[mode, 0.0])
+        sub = C7[np.ix_([0, 6], [0, 6])]
+        d = np.random.default_rng(0).multivariate_normal(m7[[0, 6]], sub, size=500)
+        u_none = float(unemployment_rate(0.0, 0.0, z))
+        effect = 100 * (np.asarray(rate_many(jnp.asarray(d[:, 0]), jnp.asarray(d[:, 1]), z)) - u_none)
+        info["destinations"][name].update(
+            kappa=float(m7[0]), kappa_sd=float(np.sqrt(sub[0, 0])), psi=float(m7[6]), psi_sd=float(np.sqrt(sub[1, 1])), corr=float(sub[0, 1] / np.sqrt(sub[0, 0] * sub[1, 1])),
+            net=float(m7[0] - m7[6]), net_sd=float(np.sqrt(sub[0, 0] + sub[1, 1] - 2 * sub[0, 1])), log_post_gain=float(inference.log_post(jnp.asarray(m7), cz, obs)) - lp_base,
+            effect_at_mode_pp=float(100 * (unemployment_rate(m7[0], m7[6], z) - u_none)),
+            effect_pp=dict(q025=float(np.quantile(effect, 0.025)), q50=float(np.quantile(effect, 0.5)), q975=float(np.quantile(effect, 0.975)), draws=len(effect)))
+        tick(f"destination {name}: kappa {m7[0]:.3f} ({np.sqrt(sub[0, 0]):.3f}), psi {m7[6]:.3f} ({np.sqrt(sub[1, 1]):.3f})")
+
     table = pd.DataFrame(rows)
     table.to_csv(OUT / "spillover_checks.csv", index=False)
     (OUT / "spillover_checks.json").write_text(json.dumps(info, indent=2))
@@ -163,6 +218,6 @@ def main():
 
 if __name__ == "__main__":
     table, info = main()
-    cols = ["check", "variant", "closure", "kappa", "agg_du_pp", "did_u_slope_pp", "did_implied_agg_pp", "did_implied_kappa", "low_exposure_share_of_extra_unemployed"]
+    cols = ["check", "variant", "closure", "replaced", "kappa", "agg_du_pp", "did_u_slope_pp", "did_implied_agg_pp", "did_implied_kappa", "low_exposure_share_of_extra_unemployed"]
     print(table[cols].to_string(index=False, float_format=lambda v: f"{v:.4f}"))
     print(json.dumps(info, indent=2))

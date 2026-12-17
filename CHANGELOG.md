@@ -18,6 +18,7 @@ First version.
   January 2015 to November 2026, and AI exposure scores mapped to the same occupations.
 - Paper: "When workers move: occupational mobility and what exposure comparisons miss about AI" (working paper draft).
 - Checks on the spillover experiment (`scripts/run_spillover_checks.py`): partial replacement of the lost demand
-  (`replaced` in `occmob.aishock`), other parameters and exposure measures, and the fit of the two closures on the data
-  (`occmob.inference.profile_kappa`).
+  (`replaced` in `occmob.aishock`), other parameters and exposure measures, the fit of the two closures on the data
+  (`occmob.inference.profile_kappa`), and demand that reappears in particular occupations (`destination` and `added`
+  in `occmob.aishock`, estimated as a seventh parameter by `occmob.inference`).
 - Tests, continuous integration, documentation site.

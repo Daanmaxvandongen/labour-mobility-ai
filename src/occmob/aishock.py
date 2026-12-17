@@ -12,7 +12,9 @@ the ramp reaches one. Two closures are offered:
 * displacement: the removed demand is not replaced anywhere.
 
 Anything in between is available through ``replaced``, the share of the removed demand that
-reappears in other occupations (1 = reallocation, 0 = displacement).
+reappears in other occupations (1 = reallocation, 0 = displacement). Both spread the replaced
+demand in proportion to occupation size. ``destination`` and ``added`` put demand back in
+particular occupations instead.
 
 The simulation starts from a rest point of the model that reproduces observed employment
 and unemployment in every occupation (:func:`rest_point`). Without it the model would
@@ -73,23 +75,35 @@ def rest_point(e, u, A, theta, iters=100):
     return {"v": np.asarray(v), "m": np.asarray(m), "d": np.asarray(d), "imbalance": float(jnp.max(jnp.abs(hired / exited - 1.0)))}
 
 
-def demand_path(a, d_base, g, x, kappa, ramp, displacement=False, replaced=None):
+def demand_path(a, d_base, g, x, kappa, ramp, displacement=False, replaced=None, destination=None, added=0.0):
     """Target-demand array of shape (T, n).
 
     ``replaced`` is the share of the removed demand that reappears in the other occupations,
     in proportion to their demand. If it is given it overrides ``displacement``.
+
+    ``destination`` and ``added`` describe demand that reappears in particular occupations.
+    ``destination`` is an intensity per unit of occupation size (all ones: in proportion to
+    size) and ``added`` the amount, in the units of ``kappa``: with ``added = kappa`` all the
+    demand that the shock removes comes back, distributed by ``destination``. The closure
+    then applies to what is left: under displacement the rest is lost, under reallocation
+    total demand is kept.
     """
     years = jnp.arange(a.shape[0]) / STEPS_PER_YEAR
     trend = d_base[None, :] * jnp.exp(g[None, :] * years[:, None])
     trend = trend * (d_base.sum() / trend.sum(axis=1, keepdims=True))
     shocked = trend * (1.0 - kappa * x[None, :] * ramp[:, None])
+    if destination is not None:
+        weights = trend * destination[None, :]
+        weights = weights / weights.sum(axis=1, keepdims=True)
+        removed_per_unit = (trend * x[None, :]).sum(axis=1, keepdims=True) * ramp[:, None]   # demand that kappa = 1 removes
+        shocked = shocked + added * removed_per_unit * weights
     realloc = shocked * (trend.sum(axis=1, keepdims=True) / shocked.sum(axis=1, keepdims=True))
     if replaced is None:
         return a[:, None] * jnp.where(displacement, shocked, realloc)
     return a[:, None] * (shocked + replaced * (realloc - shocked))
 
 
-def run(cfg, kappa, a=None, displacement=False, trend_scale=1.0, replaced=None):
+def run(cfg, kappa, a=None, displacement=False, trend_scale=1.0, replaced=None, destination=None, added=0.0):
     """Simulate from the initial state in ``cfg``.
 
     ``cfg`` is a dict of arrays: ``a`` (demand index), ``d_base`` (initial target demand),
@@ -97,13 +111,13 @@ def run(cfg, kappa, a=None, displacement=False, trend_scale=1.0, replaced=None):
     ``v_init``, the network ``A``, the four structural parameters ``theta`` and,
     optionally, ``turnover`` (occupation multipliers on the two spontaneous rates, see
     :func:`rest_point`). ``trend_scale`` multiplies the pre-period trends (1 = trends
-    persist in full, 0 = no trends). ``displacement`` and ``replaced`` choose the closure
-    (see :func:`demand_path`).
+    persist in full, 0 = no trends). ``displacement``, ``replaced``, ``destination`` and
+    ``added`` choose the closure (see :func:`demand_path`).
     """
     a = cfg["a"] if a is None else a
     m = cfg.get("turnover", 1.0)
     theta = Theta(cfg["theta"][0] * m, cfg["theta"][1] * m, cfg["theta"][2], cfg["theta"][3])
-    D = demand_path(a, cfg["d_base"], trend_scale * cfg["g"], cfg["x"], kappa, cfg["ramp"], displacement, replaced)
+    D = demand_path(a, cfg["d_base"], trend_scale * cfg["g"], cfg["x"], kappa, cfg["ramp"], displacement, replaced, destination, added)
     return simulate(cfg["e_init"], cfg["u_init"], cfg["v_init"], D, cfg["A"], theta, tau=3)
 
 
@@ -132,9 +146,9 @@ def fit_index(cfg, u_obs, v_obs=None, kappa=0.0, displacement=False, sigma_u=0.0
     return np.asarray(a), U / (U + E), V / (V + E), float(hist[-1])
 
 
-def log_change(cfg, kappa, mask, a=None, displacement=False, trend_scale=1.0, replaced=None):
+def log_change(cfg, kappa, mask, a=None, displacement=False, trend_scale=1.0, replaced=None, destination=None, added=0.0):
     """Model log change in employment between the initial state and the masked steps' mean."""
-    E = run(cfg, kappa, a=a, displacement=displacement, trend_scale=trend_scale, replaced=replaced)["E"]
+    E = run(cfg, kappa, a=a, displacement=displacement, trend_scale=trend_scale, replaced=replaced, destination=destination, added=added)["E"]
     e_bar = (mask[:, None] * E).sum(axis=0) / mask.sum()
     return jnp.log(e_bar / cfg["e_init"])
 
