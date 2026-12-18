@@ -17,6 +17,10 @@ mobility network, as in the main experiment.
 5. The range of aggregate effects that the posterior for the shock size allows under each closure.
 6. Destination: the lost demand reappears in particular occupations instead of in proportion to size.
    A known shock by destination, and the amount of demand that the data place at two destinations.
+
+Steps 2 and 4 also hold the checks asked for in review: the two adjustment speeds varied separately with
+the shock size re-estimated, a start with the observed number of vacancies, the rest point of each
+network, and the parts of the difference in fit between the two closures.
 """
 from __future__ import annotations
 
@@ -38,6 +42,8 @@ from occmob import aishock, inference  # noqa: E402
 OUT = ra.OUT
 CLOSURES = (("reallocation", 1.0), ("displacement", 0.0))
 ADJUSTMENT = {"Slower adjustment": 0.30, "Faster adjustment": 0.95}   # both adjustment speeds set to this value
+SPEED_GRID = (0.16, 0.50, 0.95)                                        # each adjustment speed separately
+SIGMA_U, S_RW = 0.0015, 0.01                                           # as in occmob.aishock.fit_index
 OTHER_EXPOSURES = {"Exposure: Eloundou et al., GPT-4 rating": "eloundou_gpt4", "Exposure: Eloundou et al., human rating": "eloundou_human"}
 
 
@@ -98,6 +104,41 @@ def main():
                 gamma_u=float(th[2]), gamma_v=float(th[3]), rmse_u_pp=rmse(u_th))
         tick(f"parameters: {name}")
 
+    # the two adjustment speeds varied separately, with the demand index and the shock size estimated again each time
+    obs = ra.make_obs(P)
+    info["speeds"] = []
+    for gu in SPEED_GRID:
+        for gv in SPEED_GRID:
+            th = np.array([theta[0], theta[1], gu, gv])
+            a_th, u_th, _, _ = ra.demand_index(P, theta=th)
+            c = ra.make_cfg(P, x_main, a=a_th, theta=th)
+            m_th, C_th = inference.fit_map(c, obs, init=mode)
+            b = aishock.run(c, 0.0, trend_scale=lam)
+            out = {clo: ra.shock_outcomes(P, c, k_hi, lam, x_main, q, base=b, replaced=r) for clo, r in CLOSURES}
+            for clo, r in CLOSURES:
+                add("speeds", f"{gu:.2f}/{gv:.2f}", clo, k_hi, out[clo], gamma_u=gu, gamma_v=gv, rmse_u_pp=rmse(u_th))
+            info["speeds"].append(dict(gamma_u=gu, gamma_v=gv, rmse_u_pp=rmse(u_th), kappa=float(m_th[0]), sd=float(np.sqrt(C_th[0, 0])),
+                                       effect_displacement_pp=out["displacement"]["agg_du_pp"], effect_reallocation_pp=out["reallocation"]["agg_du_pp"],
+                                       recovery_reallocation=out["reallocation"]["did_implied_kappa"] / k_hi))
+    tick("adjustment speeds varied separately")
+
+    # the rest point of each network, and a start with the observed number of vacancies. The second is not a
+    # rest point: the demand index is fitted again, and every effect is measured against its own run without a shock.
+    wq = lambda z, qs: [float(v) for v in np.interp(qs, np.cumsum(P["e_init"][np.argsort(z)]) / P["e_init"].sum(), np.sort(z))]
+    info["rest_points"] = {net: dict(vacancy_rate=float(Rn["v"].sum() / (Rn["v"].sum() + P["e_init"].sum())), turnover_p10_p50_p90=wq(Rn["m"], [0.1, 0.5, 0.9]))
+                           for net, Rn in (("omn", ra.initial_state(P)), ("kn", ra.initial_state(P, "kn")))}
+    v_rest = np.asarray(cfg["v_init"])
+    scale = P["v_obs"][0] / (1 - P["v_obs"][0]) * P["e_init"].sum() / v_rest.sum()
+    cfg_v = dict(cfg, v_init=cfg["v_init"] * scale, d_base=cfg["d_base"] + (scale - 1.0) * cfg["v_init"])
+    a_v, u_v, v_v, _ = aishock.fit_index(cfg_v, P["u_obs"])
+    cfg_v = dict(cfg_v, a=jnp.asarray(a_v))
+    b_v = aishock.run(cfg_v, 0.0, trend_scale=lam)
+    for clo, r in CLOSURES:
+        add("vacancies", "Start with the observed job openings rate", clo, k_hi, ra.shock_outcomes(P, cfg_v, k_hi, lam, x_main, q, base=b_v, replaced=r), rmse_u_pp=rmse(u_v))
+    info["vacancy_start"] = dict(scale=float(scale), vacancy_rate=float(P["v_obs"][0]), rmse_u_pp=rmse(u_v), index_2026=float((m26 * a_v).sum() / m26.sum()),
+                                 vacancy_rate_2026=float((m26 * v_v).sum() / m26.sum()))
+    tick("rest points and vacancy start done")
+
     # 3. exposure measure: the same loss of aggregate demand, distributed by another score
     for name, key in OTHER_EXPOSURES.items():
         xv = expo[ra.EXPOSURES[key]].values
@@ -129,7 +170,6 @@ def main():
     tick("exposure measures done")
 
     # 4. the data. (a) The shock size estimated under displacement instead of reallocation.
-    obs = ra.make_obs(P)
     cfg_d = dict(cfg, replaced=jnp.asarray(0.0))
     m_d, C_d = inference.fit_map(cfg_d, obs, init=mode)
     info["estimate_under_displacement"] = dict(kappa=float(m_d[0]), sd=float(np.sqrt(C_d[0, 0])), params=dict(zip(inference.NAMES, map(float, m_d))),
@@ -138,18 +178,33 @@ def main():
     tick(f"estimate under displacement: kappa {m_d[0]:.4f} (sd {np.sqrt(C_d[0, 0]):.4f})")
     # (b) Two worlds with the shock at the upper bound. Each gets the demand index that makes the model
     # follow aggregate unemployment; the other parameters are re-fitted to the cross-section.
-    fit = {}
+    fit, paths = {}, {}
+    fit_term = lambda u_fit: float(0.5 * np.sum(((np.asarray(u_fit) - P["u_obs"])[1:] / SIGMA_U) ** 2))          # the two parts of the index fit, as log density
+    walk_penalty = lambda a_: float(0.5 * np.sum((np.diff(np.log(np.asarray(a_)), prepend=0.0) / S_RW) ** 2))
     for clo, r in CLOSURES:
         a_c, u_c, _, _ = aishock.fit_index(cfg, P["u_obs"], kappa=k_hi, displacement=(r == 0.0))
         c = dict(ra.make_cfg(P, x_main, a=a_c), replaced=jnp.asarray(r))
         lp, phi = inference.profile_kappa(c, obs, k_hi, mode)
         lp_fixed, _ = inference.profile_kappa(dict(cfg, replaced=jnp.asarray(r)), obs, k_hi, mode)
+        paths[clo] = (a_c, np.asarray(aishock.demand_path(jnp.asarray(a_c), cfg["d_base"], cfg["g"], cfg["x"], k_hi, cfg["ramp"], replaced=r)))
         fit[clo] = dict(log_post=lp, log_post_index_not_refitted=lp_fixed, rmse_u_pp=rmse(u_c), index_2026=float((m26 * a_c).sum() / m26.sum()),
+                        unemployment_fit=fit_term(u_c), index_penalty=walk_penalty(a_c),
                         true_effect_pp=ra.shock_outcomes(P, c, k_hi, lam, x_main, q, replaced=r)["agg_du_pp"], params=dict(zip(inference.NAMES, map(float, phi))))
+    # the exact counterpart: the reallocation world rewritten as displacement, without fitting anything again
+    a_r = paths["reallocation"][0]
+    shares = np.asarray(aishock.demand_path(jnp.ones(ra.T), cfg["d_base"], cfg["g"], cfg["x"], k_hi, cfg["ramp"], replaced=0.0))
+    a_x = a_r * np.asarray(cfg["d_base"]).sum() / shares.sum(axis=1)
+    one, two = aishock.run(cfg, k_hi, a=jnp.asarray(a_r)), aishock.run(cfg, k_hi, a=jnp.asarray(a_x), displacement=True)
     info["fit_at_upper_bound"] = dict(**fit, log_post_gap=fit["displacement"]["log_post"] - fit["reallocation"]["log_post"],
                                       log_post_gap_index_not_refitted=fit["displacement"]["log_post_index_not_refitted"] - fit["reallocation"]["log_post_index_not_refitted"],
                                       index_gap_2026_pct=100 * (fit["displacement"]["index_2026"] / fit["reallocation"]["index_2026"] - 1),
-                                      rmse_u_pp_no_shock=rmse(u0))
+                                      rmse_u_pp_no_shock=rmse(u0),
+                                      unemployment_fit_gap=fit["displacement"]["unemployment_fit"] - fit["reallocation"]["unemployment_fit"],
+                                      index_penalty_gap=fit["displacement"]["index_penalty"] - fit["reallocation"]["index_penalty"],
+                                      largest_gap_in_fitted_demand=float(np.max(np.abs(paths["displacement"][1] / paths["reallocation"][1] - 1.0))),
+                                      exact_counterpart=dict(largest_gap_in_states=float(max(np.max(np.abs(np.asarray(one[k]) / np.asarray(two[k]) - 1.0)) for k in ("E", "U", "V"))),
+                                                             index_penalty=walk_penalty(a_x), index_penalty_gap=walk_penalty(a_x) - fit["reallocation"]["index_penalty"],
+                                                             index_2026_gap_pct=float(100 * ((m26 * a_x).sum() / (m26 * a_r).sum() - 1.0))))
     tick(f"fit at the upper bound: log posterior gap {info['fit_at_upper_bound']['log_post_gap']:.3f}")
 
     # 5. aggregate effects at the ends and the middle of the posterior for the shock size
@@ -176,6 +231,17 @@ def main():
                         largest_level_factor=float(1.0 + k_hi * xbar_d / (1.0 - xbar_d / x_main.max())))   # denominator of the tilt formula at rho = 1, r = 1
     info["destinations"] = {name: dict(not_a_tilt=not_a_tilt(z) if np.ptp(z) > 0 else 0.0, employment_share=float(P["e_init"][z > 0].sum() / P["e_init"].sum()))
                             for name, z in destinations.items()}
+    # the shock size that the data see under a tilt changes a little over time (ramp and trends): its range
+    Tt = np.asarray(aishock.demand_path(jnp.ones(ra.T), cfg["d_base"], lam * cfg["g"], cfg["x"], 0.0, cfg["ramp"]))
+    rt = np.asarray(cfg["ramp"])
+    xb_t = (Tt * x_main).sum(axis=1) / Tt.sum(axis=1)
+    info["tilt"]["seen_over_time"] = {}
+    for name in ("In proportion to size", "Tilted towards less exposed occupations"):
+        zt = (Tt * destinations[name]).sum(axis=1) / Tt.sum(axis=1)
+        b0 = 1.0 / zt
+        b1 = np.where(name == "In proportion to size", 0.0, -b0 / x_main.max())
+        seen = (k_hi * (1 - xb_t * b1) / (1 + k_hi * rt * xb_t * b0))[rt > 0]
+        info["tilt"]["seen_over_time"][name] = dict(first=float(seen[0]), last=float(seen[-1]), relative_range=float(seen.max() / seen.min() - 1.0))
     # (a) a known shock at the upper bound, with all or half of the lost demand back at the destination and the rest lost
     for name, z in destinations.items():
         for share in (1.0, 0.5):

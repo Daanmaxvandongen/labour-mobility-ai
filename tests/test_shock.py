@@ -125,6 +125,35 @@ def test_rest_point_does_not_move():
         np.testing.assert_allclose(out[k][-1], out[k][0], rtol=1e-8)
 
 
+def test_job_finding_rate_balances_separations_at_the_rest_point():
+    c = small_cfg(n=10, T=20, seed=7)
+    theta = [float(v) for v in Theta()]
+    u = c["u_init"] * jnp.linspace(0.5, 2.0, 10)
+    R = aishock.rest_point(c["e_init"], u, c["A"], theta)
+    f = np.asarray(aishock.job_finding_rate(u, jnp.asarray(R["v"]), c["A"]))
+    assert np.all((f > 0) & (f < 1))
+    # outflow from unemployment equals the inflow of separated workers, occupation by occupation
+    np.testing.assert_allclose(np.asarray(u) * f, theta[0] * R["m"] * np.asarray(c["e_init"]), rtol=1e-7)
+    both = aishock.job_finding_rate(jnp.stack([u, u]), jnp.stack([jnp.asarray(R["v"])] * 2), c["A"])
+    np.testing.assert_allclose(both[1], f, rtol=1e-12)
+
+
+def test_sampler_diagnostics_on_chains_with_known_dependence():
+    rng = np.random.default_rng(3)
+    n, m, phi = 4000, 8, 0.5
+    x = np.zeros((n, m))
+    x[0] = rng.normal(size=m)
+    for t in range(1, n):                                         # autoregressive chains: one draw is worth (1 - phi) / (1 + phi) independent ones
+        x[t] = phi * x[t - 1] + np.sqrt(1 - phi ** 2) * rng.normal(size=m)
+    d = inference.diagnostics(x[:, :, None], names=("a",))["a"]
+    expected = n * m * (1 - phi) / (1 + phi)
+    assert 0.8 * expected < d["ess_bulk"] < 1.25 * expected and d["ess_tail"] > 0.3 * expected
+    assert d["r_hat"] < 1.01 and 0.7 / np.sqrt(expected) < d["mcse_mean"] < 1.4 / np.sqrt(expected)
+    assert 0.003 < d["mcse_q025"] < 0.08                          # of the order of sqrt(p (1 - p) / n_eff) / density
+    shifted = x + np.arange(m) * 0.5                              # chains that sit in different places
+    assert inference.diagnostics(shifted[:, :, None], names=("a",))["a"]["r_hat"] > 1.2
+
+
 def test_shrink_trends_limits():
     slopes, w = np.array([0.02, -0.01, 0.03, -0.04]), np.ones(4)
     exact, _ = aishock.shrink_trends(slopes, np.zeros(4), w)

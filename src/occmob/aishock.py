@@ -40,6 +40,18 @@ def _flows(v, u, A):
     return v * applications * p_match, w * (A @ (v * p_match))
 
 
+def job_finding_rate(u, v, A):
+    """Share of the unemployed of each occupation who find a job within one step, given vacancies ``v``.
+
+    The model has no exit from the labour force, so this is the whole outflow from
+    unemployment. ``u`` and ``v`` may be one state or arrays of shape (T, n).
+    """
+    u, v = jnp.asarray(u), jnp.asarray(v)
+    if u.ndim == 2:
+        return jnp.stack([_flows(v[t], u[t], A)[1] / u[t] for t in range(u.shape[0])])
+    return _flows(v, u, A)[1] / u
+
+
 def rest_point(e, u, A, theta, iters=100):
     """Make observed employment ``e`` and unemployment ``u`` a rest point of the model.
 

@@ -1,19 +1,21 @@
 \begin{abstract}
 \noindent Studies that compare more and less AI-exposed occupations find little effect on employment so far. I ask
-what such comparisons can and cannot show when workers move between occupations. I rebuild the occupational mobility
-network model of \citet{delrio2021} as a differentiable simulator, reproduce its published results to floating-point
-precision, and recalibrate it on US unemployment and job openings for 2001 to 2019 with gradients taken through the
-simulation. I then construct a panel of 464 occupations from the Current Population Survey, January 2015 to November
-2026, and estimate the size of a demand shock proportional to observed AI exposure. The posterior mean of the share of
-a fully exposed occupation's labour demand removed by late 2026 is \kappaMcmc{} (standard deviation \kappaMcmcSd);
-the 95\% interval runs from \kappaLo{} to \kappaHi. A Laplace approximation, variational inference through the
-simulator and a Metropolis sampler agree. Simulations show that a comparison across occupations recovers
-\passThrough{} of a known relative shift in demand, but not its aggregate effect: a shock at the upper bound raises
-unemployment by \spHiReU{} \pp{} if the lost demand reappears elsewhere and by \spHiDiU{} if it does not. Relative
-employment changes are nearly the same in the two cases, and both fit the data equally well. In the second case the
-least exposed three-fifths of employment lose \ckLowDemand\% of the demand but account for \spHiDiLow\% of the
-additional unemployed, because the displaced compete for the same vacancies. The code is released as a documented
-and tested package.
+what such comparisons can establish when workers move between occupations. The tool is the occupational mobility
+network model of \citet{delrio2021}, rebuilt as a differentiable simulator and taken to a panel of 464 US
+occupations from the Current Population Survey, January 2015 to November 2026. The comparisons are informative about
+the relative shift in labour demand between occupations and silent about its aggregate effect. On the first, I
+estimate a demand shock proportional to observed AI exposure on \nLik{} occupations with \shareLik\% of employment.
+For a fully exposed occupation the posterior mean of the share of demand removed by late 2026 is \kappaMcmc{}
+(standard deviation \kappaMcmcSd), with a 95\% interval from \kappaLo{} to \kappaHi. On the second, a common shift
+in labour demand and the share of the lost demand that returns elsewhere enter the model as a product, so data on
+occupations cannot separate them without a restriction on what demand would have been without AI. A shock at the
+upper end of the interval raises the unemployment rate by \spHiReU{} \pp{} if all of the lost demand returns in
+proportion to occupation size and by \spHiDiU{} if none does, and the two versions fit the data equally well.
+Relative employment changes are similar in these two cases, but they change when the returning demand goes to
+particular occupations. In the model, unemployment from such a shock spreads far beyond the exposed occupations. The
+data do not confirm that part: linked monthly records show that the model matches the average job-finding rate of
+the unemployed but not its pattern across exposure groups, and changes in unemployment by exposure group are too
+imprecise to settle it. The code is released as a documented and tested package.
 
 \medskip
 \noindent\textbf{Keywords:} artificial intelligence, occupational mobility, labour demand, differentiable simulation,

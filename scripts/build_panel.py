@@ -63,8 +63,12 @@ def fetch(url, out: Path):
     return out
 
 
-def read_cps_month(path: Path) -> pd.DataFrame:
-    """Parse one fixed-width monthly file (gzip, or a zip mislabelled as .gz) into a person table."""
+def read_cps_month(path: Path, ids: bool = False) -> pd.DataFrame:
+    """Parse one fixed-width monthly file (gzip, or a zip mislabelled as .gz) into a person table.
+
+    With ``ids`` the table also carries ``hhid``, the two parts of the household identifier, which
+    together with the line number follows a person from one month to the next.
+    """
     raw = path.read_bytes()
     if raw[:2] == b"PK":
         with zipfile.ZipFile(io.BytesIO(raw)) as zf:
@@ -80,6 +84,9 @@ def read_cps_month(path: Path) -> pd.DataFrame:
         s = np.ascontiguousarray(arr[:, a - 1:b]).view(f"S{b - a + 1}").ravel().astype("U")
         cols[k] = pd.to_numeric(pd.Series(s).str.strip(), errors="coerce").fillna(-9).astype(np.int64).values
     d = pd.DataFrame(cols)
+    if ids:
+        both = np.concatenate([arr[:, POS[k][0] - 1:POS[k][1]] for k in ("HRHHID", "HRHHID2")], axis=1)
+        d["hhid"] = np.ascontiguousarray(both).view(f"S{both.shape[1]}").ravel()
     return d[(d.PRPERTYP == 2) & (d.PEMLR >= 1)]
 
 
@@ -236,6 +243,7 @@ def main():
     emp_2010 = cell[cell.ym // 100 == 2019].groupby("occ").emp.sum() / 12
     emp_2018 = cell[cell.ym.isin([202001, 202002])].groupby("occ").emp.sum() / 2
     S18 = allocate_2018_to_model(P, to_model, emp_2010, emp_2018)
+    S18.dropna(subset=["model"]).to_csv(proc / "occ2018_to_model_shares.csv", index=False)
     meas = ["emp", "unemp", "ltu", "emp_22_25", "unemp_22_25", "n_emp", "n_unemp"]
     old = cell[cell.ym <= 201912].assign(model=lambda d: d.occ.map(to_model), share=1.0)
     new = cell[cell.ym >= 202001].merge(S18, left_on="occ", right_on="occ2018", how="left")

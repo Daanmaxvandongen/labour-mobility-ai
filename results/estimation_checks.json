@@ -1,0 +1,391 @@
+{
+  "recovery_bridge": [
+    {
+      "step": "Section 5: shock of 0.10, no trends, occupations in the likelihood, precision weights",
+      "kappa": 0.1,
+      "ratio": 0.8851833983900632
+    },
+    {
+      "step": "... for a very small shock (the local slope)",
+      "kappa": 0.001,
+      "ratio": 0.860941709507551
+    },
+    {
+      "step": "... for the shock at the upper bound",
+      "kappa": 0.14724539659918612,
+      "ratio": 0.8981224085615476
+    },
+    {
+      "step": "... with the estimated trends",
+      "kappa": 0.14724539659918612,
+      "ratio": 0.8946694894560455
+    },
+    {
+      "step": "... over all 464 occupations",
+      "kappa": 0.14724539659918612,
+      "ratio": 0.8830052049234022
+    },
+    {
+      "step": "... with employment weights (Table 8, all demand replaced)",
+      "kappa": 0.14724539659918612,
+      "ratio": 0.9250663771137139
+    },
+    {
+      "step": "... with no demand replaced (Table 8)",
+      "kappa": 0.14724539659918612,
+      "ratio": 0.9878622308342131
+    }
+  ],
+  "placebo_2015_2019": {
+    "slope": 0.05748776286583178,
+    "se": 0.054827223592858985,
+    "slope_employment_weights": 0.033148256762843775,
+    "se_employment_weights": 0.060913220488882314,
+    "occupations": 391,
+    "same_regression_2022_2026": {
+      "slope": 0.021187985609576108,
+      "se": 0.058588967890292436
+    },
+    "trend_over_four_years": {
+      "slope": 0.0440249851378084,
+      "se": 0.049310738879292035
+    },
+    "with_controls_2022_2026": {
+      "slope": 0.0034540026006835145,
+      "se": 0.0528887200719216
+    }
+  },
+  "sampler": {
+    "kappa": {
+      "r_hat": 1.0037872071067047,
+      "ess_bulk": 2143.188645070742,
+      "ess_tail": 3137.6025671964535,
+      "mcse_mean": 0.0015015146517301026,
+      "mcse_q025": 0.0025589510454560767,
+      "mcse_q975": 0.0028910697293404635
+    },
+    "alpha": {
+      "r_hat": 1.0041571841869068,
+      "ess_bulk": 1968.200319940065,
+      "ess_tail": 2901.3793289093683,
+      "mcse_mean": 0.0002171044090442593,
+      "mcse_q025": 0.0003792296489225189,
+      "mcse_q975": 0.000673319510508872
+    },
+    "rho": {
+      "r_hat": 1.0029316353670106,
+      "ess_bulk": 2071.4434360006608,
+      "ess_tail": 2967.446214036678,
+      "mcse_mean": 0.0011642800275026488,
+      "mcse_q025": 0.002994287163100473,
+      "mcse_q975": 0.001956039810409252
+    },
+    "lam": {
+      "r_hat": 1.0051895011573115,
+      "ess_bulk": 2006.9151152972909,
+      "ess_tail": 2789.2813719932565,
+      "mcse_mean": 0.002405737233833505,
+      "mcse_q025": 0.003799013462746644,
+      "mcse_q975": 0.003949225543297397
+    },
+    "log_c0": {
+      "r_hat": 1.0080166194911395,
+      "ess_bulk": 1167.0972397596263,
+      "ess_tail": 991.5574036476398,
+      "mcse_mean": 0.004055644698430902,
+      "mcse_q025": 0.009630880876434036,
+      "mcse_q975": 0.00990140292422424
+    },
+    "log_omega": {
+      "r_hat": 1.0107504168399404,
+      "ess_bulk": 821.1827016581843,
+      "ess_tail": 407.9079786511581,
+      "mcse_mean": 0.017068952269189926,
+      "mcse_q025": 0.18973950651337979,
+      "mcse_q975": 0.00710777080552912
+    }
+  },
+  "ties": {
+    "employment_share_with_zero_exposure": 0.23878460720941663,
+    "baseline": {
+      "observed": 0.13488017000802932,
+      "model": -0.1654522135943317
+    },
+    "observed_contrast_range": [
+      0.04442273195521684,
+      0.37782704306285053
+    ],
+    "model_contrast_range": [
+      -0.2914067069881012,
+      -0.14304883454092376
+    ],
+    "gap_range": [
+      0.23393188810484355,
+      0.6160961036893826
+    ],
+    "orders": 200,
+    "no_demand_replaced": {
+      "least_exposed_fifth": 1.079311735410158,
+      "second_fifth": 1.2307901175209217,
+      "most_exposed_fifth": 1.4601569175475184,
+      "least_exposed_fifth_range": [
+        1.047569759851169,
+        1.2515861545695874
+      ],
+      "second_fifth_range": [
+        1.0546908839910691,
+        1.2617595065368081
+      ],
+      "occupations_without_exposure": 1.152618417438813,
+      "most_exposed_part_of_the_rest": 1.4601569175475184,
+      "least_exposed_three_fifths_same_in_every_order": true
+    }
+  },
+  "contrast_scale": {
+    "exposure_gap": 0.4600331756513819,
+    "demand_gap_pct": {
+      "mean": 0.7565075316598944,
+      "sd": 2.8433456628082365,
+      "q025": -5.066906594966645,
+      "q50": 0.7894265345774352,
+      "q975": 6.03556975355463
+    },
+    "demand_gap_pct_at_mode": 0.8150114570742568,
+    "exposure_gap_by_measure": {
+      "aei": 0.4600331756513819,
+      "aei_mar": 0.39512856483948683,
+      "eloundou_gpt4": 0.5796815874264157,
+      "eloundou_human": 0.5214652447940248
+    }
+  },
+  "support": {
+    "kappa_draw_min": -0.26786552809975234,
+    "kappa_draw_max": 0.2652788736090712,
+    "kappa_limit": 1.3421017313112331,
+    "smallest_demand_factor": 0.802340711273881
+  },
+  "flags": {
+    "split_2018_codes": 29,
+    "occupations_fed_by_them": 53,
+    "imputed": 9
+  },
+  "residuals": {
+    "overall_mean_square": 1.0008428989374034,
+    "by_sample_size": {
+      "large": {
+        "mean": 0.02724990329677952,
+        "mean_square": 0.9982174003447479,
+        "occupations": 121
+      },
+      "small": {
+        "mean": -0.18782970335048807,
+        "mean_square": 0.7544076991318567,
+        "occupations": 121
+      },
+      "medium": {
+        "mean": 0.052703042875702856,
+        "mean_square": 1.2519791031555907,
+        "occupations": 120
+      }
+    },
+    "by_broad_group": {
+      "Management, business, and financial": {
+        "mean": 0.2189912170204877,
+        "mean_square": 1.0613393786403826,
+        "occupations": 50
+      },
+      "Computer, engineering, and science": {
+        "mean": 0.09014866606360217,
+        "mean_square": 1.2235743398201242,
+        "occupations": 13
+      },
+      "Architecture and engineering": {
+        "mean": 0.12677286259968062,
+        "mean_square": 0.4585421948292863,
+        "occupations": 15
+      },
+      "Life, physical and social science": {
+        "mean": 0.060799675848035126,
+        "mean_square": 0.6865598749164209,
+        "occupations": 13
+      },
+      "Community and social service": {
+        "mean": -0.21932401975211008,
+        "mean_square": 0.4133549359204473,
+        "occupations": 7
+      },
+      "Legal": {
+        "mean": -0.5888111382372752,
+        "mean_square": 1.391842550909607,
+        "occupations": 3
+      },
+      "Education, training and library": {
+        "mean": -0.10076077148680448,
+        "mean_square": 1.4111808403851342,
+        "occupations": 11
+      },
+      "Arts, design, entertainment, sports and media": {
+        "mean": -0.15174350040411744,
+        "mean_square": 0.5055296371086571,
+        "occupations": 16
+      },
+      "Healthcare practitioners and technical ": {
+        "mean": 0.218518088179102,
+        "mean_square": 0.7432868316187453,
+        "occupations": 27
+      },
+      "Healthcare support": {
+        "mean": 0.22312932210918657,
+        "mean_square": 0.698247631133813,
+        "occupations": 9
+      },
+      "Protective service": {
+        "mean": 0.07825115961033156,
+        "mean_square": 0.4047565637491049,
+        "occupations": 12
+      },
+      "Food preparation and serving": {
+        "mean": 0.2518030691739064,
+        "mean_square": 0.45240218480056715,
+        "occupations": 18
+      },
+      "Personal care and service ": {
+        "mean": -0.4182375315588469,
+        "mean_square": 2.8499163140334454,
+        "occupations": 15
+      },
+      "Sales and related": {
+        "mean": 0.22816521637614856,
+        "mean_square": 3.3062657505808115,
+        "occupations": 15
+      },
+      "Office and administrative support": {
+        "mean": -0.03732108659565281,
+        "mean_square": 0.9980660089162866,
+        "occupations": 35
+      },
+      "Farming, fishing and forestry": {
+        "mean": -0.14006078949512218,
+        "mean_square": 0.12492022268938197,
+        "occupations": 5
+      },
+      "Construction and extraction": {
+        "mean": -0.6477858534067837,
+        "mean_square": 1.230872006409966,
+        "occupations": 25
+      },
+      "Installation, maintenance and repair": {
+        "mean": -0.136054292011218,
+        "mean_square": 0.3259144846283684,
+        "occupations": 21
+      },
+      "Production": {
+        "mean": -0.2757688628369881,
+        "mean_square": 1.1063733213902551,
+        "occupations": 32
+      },
+      "Transportation and material moving": {
+        "mean": -0.08634557532539747,
+        "mean_square": 0.3287461442592914,
+        "occupations": 20
+      }
+    },
+    "by_exposure_group": {
+      "3": {
+        "mean": 0.030406213230566775,
+        "mean_square": 0.6158245050382322,
+        "occupations": 56
+      },
+      "4": {
+        "mean": 0.05918283830807054,
+        "mean_square": 1.6386980123571824,
+        "occupations": 75
+      },
+      "5": {
+        "mean": 0.07695565278230827,
+        "mean_square": 0.8311387923316054,
+        "occupations": 51
+      },
+      "2": {
+        "mean": -0.09235697272464291,
+        "mean_square": 1.124032496212434,
+        "occupations": 71
+      },
+      "1": {
+        "mean": -0.1524279330631147,
+        "mean_square": 0.7589194547377586,
+        "occupations": 109
+      }
+    },
+    "broad_group_effects": {
+      "between_group_sum_of_squares": 24.140782265758006,
+      "permutation_p_value": 0.1955,
+      "groups": 20
+    },
+    "reduced_form_with_broad_group_effects": {
+      "slope": -0.06768865612134774,
+      "se": 0.06851852170922283
+    },
+    "reduced_form": {
+      "slope": 0.0034540026006835145,
+      "se": 0.0528887200719216
+    }
+  },
+  "vintages": {
+    "correlation": 0.94877222879285,
+    "rank_correlation": 0.9651331999549821,
+    "mean_march": 0.12115267698786553,
+    "mean_december": 0.1395386524310833,
+    "zero_share_march": 0.270007046698458
+  },
+  "months_in_outcome": {
+    "2023": 11,
+    "2024": 11,
+    "2025": 10,
+    "2026": 11
+  },
+  "simulation": {
+    "-0.10": {
+      "mean_estimate": -0.1121042212893011,
+      "bias": -0.012104221289301095,
+      "sd_of_estimates": 0.06104458834756784,
+      "mean_reported_sd": 0.07148925636370618,
+      "coverage": 0.98,
+      "failures": 0,
+      "replications": 50
+    },
+    "+0.00": {
+      "mean_estimate": -0.0004937322528413626,
+      "bias": -0.0004937322528413626,
+      "sd_of_estimates": 0.0781773711932297,
+      "mean_reported_sd": 0.06714162135215226,
+      "coverage": 0.92,
+      "failures": 0,
+      "replications": 50
+    },
+    "+0.10": {
+      "mean_estimate": 0.1005988451230197,
+      "bias": 0.0005988451230196923,
+      "sd_of_estimates": 0.06970886014700103,
+      "mean_reported_sd": 0.06383764419362159,
+      "coverage": 0.92,
+      "failures": 0,
+      "replications": 50
+    },
+    "+0.20": {
+      "mean_estimate": 0.21337392430678467,
+      "bias": 0.013373924306784662,
+      "sd_of_estimates": 0.06351278452688927,
+      "mean_reported_sd": 0.06000002269951661,
+      "coverage": 0.9,
+      "failures": 0,
+      "replications": 50
+    },
+    "all": {
+      "coverage": 0.93,
+      "failures": 0,
+      "replications": 200,
+      "largest_absolute_bias": 0.013373924306784662
+    }
+  }
+}

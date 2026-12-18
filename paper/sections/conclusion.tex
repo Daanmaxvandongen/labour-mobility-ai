@@ -18,26 +18,36 @@ than the effect at the upper bound for all but the most exposed occupations, and
 Administrative data would remove the sampling error, though not the idiosyncratic movements of occupations; the method
 would carry over unchanged.
 
-Two modelling choices deserve a warning. The adjustment speeds are not identified by aggregate data
-(Section~\ref{sec:calibration}); the main results are reported under two values and move in the expected direction.
-And the two closures are polar cases: demand that is lost entirely or replaced entirely. The truth is in between, and
-this paper does not estimate where; Section~\ref{sec:checks} shows why data on occupations cannot.
+Exposure is measured late. The usage behind the observed-exposure score dates from 2025, inside the window over
+which outcomes are measured, so the score is not predetermined (Section~\ref{sec:designchecks}). And a fifth of
+employment cannot hold all the occupations without exposure, so comparisons that involve the least exposed fifth
+depend on how tied occupations are ordered; the text gives the range across orders where that matters.
 
-Finally, one moment of the data that the estimation does not use points in a direction worth following.
-Between 2022 and 2026 the unemployment rate by occupation of last job rose by \duObsTop{} \pp{} in the most exposed
-fifth of employment and by \duObsBottom{} in the least exposed, whereas the model without a shock, driven only by
-aggregate demand, predicts \duModelTop{} and \duModelBottom{} (Table~\ref{tab:groups}). The model expects the
-high-turnover, less exposed occupations to bear more of a general slowdown, and the data show the opposite ordering.
-The differences are small and many explanations are possible, including a slowdown that happened to be concentrated
-in white-collar work for other reasons. But it is the kind of pattern that a joint treatment of stocks and flows
-could confirm or dismiss.
+Three modelling choices deserve a warning. The adjustment speeds are not identified by aggregate data
+(Section~\ref{sec:calibration}); the main results are reported over a grid of values and move in the expected
+direction. The 2022 rest point has fewer vacancies than the data, and it attributes differences in unemployment
+between occupations to turnover in a way that the job-finding rates of Section~\ref{sec:mechanism} do not support.
+And the two closures are polar cases: demand that is lost entirely or replaced entirely. Partial replacement lies
+between them by construction. Demand that AI creates beyond what it removes, or losses beyond the exposed
+occupations, would fall outside that range. This paper does not estimate where the economy is, and
+Section~\ref{sec:checks} shows why data on occupations cannot.
+
+The test of the mechanism in Section~\ref{sec:mechanism} has limits of its own. Its moments were chosen after a
+first look at the data. Its standard errors come from resampling households and ignore the geographic clustering
+of the survey. Monthly transitions between labour force states in the CPS contain classification error, and the
+model has no exit from the labour force to set against the fifth to a quarter of the unemployed who leave it
+each month.
 
 \paragraph{Conclusion.} Comparisons of more and less exposed occupations are the main source of evidence on AI and
 jobs, and so far they show little. This paper has asked what that means, using a model in which workers move between
-occupations. The answer has two parts. On the relative shift in labour demand, the comparisons are informative and
-roughly right: the data are centred near zero, and they exclude a loss of more than about \kappaHi{} of the demand for
-a fully exposed occupation, or \hoursHi\% of aggregate demand. On the aggregate, they are not informative. A shock at
-that bound is consistent with an increase in unemployment anywhere between \spHiReU{} and \spHiDiU{} \pp, and in the
-second case most of the additional unemployed would come from occupations with little or no exposure. Data on
-occupations cannot say which, because the two cases differ only in what demand would have been without AI. Evidence
-on where demand goes when a task is automated, from firms and product markets, is what would close that gap.
+occupations. The answer has three parts. On the relative shift in labour demand, the comparisons are informative
+as long as the demand that returns is not concentrated in particular occupations: the data are centred near zero,
+and the 95\% interval ends at a loss of \kappaHi{} of the demand for a fully exposed occupation, a direct shift of
+\hoursHi\% of aggregate demand. On the aggregate they are not informative. If the lost demand returns in proportion
+to size, a shock at that bound raises unemployment by \spHiReU{} \pp; if none of it returns, by \spHiDiU{} \pp;
+and data on occupations cannot say which, because the two cases differ only in what demand would have been without
+AI. On who bears such a shock, the model has a clear answer, most of the additional unemployed would come from
+occupations with little or no exposure, but the job-finding rates that this answer rests on match the data on
+average and not across exposure groups, so it remains a conjecture. Evidence on where demand goes when a task is
+automated, from firms and product markets, is what would close the first gap. Data on flows between employment
+and unemployment by occupation, used in estimation and not only as a check, would close the second.

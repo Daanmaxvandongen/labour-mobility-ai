@@ -1,28 +1,39 @@
-\paragraph{Findings.} Three results follow.
+\paragraph{Findings.} The paper separates two questions. How closely do relative employment changes track a shift
+in labour demand between occupations? And how much lower is total labour demand than it would have been without AI?
+Four results follow.
 
-First, the data allow more than they show. The posterior mean of $\kappa$, the share of a fully exposed occupation's
-labour demand that has been removed by late 2026, is \kappaMcmc{} with a standard deviation of \kappaMcmcSd. Three
-estimators agree on this: a Laplace approximation and a variational approximation, both of which differentiate
-through the simulator, and a Metropolis sampler, which does not. The 95\% interval runs from \kappaLo{} to \kappaHi.
-Exposure is low for most workers, so the upper bound corresponds to \hoursHi\% of aggregate labour demand and to
-\topQuintileHi\% of demand in the most exposed fifth of employment. The result is a null, and it is compatible with a
-loss of that size.
+First, a comparison across occupations answers the first question and not the second. When I feed a shock of known
+size into the model, the regression of employment changes on exposure returns \ckPassMin{} of the true relative
+shift if all of the lost demand reappears in proportion to occupation size and \ckPassMax{} if none of it does. The
+aggregate outcomes are far apart: for a shock at the upper end of the interval reported below, the unemployment rate
+rises by \spHiReU{} \pp{} in the first case and by \spHiDiU{} in the second. The reason is exact and does not rest
+on mobility. A common index of demand and the share of the lost demand that returns enter the model's demand
+equation as a product, so the two cases are one economy with two counterfactuals (Section~\ref{sec:model}). Once the
+index is estimated they fit the data equally well. Attributing any part of the level of demand to AI takes a
+restriction on what demand would have been without it, and data on occupations do not supply one.
 
-Second, the comparison across occupations does recover the relative shift in demand. When I feed a shock of known
-size into the model and run the usual regression on the simulated data, the regression returns \passThrough{} of the
-true shift under the estimated parameters and \passThroughPub{} under the published ones. Mobility between occupations
-and adjustment lags attenuate the slope, but they are not the reason why exposure studies find little.
+Second, the relative shift is centred near zero and bounded. The posterior mean of $\kappa$, the share of a fully
+exposed occupation's labour demand that has been removed by late 2026, is \kappaMcmc{} with a standard deviation of
+\kappaMcmcSd, and the 95\% interval runs from \kappaLo{} to \kappaHi. Three estimators agree on this: a Laplace
+approximation and a variational approximation, both of which differentiate through the simulator, and a Metropolis
+sampler, which does not. Exposure is low for most workers, so the upper end corresponds to a direct shift of
+\hoursHi\% of aggregate labour demand, before any of it is replaced. Between the most and the least exposed fifth of
+employment the interval allows a gap in the direct demand shift of \ctLo\% to \ctHi\%. The result is a null, and it
+is compatible with a shift of that size. A placebo on 2015 to 2019, simulated data with known shocks and estimates
+without the least reliable cells leave it in place (Section~\ref{sec:designchecks}).
 
-Third, the same comparison is silent about the aggregate, and here mobility matters a great deal. For a shock at the
-upper bound, the model implies a rise in the unemployment rate of \spHiReU{} \pp{} if the lost demand reappears in
-other occupations and of \spHiDiU{} \pp{} if it does not. Relative employment changes across occupations are nearly
-the same in the two cases, under every set of parameters and every exposure measure I try, and once the aggregate
-demand index is estimated the two cases fit the data equally well: they are the same economy with different
-counterfactuals. In the second case the unemployment rate
-of workers from the least exposed fifth of employment rises by \spHiDiQone{} \pp, against \spHiDiQfive{} for the
-most exposed fifth, because the displaced compete for the same vacancies. The least exposed three-fifths of employment
-lose \ckLowDemand\% of the demand and account for \spHiDiLow\% of the additional unemployed. A regression of
-unemployment on exposure would attribute \spHiDiDid{} of the \spHiDiU{} \pp{} to AI. None of this depends on the
-replaced demand being spread evenly. How much of the lost demand comes back decides the aggregate effect, where it
-comes back decides what the comparison across occupations measures, and the data pin down neither
-(Section~\ref{sec:checks}).
+Third, what the estimate measures depends on where demand returns. If the returning demand goes to particular
+occupations, the same regression returns anything from \dsPassMin{} to \dsPassMax{} of the true shift, because it
+measures the shift net of what comes back (Table~\ref{tab:destinations}). How much of the lost demand comes back
+decides the aggregate effect, where it comes back decides what the comparison across occupations measures, and the
+data pin down neither (Section~\ref{sec:checks}).
+
+Fourth, the model's account of who becomes unemployed is not confirmed. In the model, if the lost demand is not
+replaced, the least exposed three-fifths of employment lose \ckLowDemand\% of the demand and account for
+\spHiDiLow\% of the additional unemployed, because the displaced compete for the same vacancies. I test the
+mechanism behind this on moments that the estimation does not use (Section~\ref{sec:mechanism}). In linked monthly
+records the model matches the average rate at which the unemployed find jobs, \jfAllModel\% a month against
+\jfAllFirst\% in the data for 2022, but not its pattern across exposure groups, and between 2022 and 2026 job
+finding fell by more than the model implies in every group. The changes in unemployment by exposure group differ
+from the model's by an amount that sampling error can produce. The distributional result is therefore a property of
+the model that the data neither confirm nor reject.

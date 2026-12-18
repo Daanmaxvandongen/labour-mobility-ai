@@ -25,13 +25,13 @@
 % Draft marks: a dagger in the reference list flags papers cited from the abstract or record only.
 % Set \draftmarksfalse once every marked paper has been read in full.
 \newif\ifdraftmarks
-\draftmarkstrue
+\draftmarksfalse
 \newcommand{\notread}{\ifdraftmarks$\dagger$\fi}
 
 \newcommand{\pp}{percentage points}
 \newcommand{\E}{\mathbb{E}}
 
-\title{\textbf{When Workers Move:\\ Occupational Mobility and What Exposure Comparisons Miss About AI}\thanks{%
+\title{\textbf{When Workers Move:\\ What Occupational AI Exposure Can Tell Us\\ About Aggregate Unemployment}\thanks{%
 Code, data and a documented Python package that reproduce every estimate in this paper are at
 \url{https://github.com/Daanmaxvandongen/labour-mobility-ai}.
 The model is that of \citet{delrio2021}, whose replication archive made this work possible.}}
@@ -48,6 +48,7 @@ The model is that of \citet{delrio2021}, whose replication archive made this wor
 \input{sections/calibration}
 \input{sections/estimation}
 \input{sections/spillovers}
+\input{sections/mechanism}
 \input{sections/conclusion}
 
 \bibliographystyle{plainnat}

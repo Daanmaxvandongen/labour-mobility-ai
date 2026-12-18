@@ -17,7 +17,7 @@ import pandas as pd  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 BLUE, ORANGE, GREY, BLACK, PALE = "#1F5FA8", "#B85C14", "#6B6B6B", "#111111", "#C9D6E8"
-WIDTH = 7.2          # inches: full text width
+WIDTH = 6.22         # inches: the width of the text block of the paper (A4 with 2.6 cm margins), so type prints at its nominal size
 
 
 def style():
@@ -31,8 +31,8 @@ def style():
     })
 
 
-def letter(ax, s, dx=-0.16):
-    ax.text(dx, 1.03, s, transform=ax.transAxes, fontweight="bold", fontsize=10, va="bottom", ha="left")
+def letter(ax, s, dx=-0.16, dy=1.03):
+    ax.text(dx, dy, s, transform=ax.transAxes, fontweight="bold", fontsize=10, va="bottom", ha="left")
 
 
 def fig_calibration():
@@ -115,7 +115,80 @@ def fig_spillover():
     return fig
 
 
-FIGURES = {"fig1_calibration.png": fig_calibration, "fig2_estimate.png": fig_estimate, "fig3_spillover.png": fig_spillover}
+def fig_replacement():
+    chk = pd.read_csv(RES / "spillover_checks.csv")
+    clo = chk[chk.check == "closure"].sort_values("replaced")
+    dst = chk[chk.check == "destination"]
+    kappa = clo.kappa.iloc[0]
+    fig, axes = plt.subplots(1, 3, figsize=(WIDTH - 0.1, 2.9), gridspec_kw=dict(width_ratios=[1, 1, 1.25]))
+    ax = axes[0]
+    ax.plot(100 * clo.replaced, clo.agg_du_pp, color=BLUE, marker="o", ms=4.5, lw=1.5)
+    ax.set_xlabel("Demand that returns (%)"); ax.set_ylabel("Unemployment change (pp)")
+    ax.set_title("How much returns\nsets the aggregate"); ax.set_xticks([0, 50, 100]); ax.set_ylim(0, clo.agg_du_pp.max() * 1.12); ax.margins(x=0.08)
+    ax.text(0.97, 0.95, f"Shock:\n$\\kappa$ = {kappa:.2f}", transform=ax.transAxes, ha="right", va="top", fontsize=8, color=GREY)
+    letter(ax, "a", dx=-0.22, dy=1.12)
+    ax = axes[1]
+    ax.plot(100 * clo.replaced, clo.did_implied_kappa / clo.kappa, color=BLUE, marker="o", ms=4.5, lw=1.5)
+    ax.axhline(1.0, color=GREY, lw=0.8, ls=":")
+    ax.set_xlabel("Demand that returns (%)"); ax.set_ylabel("Recovered share of shock")
+    ax.set_title("The comparison\nhardly notices"); ax.set_xticks([0, 50, 100]); ax.set_ylim(0, 1.2); ax.margins(x=0.08)
+    letter(ax, "b", dx=-0.22, dy=1.12)
+    ax = axes[2]
+    names = list(dict.fromkeys(dst.variant))
+    short = {"In proportion to size": "By size", "Tilted towards less exposed occupations": "Tilted to the\nless exposed",
+             "In the exposed occupations themselves": "The exposed\nthemselves", "In occupations without exposure": "Occupations\nwithout exposure",
+             "Where workers from exposed occupations move": "Where exposed\nworkers move"}
+    yy = np.arange(len(names))[::-1]
+    for share, mk, face, lab in ((1.0, "o", BLUE, "All of it returns"), (0.5, "s", "white", "Half of it returns")):
+        d = dst[dst.replaced == share].set_index("variant").loc[names]
+        ax.plot(d.did_implied_kappa / d.kappa, yy, ls="none", marker=mk, ms=5.5, mfc=face, mec=BLUE, mew=1.2, label=lab)
+    ax.axvline(1.0, color=GREY, lw=0.8, ls=":")
+    ax.set_yticks(yy); ax.set_yticklabels([short[n] for n in names]); ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("Recovered share of shock"); ax.set_title("Where it returns\nchanges the reading")
+    ax.set_xlim(-0.12, 1.6); ax.set_ylim(-0.6, len(names) - 0.4)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, handletextpad=0.2, columnspacing=1.0, borderaxespad=0.0)
+    letter(ax, "c", dx=-0.46, dy=1.12)
+    fig.tight_layout(w_pad=1.0)
+    return fig
+
+
+def fig_mechanism():
+    un = pd.read_csv(RES / "mechanism_unemployment.csv")
+    un = un[un.grouping == "fifths"]
+    fl = pd.read_csv(RES / "mechanism_flows.csv")
+    fl = fl[(fl.spell == "all") & (fl.group != "no previous occupation")]
+    g = np.arange(1, 6)
+    fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 3.55))
+    data = dict(color=BLACK, fmt="o", ms=4.5, capsize=2.2, elinewidth=1.0, ls="none", label="Data, 95% interval", zorder=3)
+    none = dict(color=GREY, marker="s", mfc="white", ms=4.5, lw=1.2, ls=(0, (4, 1.5)), label="Model, no shock")
+    ax = axes[0]
+    ax.errorbar(g, un.observed, yerr=[un.observed - un.observed_q025, un.observed_q975 - un.observed], **data)
+    ax.plot(g, un.model_no_shock, **none)
+    ax.plot(g, un.model_fitted, color=BLUE, marker="^", ms=4.5, lw=1.4, label="Model, fitted shock")
+    ax.axhline(0, color=GREY, lw=0.8, ls=":")
+    ax.set_ylabel("Unemployment change (pp)"); ax.set_title("Unemployment change:\nno clear ranking")
+    letter(ax, "a", dx=-0.2, dy=1.12)
+    ax = axes[1]
+    ax.errorbar(g, fl.job_finding_2022, yerr=1.96 * fl.job_finding_2022_sd, **data)
+    ax.plot(g, fl.model_2022, color=BLUE, marker="^", ms=4.5, lw=1.4, label="Model")
+    ax.set_ylabel("Monthly job finding (%)"); ax.set_title("Job finding in 2022:\nlevel yes, pattern no")
+    letter(ax, "b", dx=-0.2, dy=1.12)
+    ax = axes[2]
+    ax.errorbar(g, fl.change, yerr=[fl.change - fl.change_q025, fl.change_q975 - fl.change], **data)
+    ax.plot(g, fl.model_change_no_shock, **none)
+    ax.plot(g, fl.model_change_upper_bound_displacement, color=ORANGE, marker="D", ms=4, lw=1.2, ls=(0, (1, 1.2)), label="Model, upper-bound shock,\nnone replaced")
+    ax.axhline(0, color=GREY, lw=0.8, ls=":")
+    ax.set_ylabel("Job finding change (pp)"); ax.set_title("Job finding change:\na fall in every group")
+    letter(ax, "c", dx=-0.2, dy=1.12)
+    for ax in axes:
+        ax.set_xticks(g); ax.set_xlabel("Exposure group (1 = least)"); ax.margins(x=0.1, y=0.12)
+        ax.legend(loc="upper left", bbox_to_anchor=(0.0, -0.24), handlelength=2.4, borderaxespad=0.0, labelspacing=0.35)
+    fig.tight_layout(w_pad=1.3)
+    return fig
+
+
+FIGURES = {"fig1_calibration.png": fig_calibration, "fig2_estimate.png": fig_estimate, "fig3_spillover.png": fig_spillover,
+           "fig4_replacement.png": fig_replacement, "fig5_mechanism.png": fig_mechanism}
 
 
 def main():

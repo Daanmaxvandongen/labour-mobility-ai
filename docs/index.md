@@ -4,7 +4,7 @@
 Beguerisse-Díaz, Lafond and Farmer (2021), with a differentiable version, calibration and inference tools, and an
 application to AI exposure in the United States from 2022 to 2026.
 
-It accompanies the working paper *When Workers Move: Occupational Mobility and What Exposure Comparisons Miss About AI*.
+It accompanies the working paper *When Workers Move: What Occupational AI Exposure Can Tell Us About Aggregate Unemployment*.
 
 ## What you can do with it
 
